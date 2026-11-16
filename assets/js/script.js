@@ -1,159 +1,204 @@
 'use strict';
 
+(function () {
+  const projects = window.PORTFOLIO_PROJECTS || [];
+  const categories = window.PORTFOLIO_CATEGORIES || [];
 
+  const categoryLabel = (id) => {
+    const found = categories.find((c) => c.id === id);
+    return found ? found.label : id;
+  };
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+  /* Header + mobile nav */
+  const header = document.querySelector('[data-header]');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
 
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      mobileNav.hidden = open;
+    });
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
-  });
-
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileNav.hidden = true;
+      });
+    });
   }
 
-}
+  /* Year */
+  const yearEl = document.querySelector('[data-year]');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
+  /* Drawer */
+  const drawer = document.querySelector('[data-drawer]');
+  const drawerBody = document.querySelector('[data-drawer-body]');
+  const drawerClosers = document.querySelectorAll('[data-drawer-close]');
 
-for (let i = 0; i < filterBtn.length; i++) {
+  const closeDrawer = () => {
+    if (!drawer) return;
+    drawer.hidden = true;
+    document.body.classList.remove('drawer-open');
+  };
 
-  filterBtn[i].addEventListener("click", function () {
+  const openProject = (id) => {
+    const project = projects.find((p) => p.id === id);
+    if (!project || !drawer || !drawerBody) return;
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
+    const specs = (project.specs || [])
+      .map((s) => `<li>${s}</li>`)
+      .join('');
+    const images = (project.images || [])
+      .map((src) => `<img src="${src}" alt="${project.title}" loading="lazy">`)
+      .join('');
 
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
+    drawerBody.innerHTML = `
+      <p class="case-meta">${categoryLabel(project.category)}</p>
+      <h2 id="drawer-title">${project.title}</h2>
+      <p>${project.summary}</p>
+      <div class="drawer-section">
+        <h3>Problem</h3>
+        <p>${project.problem}</p>
+      </div>
+      <div class="drawer-section">
+        <h3>Approach</h3>
+        <p>${project.approach}</p>
+      </div>
+      <div class="drawer-section">
+        <h3>Outcome</h3>
+        <p>${project.outcome}</p>
+      </div>
+      <div class="drawer-section">
+        <h3>Specs</h3>
+        <ul>${specs}</ul>
+      </div>
+      <div class="drawer-gallery">${images}</div>
+    `;
 
+    drawer.hidden = false;
+    document.body.classList.add('drawer-open');
+  };
+
+  drawerClosers.forEach((el) => el.addEventListener('click', closeDrawer));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
   });
 
-}
+  /* Featured */
+  const featuredList = document.querySelector('[data-featured-list]');
+  if (featuredList) {
+    const featured = projects.filter((p) => p.featured);
+    featuredList.innerHTML = featured
+      .map(
+        (p, i) => `
+      <article class="case reveal" style="transition-delay:${i * 60}ms">
+        <button class="case-media" type="button" data-open-project="${p.id}" aria-label="Open ${p.title}">
+          <img src="${p.thumb}" alt="${p.title}" loading="${i < 2 ? 'eager' : 'lazy'}">
+        </button>
+        <div class="case-body">
+          <p class="case-meta">${categoryLabel(p.category)}</p>
+          <h3>${p.title}</h3>
+          <p>${p.summary}</p>
+          <button class="case-link" type="button" data-open-project="${p.id}">View case study</button>
+        </div>
+      </article>`
+      )
+      .join('');
+  }
 
+  /* Filters + grid */
+  const filterBar = document.querySelector('[data-filter-bar]');
+  const projectGrid = document.querySelector('[data-project-grid]');
+  let activeFilter = 'all';
 
+  const renderFilters = () => {
+    if (!filterBar) return;
+    filterBar.innerHTML = categories
+      .map(
+        (c) => `
+      <button
+        class="filter-btn${c.id === activeFilter ? ' is-active' : ''}"
+        type="button"
+        data-filter="${c.id}"
+        role="tab"
+        aria-selected="${c.id === activeFilter}">
+        ${c.label}
+      </button>`
+      )
+      .join('');
+  };
 
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
+  const renderGrid = () => {
+    if (!projectGrid) return;
+    projectGrid.innerHTML = projects
+      .map(
+        (p) => `
+      <li class="project-card" data-category="${p.category}">
+        <button type="button" data-open-project="${p.id}" aria-label="Open ${p.title}">
+          <div class="project-card-media">
+            <img src="${p.thumb}" alt="${p.title}" loading="lazy">
+          </div>
+          <h3>${p.title}</h3>
+          <span>${categoryLabel(p.category)}</span>
+        </button>
+      </li>`
+      )
+      .join('');
+    applyFilter(activeFilter);
+  };
 
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
+  const applyFilter = (id) => {
+    activeFilter = id;
+    if (!projectGrid) return;
+    projectGrid.querySelectorAll('.project-card').forEach((card) => {
+      const match = id === 'all' || card.getAttribute('data-category') === id;
+      card.classList.toggle('is-hidden', !match);
+    });
+    renderFilters();
+  };
 
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
+  renderFilters();
+  renderGrid();
+
+  document.addEventListener('click', (e) => {
+    const filterBtn = e.target.closest('[data-filter]');
+    if (filterBtn) {
+      applyFilter(filterBtn.getAttribute('data-filter'));
+      return;
     }
 
-  });
-}
-
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
+    const openBtn = e.target.closest('[data-open-project]');
+    if (openBtn) {
+      openProject(openBtn.getAttribute('data-open-project'));
     }
-
   });
-}
+
+  /* Reveal on scroll */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+})();

@@ -1,1819 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tinh Ho Portfolio</title>
-
-  <!--
-    - favicon
-  -->
+  <meta name="description" content="Tinh Ho — Hardware Design Engineer. Multilayer PCB, high-speed, IoT, FPGA/SoM, and automotive test systems.">
+  <title>Tinh Ho — Hardware Design Engineer</title>
   <link rel="shortcut icon" href="./assets/images/LOGO.png" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!--
-    - #MAIN
-  -->
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Tinh Ho home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Tinh Ho</span>
+      </a>
 
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/Avatar5.png" alt="Tinh Ho" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Tinh Ho">Tinh Ho</h1>
-
-          <p class="title">Hardware Engineer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="mail-outline"></ion-icon>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">Email</p>
-
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=homanhtinh9201@gmail.com"
-              target="_blank"
-              rel="noopener"
-              class="contact-link">
-              homanhtinh9201@gmail.com
-            </a>
-          </div>
-          </li>
-
-          <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="phone-portrait-outline"></ion-icon>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">Phone</p>
-
-            <a href="https://zalo.me/84353123920"
-              target="_blank"
-              rel="noopener"
-              class="contact-link">
-              0353123920
-            </a>
-          </div>
-        </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1997-11-02">Nov 02, 1997</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Ho Chi Minh City</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <!-- <div class="separator"></div>
-
-        <ul class="social-list">
-            <li class="social-item">
-            <a href="https://www.linkedin.com/in/tinh-manh-06877331a/" class="social-link" target="_blank" rel="noopener">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-            </li>
-            <li class="social-item">
-            <a href="https://www.facebook.com/homanh.tinh.9/" class="social-link" target="_blank" rel="noopener">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-            </li>
-          <li class="social-item">
-            <a href="https://github.com/homanhtinh9201" class="social-link" target="_blank" rel="noopener">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div> -->
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link  active " data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-           Hardware Design Engineer with 6 years of experience in developing reliable products for industrial IoT systems, and embedded devices. Proficient in multilayer, high-density PCB design, high-speed circuits, and wireless communications.  
-          </p>
-
-          <p>
-            Core competencies include design, testing and validation, manufacturing and assembly management, and team leadership.
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/sche.png
-                " alt="sche icon" width="50">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Schematic Design</h4>
-
-                <p class="service-item-text">
-                  Create and verify precise schematics, ensuring a solid foundation for every PCB layout. My rigorous verification process minimizes the risk of design errors.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/pcb.png" alt="pcb icon" width="50">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Layout PCB</h4>
-
-                <p class="service-item-text">
-                  Design compact and efficient multilayer PCBs for applications that demand higher complexity and component density, ensuring signal integrity and power performance.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/test.png" alt="test icon" width="50">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Prototyping and Validation</h4>
-
-                <p class="service-item-text">
-                  From rapid prototyping to comprehensive testing, ensuring functional and reliability validation before full-scale production.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/box.png" alt="product" width="60">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Production</h4>
-
-                <p class="service-item-text">
-                  Efficient BOM management and streamlined mass production coordination to ensure accuracy, cost-effectiveness, and consistent product quality.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-<!--
-  - testimonials modal
--->
-
-<div class="modal-container" data-modal-container>
-  <div class="overlay" data-overlay></div>
-
-  <section class="testimonials-modal">
-    <button class="modal-close-btn" data-modal-close-btn>×</button>
-
-    <div class="modal-content">
-      <div data-modal-text></div>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="mailto:homanhtinh9201@gmail.com">Email</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
-  </section>
-</div>
 
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Brands</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="https://st.com" target="_blank">
-                <img src="./assets/images/st.svg" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="https://ti.com" target="_blank">
-                <img src="./assets/images/ti.svg" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="https://analog.com" target="_blank">
-                <img src="./assets/images/analog.svg" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="https://www.telit.com/" target="_blank">
-                <img src="./assets/images/telit.svg" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="https://www.quectel.com/" target="_blank">
-                <img src="./assets/images/quectel.svg" alt="client logo">
-              </a>
-            </li>
-            
-            <li class="clients-item">
-              <a href="https://www.silabs.com/" target="_blank">
-                <img src="./assets/images/silab.svg" alt="client logo">
-              </a>
-            </li>
-          
-          <li class="clients-item">
-              <a href="https://www.raspberrypi.com/" target="_blank">
-                <img src="./assets/images/rasp.svg" alt="client logo">
-              </a>
-            </li>
-          <li class="clients-item">
-            <a href="https://www.te.com/" target="_blank">
-              <img src="./assets/images/TE.svg" alt="client logo">
-            </a>
-          </li>
-            <li class="clients-item">
-            <a href="https://www.xilinx.com/" target="_blank">
-              <img src="./assets/images/xilinx.svg" alt="client logo">
-            </a>
-          </li>
-          <li class="clients-item">
-            <a href="https://www.altera.com/" target="_blank">
-              <img src="./assets/images/Altera.svg" alt="client logo">
-            </a>
-          </li>
-          </ul>
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">University</h4>
-
-              <span>Industrial University of Ho Chi Minh City: 2015 — 2019</span>
-
-              <p class="timeline-text">
-                Electronic and Communication Engineering Technology.
-              </p>
-
-            </li>
-
-            
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Hardware Design</h4>
-
-              <span>HBQ Technology: 2019 — Present</span>
-
-              <p class="timeline-text">Gather project requirements, analyze them, and suggest technical solutions; work closely with the software team to combine hardware and software smoothly.</p>
-              <p class="timeline-text">Design schematics and choose suitable components; improve the design for lower cost, good performance, and easy manufacturing (DFM/DFT).</p>
-              <p class="timeline-text">Perform PCB layout, including stack-up definition, routing of power, high-speed, RF, and analog signals following best practice guidelines.</p>
-              <p class="timeline-text">Perform board bring-up, hardware debugging; test functions, test performance, and make sure the system is reliable.</p>
-              <p class="timeline-text">Prepare and manage production documents such as Gerber files, BOM, test procedures, and technical reports.</p>
-              <p class="timeline-text">Experienced in power supply design: LDO, Buck, Boost, and AC-DC Flyback; multi-rail power systems for complex designs, ensuring correct power sequence, efficiency, and stability.</p>
-              <p class="timeline-text">Experienced in IoT design with wireless technologies like BLE, 4G, GPS, Wi-Fi, LoRa, and Zigbee.</p>
-              <p class="timeline-text">Experienced working with MCUs and interfaces such as SPI, I²C, UART, CAN, 4–20mA, and RS-485.</p>
-              <p class="timeline-text">Experience in advanced PCB design (HDI, SoM, Carrier Board) for MPU and FPGA, with high-speed interfaces like DDR, PCIe, USB 3.0, CSI, DSI, HDMI, and Gigabit Ethernet.</p>
-                           
-            </li>           
-          </ol>
-        
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="star-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Strengths</h3>
-          </div>
-
-          <ol class="strengths-list">
-
-  <li class="strengths-item">
-    <div class="strengths-icon">
-      <ion-icon name="flash-outline"></ion-icon>
-    </div>
-    <div class="strengths-content">
-      <h4 class="strengths-title">Adaptability</h4>
-      <p class="strengths-text">
-        Successfully adapted to changing project requirements and tight deadlines,
-        ensuring timely completion of tasks.
-      </p>
-    </div>
-  </li>
-
-  <li class="strengths-item">
-    <div class="strengths-icon">
-      <ion-icon name="people-outline"></ion-icon>
-    </div>
-    <div class="strengths-content">
-      <h4 class="strengths-title">Collaboration</h4>
-      <p class="strengths-text">
-        Collaborated effectively with cross-functional team members to achieve
-        project goals and deliver high-quality designs.
-      </p>
-    </div>
-  </li>
-
-  <li class="strengths-item">
-    <div class="strengths-icon">
-      <ion-icon name="bulb-outline"></ion-icon>
-    </div>
-    <div class="strengths-content">
-      <h4 class="strengths-title">Problem Solving</h4>
-      <p class="strengths-text">
-        Utilized analytical and critical thinking skills to identify and resolve
-        complex circuit design challenges, resulting in improved product performance.
-      </p>
-    </div>
-  </li>
-
-</ol>
-
-        </section>
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Schematic</h5>
-                
-              </div>
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">PCB Layout</h5>
-              </div>
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">High-Speed Design</h5>
-              </div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Signal Integrity</h5>
-              </div>
-            </li>
-         
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Power Integrity</h5>
-              </div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">High-Density PCB</h5>
-              </div>
-            </li>
-           
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!-- PORTFOLIO -->
-<article class="portfolio  active" data-page="portfolio">
-
-  <header>
-    <h2 class="h2 article-title">Portfolio</h2>
+    <nav id="mobile-nav" class="nav-mobile" data-mobile-nav hidden>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:homanhtinh9201@gmail.com">Email</a>
+    </nav>
   </header>
 
-  <section class="projects">
+  <main id="main">
+    <!-- Hero: brand + one line + CTA + full-bleed board -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="hero-kicker">Hardware Design Engineer</p>
+        <h1 class="hero-brand">Tinh Ho</h1>
+        <p class="hero-lead">
+          Multilayer PCB, high-speed interfaces, and production-ready boards for IoT, SoM/FPGA, and automotive test.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#featured">View work</a>
+          <a class="btn btn-secondary" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="./assets/images/MP0.png" alt="" class="hero-board" width="960" height="720" fetchpriority="high">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+      </div>
+    </section>
 
-    <!-- FILTER LIST -->
-    <ul class="filter-list">
-      <li class="filter-item"><button class="active" data-filter-btn>All</button></li>
-      <li class="filter-item"><button data-filter-btn>IoT</button></li>
-      <li class="filter-item"><button data-filter-btn>Automotive</button></li>
-      <li class="filter-item"><button data-filter-btn>FPGA</button></li>
-      <li class="filter-item"><button data-filter-btn>SoM</button></li>
-      <li class="filter-item"><button data-filter-btn>UAV & Drone</button></li>
-       <li class="filter-item"><button data-filter-btn>Led Driver</button></li>
-    </ul>
-
-    <!-- FILTER SELECT BOX (mobile) -->
-    <div class="filter-select-box">
-      <button class="filter-select" data-select>
-        <div class="select-value" data-selecct-value>Select category</div>
-        <div class="select-icon"><ion-icon name="chevron-down"></ion-icon></div>
-      </button>
-
-      <ul class="select-list">
-        <li class="select-item"><button data-select-item>All</button></li>
-        <li class="select-item"><button data-select-item>IoT</button></li>
-        <li class="select-item"><button data-select-item>Automotive</button></li>
-        <li class="select-item"><button data-select-item>FPGA</button></li>
-        <li class="select-item"><button data-select-item>SoM</button></li>
-        <li class="select-item"><button data-select-item>UAV & Drone</button></li>
-          <li class="select-item"><button data-select-item>Led Driver</button></li>
+    <!-- Capabilities as product domains -->
+    <section class="section capabilities" id="capabilities">
+      <div class="section-head">
+        <h2>What I build</h2>
+        <p>End-to-end hardware: schematic, layout, bring-up, and production docs.</p>
+      </div>
+      <ul class="capability-rail">
+        <li>
+          <span class="cap-index">01</span>
+          <h3>SoM &amp; FPGA</h3>
+          <p>MPU/FPGA modules, DDR, PCIe, MIPI, and carrier architectures.</p>
+        </li>
+        <li>
+          <span class="cap-index">02</span>
+          <h3>Industrial IoT</h3>
+          <p>Cellular, LoRa, Zigbee, BLE/Wi-Fi gateways and rugged sensor nodes.</p>
+        </li>
+        <li>
+          <span class="cap-index">03</span>
+          <h3>Automotive test</h3>
+          <p>Loadboxes, breakout fixtures, and lab benches for ECU validation.</p>
+        </li>
+        <li>
+          <span class="cap-index">04</span>
+          <h3>Power &amp; RF</h3>
+          <p>Multi-rail power, flyback drivers, and wireless front-end layout.</p>
+        </li>
       </ul>
-    </div>
+    </section>
 
-    <!-- PROJECT LIST -->
-    <ul class="project-list">
-      <!-- Project24 -->
-      <li class="project-item active" data-filter-item data-category="som" data-project="project24">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/MP0.png" alt="mp2" loading="lazy">
-      </figure>
-      <h3 class="project-title">SoM MPU MP2</h3>
-      <p class="project-category">SoM</p>
-    </a>
-  </li> 
-  <!-- Project21 -->
-      <li class="project-item active" data-filter-item data-category="som" data-project="project21">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/FPGA_SOM0.png" alt="FPGA_SOM0" loading="lazy">
-      </figure>
-      <h3 class="project-title">SoM FPGA ATX7</h3>
-      <p class="project-category">SoM</p>
-    </a>
-  </li> 
-   <!-- Project20 -->
-      <li class="project-item active" data-filter-item data-category="som" data-project="project20">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/som.png" alt="SoM" loading="lazy">
-      </figure>
-      <h3 class="project-title">SoM NPU N6</h3>
-      <p class="project-category">SoM</p>
-    </a>
-  </li> 
-<!-- Project19 -->
-      <li class="project-item active" data-filter-item data-category="uav & drone" data-project="project19">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/fly.png" alt="Fly" loading="lazy">
-      </figure>
-      <h3 class="project-title">Flight Controller</h3>
-      <p class="project-category">UAV & Drone</p>
-    </a>
-  </li> 
-  <!-- Project18 -->
-      <li class="project-item active" data-filter-item data-category="fpga" data-project="project18">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/pcie.png" alt="PCIe FPGA Base Card" loading="lazy">
-      </figure>
-      <h3 class="project-title">PCIe FPGA Base Card</h3>
-      <p class="project-category">FPGA</p>
-    </a>
-  </li> 
-<!-- Project16 -->
-      <li class="project-item active" data-filter-item data-category="fpga" data-project="project16">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/FPGALCD.png" alt="FPGA Display Controller" loading="lazy">
-      </figure>
-      <h3 class="project-title">FPGA Display Controller</h3>
-      <p class="project-category">FPGA</p>
-    </a>
-  </li> 
+    <!-- Featured case studies -->
+    <section class="section featured" id="featured">
+      <div class="section-head">
+        <h2>Selected case studies</h2>
+        <p>Six boards that show the range — from compute modules to field gateways and ECU fixtures.</p>
+      </div>
+      <div class="featured-list" data-featured-list></div>
+    </section>
 
+    <!-- Full gallery -->
+    <section class="section work" id="work">
+      <div class="section-head section-head-row">
+        <div>
+          <h2>All boards</h2>
+          <p>Filter by domain. Open any project for specs, decisions, and photos.</p>
+        </div>
+        <div class="filter-bar" data-filter-bar role="tablist" aria-label="Project categories"></div>
+      </div>
+      <ul class="project-grid" data-project-grid></ul>
+    </section>
 
+    <!-- Experience -->
+    <section class="section experience" id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Six years shipping hardware for industrial IoT and embedded systems.</p>
+      </div>
 
-      <!-- IoT Project -->
-       
-       <!-- Project1 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project1">
-        <a href="#" class="open-project">
-          <figure class="project-img">
-            <div class="project-item-icon-box">
-              <ion-icon name="eye-outline"></ion-icon>
+      <div class="exp-layout">
+        <article class="exp-block">
+          <header>
+            <h3>Hardware Design</h3>
+            <p class="exp-meta">HBQ Technology · 2019 — Present</p>
+          </header>
+          <ul class="exp-bullets">
+            <li>Own schematic-to-production flow: requirements, DFM/DFT, Gerber/BOM, and test procedures.</li>
+            <li>Layout multilayer HDI boards for MPU/FPGA carriers — DDR, PCIe, USB 3.0, CSI/DSI, HDMI, GbE.</li>
+            <li>Design multi-rail power (LDO, buck, boost, flyback) with sequencing, efficiency, and stability in mind.</li>
+            <li>Ship IoT products with BLE, 4G, GPS, Wi-Fi, LoRa, Zigbee and industrial buses (SPI, I²C, UART, CAN, RS-485, 4–20 mA).</li>
+            <li>Bring-up, debug, and validate boards with software teams before mass production.</li>
+          </ul>
+        </article>
+
+        <aside class="exp-aside">
+          <div class="aside-block">
+            <h3>Education</h3>
+            <p class="aside-title">Industrial University of Ho Chi Minh City</p>
+            <p class="aside-meta">Electronic &amp; Communication Engineering · 2015 — 2019</p>
+          </div>
+          <div class="aside-block">
+            <h3>Location</h3>
+            <p class="aside-title">Ho Chi Minh City</p>
+            <p class="aside-meta">Open to remote collaboration</p>
+          </div>
+          <div class="aside-block skills">
+            <h3>Skills</h3>
+            <div class="skill-groups">
+              <div>
+                <h4>Design</h4>
+                <ul>
+                  <li>Schematic</li>
+                  <li>PCB layout</li>
+                  <li>HDI / high-density</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Signal &amp; power</h4>
+                <ul>
+                  <li>High-speed design</li>
+                  <li>Signal integrity</li>
+                  <li>Power integrity</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Domains</h4>
+                <ul>
+                  <li>SoM / FPGA / MPU</li>
+                  <li>Industrial IoT</li>
+                  <li>Automotive fixtures</li>
+                </ul>
+              </div>
             </div>
-            <img src="./assets/images/logger11.png" alt="LTE-CAT1/NB Node" loading="lazy">
-          </figure>
-          <h3 class="project-title">LTE-CAT1/NB Node</h3>
-          <p class="project-category">IoT</p>
-        </a>
-      </li>
-      <!-- Project2 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project2">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stack logos (vendors worked with) -->
+    <section class="section stack" aria-label="Silicon and platforms">
+      <div class="stack-track">
+        <img src="./assets/images/st.svg" alt="STMicroelectronics">
+        <img src="./assets/images/ti.svg" alt="Texas Instruments">
+        <img src="./assets/images/analog.svg" alt="Analog Devices">
+        <img src="./assets/images/telit.svg" alt="Telit">
+        <img src="./assets/images/quectel.svg" alt="Quectel">
+        <img src="./assets/images/silab.svg" alt="Silicon Labs">
+        <img src="./assets/images/rasp.svg" alt="Raspberry Pi">
+        <img src="./assets/images/TE.svg" alt="TE Connectivity">
+        <img src="./assets/images/xilinx.svg" alt="AMD Xilinx">
+        <img src="./assets/images/Altera.svg" alt="Altera">
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <h2>Let’s talk hardware</h2>
+          <p>Schematic reviews, new board designs, or production bring-up — send a short note.</p>
+          <ul class="contact-list">
+            <li>
+              <span>Email</span>
+              <a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a>
+            </li>
+            <li>
+              <span>Phone / Zalo</span>
+              <a href="https://zalo.me/84353123920" target="_blank" rel="noopener">0353123920</a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/tinh-manh-06877331a/" target="_blank" rel="noopener">tinh-manh</a>
+            </li>
+            <li>
+              <span>GitHub</span>
+              <a href="https://github.com/homanhtinh9201" target="_blank" rel="noopener">homanhtinh9201</a>
+            </li>
+          </ul>
         </div>
-        <img src="./assets/images/IoT_Gateway_Rev_1_1C.jpg" alt="IoT Universal Gateway" loading="lazy">
-      </figure>
-      <h3 class="project-title">Multi-Protocol IoT Gateway</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li>
-   <!-- Project3 -->
-   <!--    <li class="project-item active" data-filter-item data-category="iot" data-project="project3">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/iGW.png" alt="IoT Lora Gateway" loading="lazy">
-      </figure>
-      <h3 class="project-title">LoraWan IoT Gateway</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li> -->
-<!-- Project4 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project4">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/CM5-GW-board.jpg" alt="CM5 Edge Gateway" loading="lazy">
-      </figure>
-      <h3 class="project-title">CM5 Edge Gateway</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li>
-<!-- Project5 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project5">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/iNode.png" alt="IoT Node Lora/Zigbee " loading="lazy">
-      </figure>
-      <h3 class="project-title">Lora/Zigbee Sensor Node </h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li>
-<!-- Project6 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project6">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/eNode.png" alt="IoT Sensor Ethernet " loading="lazy">
-      </figure>
-      <h3 class="project-title">Wifi-Ethernet Sensor Node</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li>     
-<!-- Project7 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project7">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/BSEN.png" alt="IoT Sensor Wifi " loading="lazy">
-      </figure>
-      <h3 class="project-title">Wifi-BLE Sensor Node</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li>           
-<!-- Project8 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project8">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/IMU.png" alt="IoT IMU Sensor Wifi" loading="lazy">
-      </figure>
-      <h3 class="project-title">Wifi-BLE IMU Sensor </h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li> 
-<!-- Project9 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project9">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/BCM1.png" alt="BCM Loadbox" loading="lazy">
-      </figure>
-      <h3 class="project-title">BCM Loadbox</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-<!-- Project10 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project10">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/CCU.png" alt="CCU Loadbox" loading="lazy">
-      </figure>
-      <h3 class="project-title">CCU Loadbox</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-<!-- Project11 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project11">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/MHU.png" alt="MHU Loadbox" loading="lazy">
-      </figure>
-      <h3 class="project-title">MHU Loadbox</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-<!-- Project12 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project12">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/Testbench.png" alt="Test Bench" loading="lazy">
-      </figure>
-      <h3 class="project-title">Test Bench</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-  <!-- Project13 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project13">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/XGW.png" alt="XGW Loadbox" loading="lazy">
-      </figure>
-      <h3 class="project-title">XGW Loadbox</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-  <!-- Project14 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project14">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/BOB.png" alt="Breakout Box" loading="lazy">
-      </figure>
-      <h3 class="project-title">Breakout Box</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-   <!-- Project15 -->
-      <li class="project-item active" data-filter-item data-category="automotive" data-project="project15">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/Taxibox.png" alt="Taxi box" loading="lazy">
-      </figure>
-      <h3 class="project-title">Wheel Speed Translation Box</h3>
-      <p class="project-category">Automotive</p>
-    </a>
-  </li> 
-  
-<!-- Project17 -->
-<!--       <li class="project-item active" data-filter-item data-category="IoT" data-project="project17">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/FPGALCD.png" alt="FPGA Display Controller" loading="lazy">
-      </figure>
-      <h3 class="project-title">FPGA Display Controller</h3>
-      <p class="project-category">FPGA</p>
-    </a>
-  </li>  -->
 
-
- 
-
-  <!-- Project22 -->
-      <li class="project-item active" data-filter-item data-category="iot" data-project="project22">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/modbus0.png" alt="modbus0" loading="lazy">
-      </figure>
-      <h3 class="project-title">IoT Gateway Modbus</h3>
-      <p class="project-category">IoT</p>
-    </a>
-  </li> 
-  
-  <!-- Project23 -->
-      <li class="project-item active" data-filter-item data-category="led driver" data-project="project23">
-    <a href="#" class="open-project">
-      <figure class="project-img">
-        <div class="project-item-icon-box">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <img src="./assets/images/Led0.png" alt="Led" loading="lazy">
-      </figure>
-      <h3 class="project-title">60W Led Driver 12V/5A</h3>
-      <p class="project-category">Led Driver</p>
-    </a>
-  </li> 
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    </ul>
-  </section>
-</article>
-
-
-<!-- PROJECT DETAIL MODAL -->
-<div id="project-modal" class="modal">
-  <div class="modal-content">
-    <span class="close-modal">&times;</span>
-    <div id="project-detail">
-      <!-- Nội dung chi tiết dự án sẽ được load ở đây -->
-    </div>
-  </div>
-</div>
-
-<!-- STYLES -->
-<style>
-/* Modal Overlay */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 999;
-  padding-top: 60px;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.6);; 
-  backdrop-filter: blur(3px);
-}
-
-/* Nội dung Modal */
-.modal-content {
-  background: rgba(255, 255, 255, 0.98); 
-  margin: auto;
-  font-size: 14px;
-  padding: 24px;
-  border-radius: 12px;
-  width: 80%;
-  max-width: 800px;
-  animation: fadeIn 0.3s ease;
-  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
-  color: #000; /* chữ xám cho nội dung */
-}
-
-/* Nội dung mô tả dự án */
-.modal-content p {
-  line-height: 1.6;
-  margin: 8px 0;
-  position: relative;
-  padding-left: 16px;
-  color: #333; 
-}
-
-.modal-content strong {
-  color: #000; 
-  font-weight: 600;
-}
-
-/* Close button */
-.close-modal {
-  float: right;
-  font-size: 28px;
-  cursor: pointer;
-  color: #333;
-  transition: color 0.2s ease;
-}
-.close-modal:hover {
-  color: #000;
-}
-
-/* Ảnh & tiêu đề */
-.modal img {
-  max-width: 100%;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
-
-.modal h3 {
-  margin-top: 0;
-  color: #000;
-}
-.avatar-box {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  overflow: hidden;      /* cắt ảnh theo hình tròn */
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-}
-.avatar-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.clients img {
-  filter: none;
-  width: 100px;  
-}
-.clients-list {
-  gap: 5px;               /* khoảng cách giữa các item */
-}
-.timeline-text {
-  margin: 4px 0;
-  padding-left: 18px;
-  position: relative;
-  color: #ddd;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-/* Bullet màu vàng */
-.timeline-text::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: #FFC800;
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
-.strengths-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  color: #ddd;
-}
-
-.strengths-item {
-  display: flex;
-  gap: 16px;
-  padding: 14px 0;
-  padding-left: 18px;
-}
-
-/* Icon tròn bên trái */
-.strengths-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.strengths-icon ion-icon {
-  
-  font-size: 20px;
-  color: #FFC800; /* màu vàng nâu giống hình */
-}
-
-/* Nội dung */
-.strengths-content {
-  flex: 1;
-}
-
-.strengths-title {
-  padding-left: 18px;
-  margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.strengths-text {
-  margin: 4px 0;
-  padding-left: 18px;
-  position: relative;
-  color: #ddd;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-
-.feature-list li::before {
-  content: "•";
-  font-weight: bold;
-}
-.feature-list {
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 8px 0;
-  position: relative;
-  padding-left: 16px;
-  color: #333; 
-  font-weight: 300;
-  padding-left: 20px;
-}
-
-</style>
-
-<!-- SCRIPT -->
-<script>
-const projectDetails = {
-  project1: `
-    <h3>LTE-CAT1/NB Node</h3>
-    <div class="project-details">
-      <p><strong>Description:</strong> The >LTE-CAT1/NB Node series is a fully integrated, IP67 waterproof, battery-powered Cellular NB-IoT/CAT1 with multiple communication interfaces for connecting to a wide range of external sensors.</p>
-      <p><strong>Specifications:</strong>
-        <ul class="feature-list">
-        <li> MCU: ARM®Cortex-M4, ultra-low-power.</li>
-        <li> LTE: LTE-CAT1, NB-IoT.</li>
-        <li> SIM Slot: Mini Sim, eSim.
-        <li> Analog input: 4 × 4~20 mA/0-5VDC.</li>
-        <li> Digital I/O: 2 × DI + 2 × DO.</li>
-        <li> Serial Port: 1 x RS485, 1 x RS232.</li>
-        <li> Power Supply: 5-30 VDC, 1 x 2000mAh 4V2 Chargeable Battery.</li>
-        <li> Ingress Protection: IP67.</li>
-        </ul>
-
-      <p><strong>Image:</strong></p>
-      <img src="./assets/images/Logger2D.png" alt="PCB Design 2D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/G103Rev4.2H3D.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/G103Rev4.2H.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/logger1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/logger2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/logger31.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/logger4.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <p><strong>Link demo:</strong> <a href="#" class="text-blue-600 underline hover:text-blue-800">Xem chi tiết</a></p>
-    </div>
-  `,
-    project2: `
-      <h3>Multi-Protocol IoT Gateway</h3>
-    <div class="project-details">
-      <p><strong>Description:</strong> "A Multi-Protocol IoT Gateway designed to connect and control a wide range of smart devices via 4G, LoRa, Zigbee, BLE, and Wi-Fi.
-         It enables automatic device discovery, status synchronization, automation, and other features through a cloud app and a 7-inch LCD display.</p>
-      <p><strong>Specifications:</strong>
-        <ul class="feature-list">
-        <li> MCU: Dual-Core ARM®Cortex-M4/M7.</li>
-        <li> Memory option 1: Flash 1Gbbit + SDRAM 128Mbit.</li>
-        <li> Memory option 2: Flash 8Gbbit + PSRAM 64Mbit.</li>
-        <li> Cellular: LTE-CAT1, NB-IoT.</li>
-        <li> Wifi-Bluetooth: 802.11b/g/n, Bluetooth LE.</li>
-        <li> LoraWan: 868MHz, 915MHz.</li>
-        <li> Zigbee: 2.4GHz-Zigbee 3.0.</li>
-        <li> Analog input: 8 × 4~20 mA/0-24VDC.</li>
-        <li> Analog Output: 4 × 0-5VDC.</li>
-        <li> Digital Input: 8 x Pule Counter/PWM.</li>
-        <li> Relay: 8 x 250VAC/220VDC-Max, 2A Max Continuous, 5A Max Pulsed.</li>
-        <li> Serial Port: 1 x RS485</li>
-        <li> Can: 2x standard CAN interface</li>
-        <li> Display: 7 Inch Touch Screen Display</li>
-        <li> Power Supply: 5-30 VDC.</li>
-        </ul>
-      <p><strong>Image:</strong></p>
-      <img src="./assets/images/UGateway2D.png" alt="PCB Design 2D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/IoT_Gateway_Rev_1_1C3d2.png" alt="PCB Design 2D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/IoT_Gateway_Rev_1_1C3d3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/IoT_Gateway_Rev_1_1C3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/mgw1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/mgw2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      <img src="./assets/images/mgw3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-    </div>
-    `,
-    project3: `
-        <h3>LoraWan IoT Gateway </h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "LoraWan IoT Gateway is a compact solution designed for collecting data from different sensor nodes and transmitting the data to the server via 4G or Ethernet cable</p>
-        <p><strong>Specifications:</strong>
-        <ul class="feature-list">
-        <li> MCU:  Arm Cortex-M33 .</li>
-        <li> Lora: LoRaWAN 1.0.3, 915MHz.</li>
-        <li> LTE: CAT1, B1/3/7/8/20/28.</li>
-        <li> Ethernet: 100Mbps FE (RJ-45).</li>
-        <li> Display: 4 Inch TFT Display.</li>
-        <li> Serial Port: 1 x RS485, 1 x RS232.</li>
-        <li> Power Supply: 5-30 VDC.</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        
-        <img src="./assets/images/GW_H5.png" alt="PCB Design 2D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/STM32H5_4G_ETH_LCD3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/STM32H5_4G_ETH_LCD3d3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-       
+        <form
+          class="contact-form"
+          action="https://submit.jotform.com/submit/253633814999069/"
+          method="POST"
+          data-form>
+          <label>
+            <span>Full name</span>
+            <input type="text" name="q3_fullName" required autocomplete="name">
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="q4_email" required autocomplete="email">
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="q5_message" rows="5" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
       </div>
-      `,
-    project4: `
-        <h3>CM5 Edge Gateway </h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The CM5 Edge Gateway, built on the Raspberry Pi CM5 platform, is a powerful edge IoT gateway and controller designed for smart IoT applications.
-           It supports multiple communication protocols and comes with pre-configured firmware for easy deployment.</p>
-        <p><strong>Specifications:</strong>
-        <ul class="feature-list">
-        <li> SoM:  Raspberry Pi Compute Module 5 (CM5) .</li>
-        <li> LTE: CAT4, B1/3/5/7/8/20 .</li>
-        <li> Lora: LoRaWAN 915MHz.</li>
-        <li> Zigbee: 2.4 GHz-Zigbee 3.0.</li>
-        <li> Ethernet: 1 x Gigabit Ethernet RJ45 with PoE.</li>
-        <li> M2 socket: 1 x M-Key PCIe Socket.</li>
-        <li> DSI/CSI: 2 x MIPI DSI/CSI-2 FPC (22-pin 0.5mm pitch).</li>
-        <li> HDMI: 1 x HDMI Mini.</li>
-        <li> USB: 1 x USBtypeC to supply power and load the image system onto the CM5's eMMC.</li>
-        <li> Power Supply: 5-30 VDC, USB type C, PoE.</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/CM52d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5_TOP.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5_BOT.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5-1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5-2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5-3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-      project5: `
-        <h3>Lora/Zigbee Sensor Node</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "An IoT device uses LoRa/Zigbee wireless communication, with multiple interface standards to connect with a wide range of external sensors. </p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Technology: LoRaWAN or Zigbee. (Hardware Optional)</li>
-        <li> Analog input: 4 × 4~20 mA/0-24 VDC, 2 × PT100 RTD.</li>
-        <li> Digital I/O: 2 × DI + 2 × DO.</li>
-        <li> Relay: 2 channel - 250VAC/30VDC.</li>
-        <li> Serial Port: RS485.</li>
-        <li> Interface: 4-inch LCD display/7 segment display.</li>
-        </ul>
-        
-        <p><strong>Image:</strong></p>
-        
-        <img src="./assets/images/inode3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/inode3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/inode3d3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/inode11.png" alt="iNode 11" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/inode22.png" alt="iNode 22" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-      project6: `
-        <h3>Wifi-Ethernet Sensor Node</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "An IoT device uses Wifi and Ethernet communication, with multiple interface standards to connect with a wide range of external sensors. </p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Technology: Wifi 802.11b/g/n, Ethernet IEEE 802.3-2008.</li>
-        <li> Analog input: 4 × 4~20 mA/0-24 VDC, 2 × PT100 RTD.</li>
-        <li> Digital I/O: 2 × DI + 2 × DO.</li>
-        <li> Relay: 2 channel - 250VAC/30VDC.</li>
-        <li> Serial Port: RS485.</li>
-        <li> Interface: 4-inch LCD display/7 segment display.</li>
-        </ul>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/Enode2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/enode-4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-      </div>
-      `,
-      project7: `
-        <h3>Wifi-Bluetooth Sensor Node</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "An IoT device uses Wifi and Bluetooth communication, with multiple interface standards to connect with a wide range of external sensors. </p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Technology: Wifi 802.11b/g/n, Bluetooth 5 BLE.</li>
-        <li> Power Supply: 5~30VDC, Battery 2000 mAh.</li>
-        <li> Analog input: 4 × 4~20 mA/0-24 VDC.</li>
-        <li> Digital I/O: 2 × DI + 2 × DO.</li>
-        <li> Relay: 2 channel - 250VAC/30VDC.</li>
-        <li> Serial Port: RS485.</li>
-        </ul>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/Bsen2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/bsen-3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/bsen-3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/bsen-1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/bsen-2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/bsen-3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-      project8: `
-        <h3>Wifi-Bluetooth IMU Sensor</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The WiFi-Bluetooth IMU sensor integrates multiple individual sensing elements that provide detailed information about platform motion, uses Wifi and Bluetooth communication. An IMU combines several sensors, including accelerometer, inclinometer, gyroscope, and magnetometer. </p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Technology: Wifi 802.11b/g/n, Bluetooth 5 BLE.</li>
-        <li> Power Supply: 5 VDC, Coin Battery 1000 mAh.</li>
-        <li> Magnetometer: 3-axis ±50 gauss, 1.5mG/LSB.</li>
-        <li> Vibration: 3-axis 0Hz ~ 6kHz, 0.488mg/LSB.</li>
-        <li> Gyroscope: 3-axis 3.8 mdps/Hz.</li>
-        <li> Inclinometer: 3-axis ±90°, 70Hz.</li>
-        </ul>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/imu2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/imu-3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/imu-3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/imu1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/imu2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-      /* project9a: `
-        <h3>Fault Insertion Switch Unit</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The Fault Insertion Switch is primarily designed to simulate fault conditions in automotive applications related to the reliability testing of safety-critical controllers. It supports fault modes such as open-circuit, short-circuit between DUT connections, and short-circuit to other signals—such as power, ignition, and ground—via a Fault Insertion Bus. </p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li>- 2A Card: 32 Channel, 250VAC/220VDC-Max, 2A Max Continuous, 5A Max Pulsed.</li>
-        <li>- 5A Card: 18 Channel, 14VDC-Max, 5A Max Continuous, 20A Max Pulsed..</li>
-        <li>- Inserting Fault: 2 buses, Open-Circuit, Short-Circuit between signals, Short-Circuit Power and Ground.</li>
-        <li>- Measurement: Switched signal lines allow direct monitoring of the fault buses with a DMM</li>
-        <li>- Expansion: Enabling connection to an external fault condition</li>
-        </ul>
-        
-        <p><strong>Image:</strong></p>
-         
-        <img src="./assets/images/CM5_TOP.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/CM5_BOT.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-        <p><strong>Link demo:</strong> <a href="#" class="text-blue-600 underline hover:text-blue-800">Xem chi tiết</a></p>
-      </div>
-      `, */
-      project9: `
-        <h3>BCM LoadBox</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The BCM LoadBox is designed to simulate the actuators, sensors, etc.,, and connect to measurement devices. The results can be used to determine optimization potential during the test phase of the Body Control Module (BCM)</p>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/bcm2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM3d3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM3d4.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM8.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM9.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM7.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM10.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BCM33.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-      
-      project10: `
-        <h3>CCU LoadBox</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The CCU LoadBox is designed to simulate the actuators, sensors, etc.,
-          and connect to measurement devices. 
-          The results can be used to determine optimization potential during the test phase of the Climate Control Unit (CCU).</p>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/ccu2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu_3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu_3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/ccu3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-      project11: `
-        <h3>MHU LoadBox</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The MHU LoadBox is designed to simulate the actuators, sensors, etc.,, and connect to measurement devices. The results can be used to determine optimization potential during the test phase of the Multimedia Head Unit (MHU).</p>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/mhu2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/mhu5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-       
-      </div>
-      `,
-      project12: `
-        <h3>MHU TestBench</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "MHU TestBench is a model of automotive electronics that simulates the operation of a Multimedia Head Unit, in which all devices can be installed and operate as normal in a car, the chassis is equipped with central control devices and multimedia components, such as a cockpit display, multi-function rotary switch, speakers...</p>
-        
-        <p><strong>Image:</strong></p>
-         
-        <img src="./assets/images/TB1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-        <img src="./assets/images/TB9.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/TB10.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/TB11.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">       
-        <img src="./assets/images/TB2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-        
-      </div>
-      `,
-      project13: `
-        <h3>XGW Loadbox</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The XGW LoadBox is designed to simulate the actuators, sensors, etc.,, and connect to measurement devices. The results can be used to determine optimization potential during the test phase of the Gateway ECU</p>
-        
-        <p><strong>Image:</strong></p>
-         
-        <img src="./assets/images/XGW2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/XGW3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/XGW4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/XGW1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-
-
-       
-      </div>
-      `,
-      project14: `
-        <h3>Breakout Box</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The Breakout Box provide access to the signals and voltages during tests on the ECU. 
-          This allows load simulations to be carried out in order to test the load capacity of the DUT. 
-          The results can be used to determine optimization potential during the test phase of the ECU in order to increase the load capacity.
-          The breakout box is therefore located in the wire harness between two devices. 
-          Lines are interrupted and connected to sockets, mostly bunch plugs (also called: banana plugs). 
-          Each line receives a socket for the incoming and for the outgoing line. 
-          If required, these can be easily connected by a jumper. Signals can be measured, evaluated or fed in.</p>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/BOB3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB10.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB8.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB9.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB6.jpeg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB7.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/BOB2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-      project15: `
-        <h3>Wheel Speed Translation</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The Wheel Speed Translation is designed to receive the wheel speed signal which
-          is generated by wheel speed sensor and convert to inputs CAN message. This message is the input for MHU to calculate Taxi fee and displace
-          the information via Taximeter Application.</p>
-        
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/tx2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/TX2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-        <img src="./assets/images/tx6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx8.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/tx9.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-    project16: `
-        <h3>FPGA Display Controller</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "FPGA Display Controller is a powerful display control solution based on FPGA Altera Cyclone® IV, enabling flexible processing of interface signals and graphics, and supporting standard LVDS display.</p>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/LCD2d.PNG" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/LCD3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/LCD3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/FPGA3.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/FPGA1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/FPGA4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/FPGA2.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-    project17: `
-        <h3>Modbus RS485 IoT Gateway</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "Modbus RS485 IoT Gateway is an RS485 device data acquisitor / IoT gateway designed for the industrial environment, support Ethernet and Wifi. Rail-mount case design, small in size, easy to install.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Communication: Isolated RS485.</li>
-        <li> Ethernet: 10/100M RJ45 connector, 2 KV surge protection.</li>
-        <li> Wifi: Dual-band 2.4GHz and 5GHz.</li>
-        <li> Digital Input: 4x input Opto.</li>
-        <li> ADC: 2x 4-20mA/0-10V.</li>
-        <li> Power Supply: 5-30VDC.</li>
-        <li> Programming, Debug: USB-C.</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/modbus2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="transform: rotate(90deg);">
-        <img src="./assets/images/modbus1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/modbus2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-      project18: `
-        <h3>PCIe FPGA Base Card</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "PCIe FPGA Base Card is a FPGA development board designed for high-performance computing, data acquisition, motion control, and signal processing applications. Featuring PCIe and USB 3.0 interfaces for high-bandwidth, low-latency communication with host systems.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Core Board: AC7A035 SoM with AMD Artix™ 7 XC7A35T.</li>
-        <li> PCIe® Gen2 x 4.</li>
-        <li> USB 3.0 SuperSpeed (5 Gbps) with 32-bit synchronous FIFO.</li>
-        <li> Digital I/O: 8x Input, 8x Output .</li>
-        <li> Motion control interface: 6x Motor Driver, 6x Encoder, 2x RS485, 2x CAN.</li>
-        <li> ADC: 8x ±12V DAS with 16-Bit.</li>
-        <li> DAC: 4x ±10V with 12-Bit.</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/PCIE_BaseCard2d.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE_BaseCard1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE_BaseCard2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE_BaseCard3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE_BaseCard4.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/PCIE6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-      project19: `
-        <h3>Flight Controller</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "Flight Controller based on the Pixhawk 6X FMUv6X Open Standard, combined with the Raspberry Pi CM5, camera, and 4G connectivity, forms an intelligent UAV platform that delivers safe flight control, image processing, network connectivity, and advanced automation for industrial and commercial applications.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> FMU Processor: STM32H753.</li>
-        <li> IO Processor: STM32F103.</li>
-        <li> SoM:  Raspberry Pi Compute Module 5 (CM5) .</li>
-        <li> Sensor : 3x Accel & Gyroscope, 2x Barometer, 1x Magnetometer</li>
-        <li> Camera : 2x Mipi CSI interface .</li>
-        <li> M2 Connector : Support for modules 4G, 5G, GPS,...</li>
-        <li> Interface: 14x PWM servo outputs, R/C input, Ethernet 100Mbps, 2x GPS port, 2x Can, HDMI, SD Card</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/Fly1.PNG" alt="PCB Design 2D" class="rounded-xl shadow-md mb-2" style="transform: rotate(-90deg);width: 60%;margin: 0 auto;">
-        <img src="./assets/images/Fly2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/Fly3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">s
-        <img src="./assets/images/Fly4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/Fly5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/Fly6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/Fly7.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-      </div>
-      `,
-       project20: `
-        <h3>SoM NPU N6</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "SoM NPU N6 is designed around the high-performance microcontroller, 
-          targeting advanced embedded applications such as AIoT, HMI, industrial equipment, smart cameras, and edge computing. 
-          The module integrates large-capacity memory, a compact architecture, flexible scalability, and strong multimedia support, 
-          helping to shorten hardware development time, reduce costs, and improve the reliability of the final product.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Processor: STM32N6 with NPU for power-efficient edge AI applications.</li>
-        <li> Memory: PSRAM 512 Mbit, Flash 512Mbit.</li>
-        <li> Ethernet 10/100/1000 Mbps .</li>
-        <li> Wireless: Wifi 6, Bluetooth 5</li>
-        <li> LCD: RGB parallel interface.</li>
-        <li> Camera : 1x Mipi CSI port</li>
-        <li> Micro : 4x micro −24 dB ±1 dB @ 94 dB</li>
-        <li> Audio:  112dB Audio Stereo</li>
-        <li> Sensor: 1x Accel & Gyro, 1x Magnetometer, 1x Temp & Humi</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/SOM1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="width: 50%; display: block; margin: 0 auto;">
-        <img src="./assets/images/SoM2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/SoM3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-      </div>
-      `,
-      project21: `
-        <h3>SoM FPGA ATX7</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The SoM FPGA ATX7 System-on-Module (SoM) combines high-end AMD Artix 7 series device with fast DDR3 SDRAM, parallel Quad-SPI Flash and thus forms a complete and powerful embedded processing system. This module is suitable for high-speed applications.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Processor: Artix 7 XC7A35T/100T/200T.</li>
-        <li> Memory: 1 GByte (32-bit) DDR3 SDRAM, 16 MB QSPI Flash.</li>
-        <li> PCIe: 1 x PCIe® Gen2 .</li>
-        <li> I/O:  FPGA I/Os 180 3.3V + 15 1.5V</li>
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/FPGA_SOM.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="width: 68%; display: block; margin: 0 auto;">
-        <img src="./assets/images/FPGA_SOM1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/FPGA_SOM2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-      </div>
-      `,
-      project22: `
-        <h3>IoT Gateway Modbus</h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The IoT Gateway Modbus is a embedded system designed for industrial automation and smart building applications. It supports multiple communication protocols including Modbus RTU/TCP, MQTT, and HTTP, enabling seamless integration with various industrial devices and cloud platforms.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Processor: ESP32C5.</li>
-        <li> Wifi: Dual Band 2.4GHz and 5GHz.</li>
-        <li> Ethernet: 10 / 100M RJ45 connector, 2 KV surge protection .</li>
-        <li> Rs485: Isolated RS485</li>
-        <li> Digital Input: 4x input Opto.</li>
-        <li> ADC: 2x 4-20mA/0-10V.</li>
-        <li> Power Supply: 5-30VDC.</li>
-        
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/modbus2d.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="width: 80%; display: block; margin: 0 auto;">
-        <img src="./assets/images/modbus1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/modbus2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-      </div>
-      `,
-      project23: `
-        <h3>60W Led Driver 12V/5A </h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The 60W Led Driver 12V/5A is a high-efficiency LED driver designed for powering high-power LED arrays. It features constant current output, over-voltage protection, and thermal shutdown to ensure safe and reliable operation in various lighting applications.</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Input: 90 VAC – 265 VAC.</li>
-        <li> Output: 60W-12VDC/5A Isolated.</li>
-        <li> Driver: InnoSwitch™3-EP .</li>
-        <li> Topology: Flyback, Secondary Side SR</li>
-        <li> Freq Switching: 65kHz.</li>
-        <li> Fault Protection: Current Limiting, Over Load, Over Temperature, Over Voltage, Short Circuit.</li>
-        
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/led1.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="width: 80%; display: block; margin: 0 auto;">
-        <img src="./assets/images/Led2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/Led3.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/led4.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/led5.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/led6.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        <img src="./assets/images/led7.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2">
-        
-      </div>
-      `,
-      project24: `
-        <h3>SoM MPU MP2 </h3>
-        <div class="project-details">
-        <p><strong>Description:</strong> "The SoM MPU MP2 is a high-performance embedded module. Featuring a multi-core MPU architecture, support for Linux OS, edge AI capabilities, and a wide range of interfaces, the module is an ideal solution for systems requiring powerful processing, high reliability, and scalable expansion."</p>
-        <p><strong>Specifications:</strong></p>
-        <ul class="feature-list">
-        <li> Processor:  Arm® dual‑core Cortex®‑A35 and Cortex®‑M33 .</li>
-        <li> DRAM: 32‑Gbit LPDDR4.</li>
-        <li> eMMC: 64-Gbit eMMC v5.1 .</li>
-        <li> ETH: 2x Gbit Ethernet (RGMII)</li>
-        <li> Display: 1x MIPI DSI Port.</li>
-        <li> Camera: 1x MIPI CSI-2 Port.</li>
-        <li> USB: 1x USB 3.0, 2x USB 2.0.</li>
-        <li> Connector: 2x 100-pin connectors.</li>
-        
-        </ul>
-        <p><strong>Image:</strong></p>
-        <img src="./assets/images/MP2d.jpg" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/MP3d1.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        <img src="./assets/images/MP3d2.png" alt="PCB Design 3D" class="rounded-xl shadow-md mb-2" style="display: block; margin: 0 auto;">
-        
-        
-      </div>
-      `,
-  };
-
-  const openButtons = document.querySelectorAll('.open-project');
-  const modal = document.getElementById('project-modal');
-  const modalContent = document.getElementById('project-detail');
-  const closeModal = document.querySelector('.close-modal');
-
-  openButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const projectKey = btn.parentElement.getAttribute('data-project');
-      modalContent.innerHTML = projectDetails[projectKey] || "<p>No detail available.</p>";
-      modal.style.display = 'block';
-    });
-  });
-
-  closeModal.onclick = () => { modal.style.display = 'none'; };
-  window.onclick = (event) => { if (event.target == modal) modal.style.display = 'none'; };
-</script>
-
-
-
-
-      
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-       
-
-<section class="contact-form">
-
-  <h3 class="h3 form-title">Contact Form</h3>
-
-  <form
-    action="https://submit.jotform.com/submit/253633814999069/"
-    method="POST"
-    class="form"
-    data-form>
-
-    <div class="input-wrapper">
-      <!-- Full name -->
-      <input
-        type="text"
-        name="q3_fullName"
-        class="form-input"
-        placeholder="Full name"
-        required
-        data-form-input>
-
-      <!-- Email -->
-      <input
-        type="email"
-        name="q4_email"
-        class="form-input"
-        placeholder="Email address"
-        required
-        data-form-input>
-    </div>
-
-    <!-- Message -->
-    <textarea
-      name="q5_message"
-      class="form-input"
-      placeholder="Your Message"
-      required
-      data-form-input></textarea>
-
-    <button class="form-btn" type="submit" data-form-btn>
-      <ion-icon name="paper-plane"></ion-icon>
-      <span>Send Message</span>
-    </button>
-
-  </form>
-
-</section>
-
-      </article>
-
-    </div>
-
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <p>© <span data-year></span> Tinh Ho · Hardware Design Engineer</p>
+    <a href="#top">Back to top</a>
+  </footer>
 
+  <!-- Project detail drawer -->
+  <div class="drawer" data-drawer hidden>
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer-close" type="button" data-drawer-close aria-label="Close">×</button>
+      <div class="drawer-body" data-drawer-body></div>
+    </aside>
+  </div>
 
-
-
-
-  <!--
-    - custom js link
-  -->
+  <script src="./assets/js/projects.js"></script>
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
-
 </html>
