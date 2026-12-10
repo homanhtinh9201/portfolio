@@ -73,56 +73,76 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "flight",
-    title: "Flight Controller",
-    category: "uav",
+    id: "egw32-p4",
+    title: "ESP32-P4 7″ MIPI HMI Gateway",
+    category: "iot",
     featured: true,
-    thumb: "./assets/images/fly.png",
-    summary: "Pixhawk 6X-class FMU paired with CM5, CSI cameras, and cellular for industrial UAV autonomy.",
-    problem: "Industrial UAV platforms needed safe flight control plus onboard vision and network connectivity.",
-    approach: "Combined FMUv6X dual-MCU architecture with Raspberry Pi CM5, redundant IMUs, MIPI cameras, and M.2 modem options.",
-    outcome: "Intelligent UAV controller for commercial flight, imaging, and automation.",
+    thumb: "./assets/images/egw32-p4-assembly.png",
+    summary: "ESP32-P4 + C6 gateway with 7″ MIPI-DSI touch HMI, camera, Ethernet RMII, and industrial field I/O.",
+    problem: "Sites needed a Linux-class HMI gateway with modern wireless, local display, and mixed analog/digital control on one board.",
+    approach: "Built around Waveshare ESP32-P4-Module (P4NRW32 + on-module C6): MIPI-DSI 7″ IPS + GT911, MIPI-CSI, LAN8742A RMII Ethernet, MCP3564R AI, and RS485/CAN selectable fieldbus.",
+    outcome: "Compact HMI edge controller for dashboards, sensing, and plant-floor automation.",
     specs: [
-      "FMU STM32H753 + IO STM32F103",
-      "Raspberry Pi CM5 companion",
-      "3× accel/gyro, 2× baro, magnetometer",
-      "2× MIPI CSI, HDMI, Ethernet",
-      "M.2 for 4G/5G/GPS modules",
-      "14× PWM, RC, GPS, CAN"
+      "ESP32-P4NRW32 + ESP32-C6 (Wi-Fi 6 / BLE 5 / Zigbee or Thread)",
+      "7″ 1024×600 IPS MIPI-DSI + capacitive touch",
+      "MIPI-CSI 2-lane camera FFC",
+      "10/100 Ethernet RMII (LAN8742A)",
+      "6× AI 4–20 mA / 0–10 V (MCP3564R), 4× opto DI, 2× relay",
+      "RS485 or CAN (assembly option), 9–36 VDC"
     ],
     images: [
-      "./assets/images/Fly1.png",
-      "./assets/images/Fly2.png",
-      "./assets/images/Fly3.png",
-      "./assets/images/Fly4.jpg",
-      "./assets/images/Fly5.jpg",
-      "./assets/images/Fly6.jpg"
+      "./assets/images/egw32-p4-enclosure.png",
+      "./assets/images/egw32-p4-3d-top.png",
+      "./assets/images/egw32-p4-3d-bot.png"
     ]
   },
   {
-    id: "iot-gateway",
-    title: "Multi-Protocol IoT Gateway",
+    id: "egw32-s3",
+    title: "ESP32-S3 Dual-Radio Edge Gateway",
     category: "iot",
-    featured: true,
-    thumb: "./assets/images/IoT_Gateway_Rev_1_1C.jpg",
-    summary: "Dual-core gateway bridging 4G, LoRa, Zigbee, BLE, Wi-Fi with rich industrial I/O and HMI.",
-    problem: "Smart sites needed one controller to unify wireless protocols, analog/digital I/O, and local HMI.",
-    approach: "Designed dual-core MCU system with multi-radio stack, 4–20 mA / relay banks, CAN/RS485, and 7-inch touch UI.",
-    outcome: "Field gateway for discovery, automation, and cloud sync across heterogeneous devices.",
+    featured: false,
+    thumb: "./assets/images/egw32-s3-assembly.png",
+    summary: "ESP32-S3 host + ESP32-C6 mesh co-processor with Ethernet, industrial I/O, and optional 4G / LoRa SKUs.",
+    problem: "Commercial IIoT deployments needed a mid-tier gateway bridging Wi-Fi/BLE, Zigbee/Thread, Ethernet, and field sensors without a full industrial secure MCU platform.",
+    approach: "Evolved the eNODE32 architecture: S3-N16R8 host, C6 radio co-processor, W5500 Ethernet, MCP3564 precision AI, RS485/CAN, and SKU options for EG915N 4G and LoRaWAN.",
+    outcome: "Production-oriented edge gateway spanning wireless mesh, wired backhaul, and mixed I/O.",
     specs: [
-      "Dual-core Cortex-M4/M7",
-      "LTE-CAT1 / NB-IoT, Wi-Fi/BLE, LoRaWAN, Zigbee 3.0",
-      "8× AI, 4× AO, 8× DI, 8× relay",
-      "RS485 + 2× CAN",
-      "7-inch touch display",
-      "5–30 VDC supply"
+      "ESP32-S3-WROOM-1U (16 MB Flash + 8 MB PSRAM)",
+      "ESP32-C6 Zigbee 3.0 / Thread / BLE co-processor",
+      "W5500 10/100 Ethernet + Wi-Fi 2.4 GHz",
+      "Optional LTE Cat.1 (EG915N) and LoRaWAN SKUs",
+      "4× AI 4–20 mA / 0–10 V (MCP3564), DI/DO/relay banks",
+      "RS485 Modbus (+ isolated option), CAN, 7–36 VDC"
     ],
     images: [
-      "./assets/images/UGateway2D.png",
-      "./assets/images/IoT_Gateway_Rev_1_1C3d2.png",
-      "./assets/images/IoT_Gateway_Rev_1_1C3d3.png",
-      "./assets/images/mgw1.jpg",
-      "./assets/images/mgw2.jpg"
+      "./assets/images/egw32-s3-assembly.png",
+      "./assets/images/egw32-s3-top.png",
+      "./assets/images/egw32-s3-bot.png"
+    ]
+  },
+  {
+    id: "bldc-gan",
+    title: "GaN BLDC Servo Driver Ø50",
+    category: "motor",
+    featured: true,
+    thumb: "./assets/images/bldc-top.png",
+    summary: "Round Ø50 mm BLDC/PMSM servo drive with 3× GaN half-bridges, inline current sense, and on-board magnetic encoder.",
+    problem: "Robot joints and hub motors needed a compact high-efficiency drive that mounts behind the stator without a bulky Si MOSFET stage.",
+    approach: "Replaced DRV8323 + discrete FETs with 3× LMG2100R044 GaN half-bridges, INA241 phase current sense, external RC dead-time, STM32G474 control, AS5047P encoder, and CAN-FD.",
+    outcome: "Prototype Ø50 servo driver for actuators and wheel hubs, targeting 24–48 V and tens of amps continuous with proper heatsinking.",
+    specs: [
+      "10–51 VDC input (24–48 V recommended), XT30",
+      "3× GaN half-bridge LMG2100R044 (DRV7163A footprint option)",
+      "≤ 30 A peak phase / ~10–20 A rms continuous (thermal-limited)",
+      "STM32G474 + AS5047P 14-bit magnetic encoder",
+      "3× INA241 inline shunt sense, CAN-FD 5 Mbps",
+      "Ø50 mm, 4-layer PCB, AUX1/AUX2 expansion"
+    ],
+    images: [
+      "./assets/images/bldc-top.png",
+      "./assets/images/bldc-bot.png",
+      "./assets/images/bldc-housing.png",
+      "./assets/images/bldc-wheel.png"
     ]
   },
   {
@@ -147,30 +167,6 @@ window.PORTFOLIO_PROJECTS = [
       "./assets/images/BCM4.jpg",
       "./assets/images/BCM8.jpg",
       "./assets/images/BCM1.jpg"
-    ]
-  },
-  {
-    id: "npu-som",
-    title: "SoM NPU N6",
-    category: "som",
-    featured: false,
-    thumb: "./assets/images/som.png",
-    summary: "STM32N6 edge-AI module with PSRAM/Flash, Gigabit Ethernet, Wi-Fi 6, and multimedia I/O.",
-    problem: "AIoT and HMI products needed a ready NPU module instead of full custom MCU boards.",
-    approach: "Packed STM32N6 with memory, Ethernet, Wi-Fi 6/BT5, CSI/RGB, audio, and on-board sensors in a compact SoM.",
-    outcome: "Faster edge-AI product cycles with reusable hardware island.",
-    specs: [
-      "STM32N6 with NPU",
-      "PSRAM 512 Mbit, Flash 512 Mbit",
-      "10/100/1000 Ethernet",
-      "Wi-Fi 6 + Bluetooth 5",
-      "RGB LCD + MIPI CSI",
-      "IMU, magnetometer, temp/humidity"
-    ],
-    images: [
-      "./assets/images/SOM1.jpg",
-      "./assets/images/SoM2.png",
-      "./assets/images/SoM3.png"
     ]
   },
   {
@@ -220,32 +216,6 @@ window.PORTFOLIO_PROJECTS = [
       "./assets/images/G103Rev4.2H.png",
       "./assets/images/logger1.jpg",
       "./assets/images/logger2.jpg"
-    ]
-  },
-  {
-    id: "cm5-gw",
-    title: "CM5 Edge Gateway",
-    category: "iot",
-    featured: false,
-    thumb: "./assets/images/CM5-GW-board.jpg",
-    summary: "Raspberry Pi CM5 carrier with LTE, LoRa, Zigbee, PoE Gigabit, and PCIe M.2 expansion.",
-    problem: "Edge IoT deployments needed a powerful Linux gateway with multi-radio and industrial power options.",
-    approach: "Designed CM5 carrier with CAT4, LoRaWAN, Zigbee, PoE Ethernet, MIPI, HDMI, and M-Key PCIe.",
-    outcome: "Deployable edge gateway/controller with pre-config friendly hardware.",
-    specs: [
-      "Raspberry Pi CM5 SoM",
-      "LTE CAT4, LoRaWAN 915 MHz, Zigbee 3.0",
-      "Gigabit Ethernet with PoE",
-      "M.2 M-Key PCIe",
-      "2× MIPI DSI/CSI, Mini HDMI",
-      "5–30 VDC / USB-C / PoE"
-    ],
-    images: [
-      "./assets/images/CM52d.PNG",
-      "./assets/images/CM5_TOP.jpg",
-      "./assets/images/CM5_BOT.jpg",
-      "./assets/images/CM5-1.jpg",
-      "./assets/images/CM5-2.jpg"
     ]
   },
   {
@@ -518,7 +488,7 @@ window.PORTFOLIO_CATEGORIES = [
   { id: "som", label: "SoM" },
   { id: "fpga", label: "FPGA" },
   { id: "iot", label: "IoT" },
-  { id: "automotive", label: "Automotive" },
-  { id: "uav", label: "UAV & Drone" },
-  { id: "power", label: "Power" }
+  { id: "motor", label: "Motor" },
+  { id: "power", label: "Power" },
+  { id: "automotive", label: "Automotive" }
 ];

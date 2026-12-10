@@ -1,0 +1,78 @@
+{
+  "updated": "2026-11-17",
+  "note": "Original paths on this machine; slim/ excludes History,__Previews,Project Logs,.history; links/ are directory junctions to full originals.",
+  "projects": [
+    {
+      "id": "pcie-base",
+      "portfolio": ["pcie", "PCIe FPGA Base Card"],
+      "origin": "E:\\22.PCIe\\3.PCB\\Rev2.0\\20B",
+      "link": "hardware-sources/links/pcie-base",
+      "slim": "hardware-sources/slim/pcie-base",
+      "tools": ["Altium"]
+    },
+    {
+      "id": "mp2-som",
+      "portfolio": ["mp2", "SoM MPU MP2", "HBQ-MP2-Core-MPU"],
+      "origin": "E:\\27.SoM\\STM32MP\\Rev10",
+      "link": "hardware-sources/links/mp2-som",
+      "slim": "hardware-sources/slim/mp2-som",
+      "tools": ["Altium"]
+    },
+    {
+      "id": "fpga-som-atx7",
+      "portfolio": ["fpga-som", "SoM FPGA ATX7"],
+      "origin": "E:\\27.SoM\\FPGA_SOM_ATX7\\Rev10a",
+      "link": "hardware-sources/links/fpga-som-atx7",
+      "slim": "hardware-sources/slim/fpga-som-atx7",
+      "tools": ["Altium", "KiCad?"]
+    },
+    {
+      "id": "stm32u5",
+      "portfolio": ["archive", "STM32 U5"],
+      "origin": "E:\\24.IOT\\6.STM\\4.U5\\Rev1.0\\PCB",
+      "link": "hardware-sources/links/stm32u5",
+      "slim": "hardware-sources/slim/stm32u5",
+      "tools": ["Altium"]
+    },
+    {
+      "id": "egw32-s3",
+      "portfolio": ["egw32-s3", "eGW32-S3"],
+      "origin": "E:\\24.IOT\\28.eGW32\\S3\\rev10",
+      "link": "hardware-sources/links/egw32-s3",
+      "slim": "hardware-sources/slim/egw32-s3",
+      "tools": ["Altium", "KiCad import"]
+    },
+    {
+      "id": "egw32-p4",
+      "portfolio": ["egw32-p4", "ESP32-P4 HMI GW"],
+      "origin": "E:\\24.IOT\\28.eGW32\\P4\\Rev1.0",
+      "link": "hardware-sources/links/egw32-p4",
+      "slim": "hardware-sources/slim/egw32-p4",
+      "tools": ["KiCad"]
+    },
+    {
+      "id": "enode",
+      "portfolio": ["eNode", "archive"],
+      "origin": "E:\\24.IOT\\29.eNode\\Rev3.0",
+      "link": "hardware-sources/links/enode",
+      "slim": "hardware-sources/slim/enode",
+      "tools": ["Altium"]
+    },
+    {
+      "id": "bsen",
+      "portfolio": ["BSEN", "archive"],
+      "origin": "E:\\24.IOT\\30.BSEN\\Rev30",
+      "link": "hardware-sources/links/bsen",
+      "slim": "hardware-sources/slim/bsen",
+      "tools": ["Altium"]
+    },
+    {
+      "id": "bldc-gan",
+      "portfolio": ["bldc-gan", "GaN BLDC Ø50"],
+      "origin": "E:\\28.BLDC Driver\\PCB\\Rev1.0",
+      "link": "hardware-sources/links/bldc-gan",
+      "slim": "hardware-sources/slim/bldc-gan",
+      "tools": ["KiCad"]
+    }
+  ]
+}

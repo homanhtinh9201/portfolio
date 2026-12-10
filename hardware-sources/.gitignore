@@ -1,0 +1,4 @@
+# Local only — do not commit multi-GB PCB trees
+links/
+slim/
+*.log

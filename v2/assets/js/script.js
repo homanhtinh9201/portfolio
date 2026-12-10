@@ -1,0 +1,306 @@
+'use strict';
+
+(function () {
+  const projects = window.PORTFOLIO_PROJECTS || [];
+  const categories = window.PORTFOLIO_CATEGORIES || [];
+  const CONTACT_EMAIL = 'homanhtinh9201@gmail.com';
+
+  const categoryLabel = (id) => {
+    const found = categories.find((c) => c.id === id);
+    return found ? found.label : id;
+  };
+
+  const statusClass = (status) => {
+    const s = (status || '').toLowerCase();
+    if (s.includes('mass') || s.includes('production')) return '';
+    if (s.includes('design')) return ' is-design';
+    if (s.includes('dvt') || s.includes('evt') || s.includes('pilot')) return ' is-dvt';
+    if (s.includes('proto') || s.includes('poc')) return ' is-proto';
+    return ' is-lab';
+  };
+
+  const statusTag = (status) =>
+    status ? `<span class="tag tag-status${statusClass(status)}">${status}</span>` : '';
+
+  const tagList = (tags) => (tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+
+  const listHtml = (items) => (items || []).map((s) => `<li>${s}</li>`).join('');
+
+  const imgSrc = (img) => (typeof img === 'string' ? img : img.src);
+
+  const thumbHtml = (p) => {
+    const src = p.thumb || (p.images && p.images[0] ? imgSrc(p.images[0]) : '');
+    if (!src) return '';
+    return `<img src="${src}" alt="${p.title}" loading="lazy">${p.thumbAI ? '<span class="ai-badge">Ảnh minh họa</span>' : ''}`;
+  };
+
+  /* Header + mobile nav */
+  const header = document.querySelector('[data-header]');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
+
+  const onScroll = () => {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setNav = (open) => {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute('aria-expanded', String(open));
+    mobileNav.hidden = !open;
+  };
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNav(false)));
+  }
+
+  const yearEl = document.querySelector('[data-year]');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const prev = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+        btn.textContent = 'Đã copy';
+      } catch (_) {
+        btn.textContent = 'Không copy được';
+      }
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1400);
+    });
+  });
+
+  const revealPhone = document.querySelector('[data-reveal-phone]');
+  const phoneLink = document.querySelector('[data-phone-link]');
+  if (revealPhone && phoneLink) {
+    revealPhone.addEventListener('click', () => {
+      phoneLink.hidden = false;
+      revealPhone.hidden = true;
+      phoneLink.focus();
+    });
+  }
+
+  /* Contact form: POST to endpoint if configured, otherwise open the mail client */
+  const form = document.querySelector('[data-form]');
+  if (form) {
+    const endpoint = (form.getAttribute('data-endpoint') || '').trim();
+    const status = form.querySelector('[data-form-status]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (!endpoint) {
+        const subject = encodeURIComponent(`[Portfolio] ${data.get('name') || ''}`);
+        const body = encodeURIComponent(`${data.get('message') || ''}\n\n— ${data.get('name') || ''} <${data.get('email') || ''}>`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        return;
+      }
+      if (status) status.textContent = 'Đang gửi…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        if (status) status.textContent = 'Đã gửi. Mình sẽ phản hồi sớm.';
+      } catch (_) {
+        if (status) status.textContent = `Gửi không thành công — vui lòng email trực tiếp ${CONTACT_EMAIL}.`;
+      }
+    });
+  }
+
+  /* Case study drawer */
+  const drawer = document.querySelector('[data-drawer]');
+  const drawerPanel = drawer ? drawer.querySelector('.drawer-panel') : null;
+  const drawerBody = document.querySelector('[data-drawer-body]');
+  let lastFocus = null;
+
+  const renderCase = (project) => {
+    const specsRows = (project.specs || [])
+      .map((row) => `<tr><th>${row[0]}</th><td>${row[1]}</td></tr>`)
+      .join('');
+    const specsTable = specsRows ? `<table class="specs-table"><tbody>${specsRows}</tbody></table>` : '';
+
+    const deltaRows = (project.delta || [])
+      .map((row) => `<tr><th>${row[0]}</th><td>${row[1]}</td><td>${row[2]}</td></tr>`)
+      .join('');
+    const deltaTable = deltaRows
+      ? `<table class="specs-table" style="margin-top:0.85rem"><thead><tr><th>Hạng mục</th><th>${
+          project.deltaHead ? project.deltaHead[0] : 'Gốc'
+        }</th><th>${project.deltaHead ? project.deltaHead[1] : 'Thiết kế của tôi'}</th></tr></thead><tbody>${deltaRows}</tbody></table>`
+      : '';
+
+    const credit = project.credit ? `<div class="credit-box"><strong>Nguồn &amp; phạm vi</strong>${project.credit}</div>` : '';
+
+    const section = (title, inner) => (inner ? `<div class="drawer-section"><h3>${title}</h3>${inner}</div>` : '');
+
+    const isDeep = Boolean(project.overview || project.challenges);
+    const parts = isDeep
+      ? [
+          ['Overview &amp; Specs', `<p>${project.overview || ''}</p>${specsTable ? `<div style="margin-top:0.85rem">${specsTable}</div>` : ''}${credit}`],
+          ['Design delta', project.delta ? deltaTable : ''],
+          ['Engineering Challenges', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
+          ['Architecture &amp; Design Decisions', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
+          ['Lab Bring-up &amp; Validation', project.validation ? `<p>${project.validation}</p>` : ''],
+          ['Outcome', project.outcome ? `<p>${project.outcome}</p>` : '']
+        ].filter((p) => p[1])
+      : [['Overview', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
+    const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
+
+    const gallery = (project.images || [])
+      .map((img) => {
+        const cap = typeof img === 'string' ? '' : img.cap || '';
+        return `<figure><img src="${imgSrc(img)}" alt="${project.title}${cap ? ' — ' + cap : ''}" loading="lazy">${
+          cap ? `<figcaption>${cap}</figcaption>` : ''
+        }</figure>`;
+      })
+      .join('');
+
+    return `
+      <p class="case-meta">${categoryLabel(project.category)} · Case study</p>
+      <h2 id="drawer-title">${project.title}</h2>
+      <div class="case-tags">${statusTag(project.status)}${tagList(project.tags)}</div>
+      ${body}
+      ${gallery ? section('Gallery', `<div class="drawer-gallery">${gallery}</div>`) : ''}
+    `;
+  };
+
+  const focusables = () =>
+    drawerPanel
+      ? [...drawerPanel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((el) => !el.hidden)
+      : [];
+
+  const openProject = (id, { push = true } = {}) => {
+    const project = projects.find((p) => p.id === id);
+    if (!project || !drawer || !drawerBody) return;
+    if (drawer.hidden) lastFocus = document.activeElement;
+    drawerBody.innerHTML = renderCase(project);
+    drawer.hidden = false;
+    document.body.classList.add('drawer-open');
+    if (drawerPanel) drawerPanel.scrollTop = 0;
+    const closeBtn = drawer.querySelector('.drawer-close');
+    if (closeBtn) closeBtn.focus();
+    if (push && location.hash !== `#case-${id}`) history.pushState(null, '', `#case-${id}`);
+  };
+
+  const closeDrawer = ({ push = true } = {}) => {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    document.body.classList.remove('drawer-open');
+    if (push && location.hash.startsWith('#case-')) history.pushState(null, '', location.pathname + location.search);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => closeDrawer()));
+
+  window.addEventListener('keydown', (e) => {
+    if (!drawer || drawer.hidden) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  const syncFromHash = () => {
+    const m = location.hash.match(/^#case-([\w-]+)$/);
+    if (m) openProject(m[1], { push: false });
+    else closeDrawer({ push: false });
+  };
+  window.addEventListener('popstate', syncFromHash);
+
+  /* Featured */
+  const featuredRoot = document.querySelector('[data-featured-list]');
+  if (featuredRoot) {
+    featuredRoot.innerHTML = projects
+      .filter((p) => p.featured)
+      .map(
+        (p) => `
+      <button type="button" class="case-card" data-open="${p.id}">
+        <div class="case-card-media">${thumbHtml(p)}</div>
+        <div class="case-card-body">
+          <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+          <h3>${p.title}</h3>
+          <p>${p.card || p.summary || ''}</p>
+          <span class="case-link">Xem case study →</span>
+        </div>
+      </button>`
+      )
+      .join('');
+  }
+
+  /* Archive list + filters */
+  const filterBar = document.querySelector('[data-filter-bar]');
+  const list = document.querySelector('[data-project-grid]');
+  let activeFilter = 'all';
+  const archive = projects.filter((p) => !p.featured);
+
+  const renderArchive = () => {
+    if (!list) return;
+    const items = archive.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+    list.innerHTML = items.length
+      ? items
+          .map(
+            (p) => `
+        <li>
+          <button type="button" class="archive-card" data-open="${p.id}">
+            <div class="archive-media">${thumbHtml(p)}</div>
+            <div class="archive-body">
+              <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+              <span class="archive-title">${p.title}</span>
+              <span class="archive-desc">${p.card || p.summary || ''}</span>
+            </div>
+          </button>
+        </li>`
+          )
+          .join('')
+      : `<li class="archive-empty">Không có board nào khác trong nhóm này — xem phần Case studies.</li>`;
+  };
+
+  if (filterBar) {
+    const used = new Set(archive.map((p) => p.category));
+    filterBar.innerHTML = categories
+      .filter((c) => c.id === 'all' || used.has(c.id))
+      .map(
+        (c) =>
+          `<button type="button" data-filter="${c.id}" aria-pressed="${c.id === 'all'}" class="${
+            c.id === 'all' ? 'is-active' : ''
+          }">${c.label}</button>`
+      )
+      .join('');
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeFilter = btn.getAttribute('data-filter');
+      filterBar.querySelectorAll('button').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      renderArchive();
+    });
+  }
+
+  renderArchive();
+
+  document.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) openProject(openBtn.getAttribute('data-open'));
+  });
+
+  syncFromHash();
+})();
