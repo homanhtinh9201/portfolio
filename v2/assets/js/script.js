@@ -244,6 +244,54 @@
       .join('');
   }
 
+  /* Hero slideshow — AI thumbnails */
+  const heroRoot = document.querySelector('[data-hero-slides]');
+  if (heroRoot) {
+    const slides = projects.filter((p) => p.thumb && p.thumbAI);
+    heroRoot.innerHTML =
+      slides
+        .map(
+          (p, i) => `<button type="button" class="hero-slide${i === 0 ? ' is-active' : ''}" data-open="${p.id}" aria-label="${p.title}" tabindex="${i === 0 ? 0 : -1}">
+            <img src="${p.thumb}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+            <span class="ai-badge">Ảnh minh họa</span><span class="hero-slide-cap">${p.title}</span></button>`
+        )
+        .join('') +
+      `<div class="hero-dots">${slides.map((_, i) => `<button type="button" aria-label="Ảnh ${i + 1}" data-dot="${i}"${i === 0 ? ' class="is-active"' : ''}></button>`).join('')}</div>`;
+    const els = [...heroRoot.querySelectorAll('.hero-slide')];
+    const dots = [...heroRoot.querySelectorAll('[data-dot]')];
+    let cur = 0;
+    let timer = null;
+    const show = (n) => {
+      els[cur].classList.remove('is-active');
+      els[cur].tabIndex = -1;
+      dots[cur].classList.remove('is-active');
+      cur = (n + els.length) % els.length;
+      els[cur].classList.add('is-active');
+      els[cur].tabIndex = 0;
+      dots[cur].classList.add('is-active');
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => {
+      if (!reduce && !timer) timer = setInterval(() => show(cur + 1), 3500);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+    heroRoot.addEventListener('mouseenter', stop);
+    heroRoot.addEventListener('mouseleave', start);
+    heroRoot.addEventListener('focusin', stop);
+    heroRoot.addEventListener('focusout', start);
+    heroRoot.addEventListener('click', (e) => {
+      const d = e.target.closest('[data-dot]');
+      if (d) {
+        e.stopPropagation();
+        show(Number(d.dataset.dot));
+      }
+    });
+    start();
+  }
+
   /* Archive list + filters */
   const filterBar = document.querySelector('[data-filter-bar]');
   const list = document.querySelector('[data-project-grid]');

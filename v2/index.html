@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tinh Ho — Senior Hardware R&amp;D Engineer. End-to-end Hardware R&amp;D: System Architecture, High-speed PCB, Power Electronics, Industrial IoT, ECU Hardware Validation.">
+  <meta name="description" content="Tinh Ho — Kỹ sư Hardware R&amp;D 7 năm kinh nghiệm: high-speed, high-density multi-layer PCB, Industrial IoT / Edge, SoM, Automotive ECU Validation.">
   <title>Tinh Ho — Senior Hardware R&D Engineer</title>
   <link rel="canonical" href="https://homanhtinh9201.github.io/portfolio/v2/">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=2.9">
+  <link rel="stylesheet" href="./assets/css/style.css?v=3.4">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -60,22 +60,23 @@
         <p class="hero-kicker">SENIOR HARDWARE R&amp;D ENGINEER</p>
         <h1 class="hero-brand">Tinh Ho</h1>
         <p class="hero-lead">
-          Thiết kế phần cứng nhúng từ <em>system architecture đến bring-up</em>: schematic, PCB high-speed 6 lớp có impedance control,
-          power electronics, validation và hồ sơ sản xuất. Lĩnh vực: SoM MPU/FPGA, Industrial IoT, ECU hardware validation.
+          Kỹ sư Hardware R&amp;D 7 năm kinh nghiệm trong thiết kế mạch <em>high-speed, high-density multi-layer PCB</em>;
+          trực tiếp triển khai và bring-up nhiều dự án thực tế từ Industrial IoT / Edge, SoM đến các hệ thống giả lập
+          và kiểm thử phần cứng Automotive ECU Validation.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#featured">Xem dự án</a>
           <a class="btn btn-secondary" href="#contact">Liên hệ</a>
         </div>
         <ul class="hero-metrics" aria-label="Số liệu">
-          <li><strong>6+</strong><span>năm phần cứng (2019 – nay)</span></li>
+          <li><strong>7</strong><span>năm phần cứng (12/2019 – nay)</span></li>
           <li><strong>20+</strong><span>board đã thiết kế</span></li>
           <li><strong>6L</strong><span>stack-up impedance control</span></li>
-          <li><strong>500+</strong><span>logger đã sản xuất</span></li>
+          <li><strong>341</strong><span>linh kiện trên SoM MP2 92 × 64 mm</span></li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="./assets/images/mp2-top.webp" alt="" class="hero-board" width="885" height="639" fetchpriority="high">
+      <div class="hero-visual">
+        <div class="hero-slides" data-hero-slides aria-roledescription="carousel" aria-label="Ảnh minh họa các dự án"></div>
         <div class="hero-grid"></div>
       </div>
     </section>
@@ -83,28 +84,37 @@
     <section class="section capabilities" id="capabilities">
       <div class="section-head">
         <h2>Năng lực</h2>
-        <p>Feasibility / PoC → System Architecture → Schematic → Layout (SI/PI) → Bring-up &amp; Lab Validation.</p>
       </div>
       <ul class="capability-rail">
         <li>
           <span class="cap-index">01</span>
-          <h3>SoM &amp; FPGA Architecture</h3>
-          <p>Module MPU / FPGA và carrier board 6 lớp: LPDDR4 / DDR3, PCIe, MIPI CSI / DSI, USB 3.0; impedance profile 50 / 90 / 100 Ω.</p>
+          <h3>Kiến trúc hệ thống</h3>
+          <ul class="cap-list"><li>Phân tích yêu cầu, chọn linh kiện chủ chốt</li><li>Kiến trúc nguồn, bus giao tiếp, tài nguyên chân</li><li>Bài toán cơ khí, nhiệt, môi trường</li><li>Tối ưu cho sản xuất, kiểm thử và chuỗi cung ứng</li></ul>
         </li>
         <li>
           <span class="cap-index">02</span>
-          <h3>Industrial IoT &amp; Edge</h3>
-          <p>Gateway và node cảm biến: 4G, LoRa, Zigbee, Wi-Fi / BLE; ngõ vào 4–20 mA, PT100, RS-485 isolation; bảo vệ quá áp, ultra-low power.</p>
+          <h3>Schematic</h3>
+          <ul class="cap-list"><li>Thiết kế mạch chức năng và nguồn chuẩn xác</li><li>Tư duy bảo vệ và chống nhiễu ngay từ nguyên lý</li><li>Tổ chức bản vẽ chuyên nghiệp, kiểm soát lỗi</li></ul>
         </li>
         <li>
           <span class="cap-index">03</span>
-          <h3>ECU Hardware Validation</h3>
-          <p>Loadbox, breakout box, test bench để test và validation phần cứng ECU (BCM, CCU, Gateway, MHU): load simulation, relay matrix, đo lường, điều khiển từ PC.</p>
+          <h3>Layout PCB</h3>
+          <ul class="cap-list"><li>Thiết kế stack-up, kiểm soát trở kháng</li><li>Toàn vẹn tín hiệu (SI) và toàn vẹn nguồn (PI)</li><li>Quy hoạch bố trí linh kiện, phân vùng nhiễu</li><li>Tương thích điện từ (EMC), quản lý nhiệt</li><li>Tối ưu sản xuất (DFM), kiểm tra lỗi</li></ul>
         </li>
         <li>
           <span class="cap-index">04</span>
-          <h3>Power Electronics &amp; Motor</h3>
-          <p>Multi-rail buck / boost / flyback, power sequencing, LED power AC-DC, driver BLDC GaN.</p>
+          <h3>Bring-Up</h3>
+          <ul class="cap-list"><li>Quy trình cấp nguồn an toàn, kiểm tra tĩnh</li><li>Nạp firmware khởi tạo, kiểm tra giao tiếp cơ bản bằng tool test tự động</li><li>Sử dụng thành thạo thiết bị đo lường phòng lab</li><li>Gỡ lỗi phần cứng, xử lý tình huống thực tế</li><li>Kiểm thử độ tin cậy và tài liệu hóa</li></ul>
+        </li>
+        <li>
+          <span class="cap-index">05</span>
+          <h3>Quản lý sản xuất</h3>
+          <ul class="cap-list"><li>Chuyển giao hồ sơ sản xuất chuẩn xác</li><li>Làm việc với nhà cung cấp và gia công PCBA (chủ yếu JLC)</li><li>Kiểm soát phiên bản</li><li>Triển khai quy trình kiểm thử sản xuất</li><li>Đóng gói hoàn thiện, bàn giao thương mại</li></ul>
+        </li>
+        <li>
+          <span class="cap-index">06</span>
+          <h3>Quản lý đội nhóm</h3>
+          <ul class="cap-list"><li>Phân công công việc, quản lý tiến độ dự án</li><li>Thiết lập tiêu chuẩn, kiểm soát chất lượng</li><li>Đào tạo và hướng dẫn kỹ thuật</li></ul>
         </li>
       </ul>
     </section>
@@ -286,7 +296,7 @@
     </aside>
   </div>
 
-  <script src="./assets/js/projects.js?v=2.9"></script>
-  <script src="./assets/js/script.js?v=2.9"></script>
+  <script src="./assets/js/projects.js?v=3.4"></script>
+  <script src="./assets/js/script.js?v=3.4"></script>
 </body>
 </html>
