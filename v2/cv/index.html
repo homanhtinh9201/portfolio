@@ -22,8 +22,8 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
-    font-size: 8.7pt;
-    line-height: 1.42;
+    font-size: 8.5pt;
+    line-height: 1.38;
     color: var(--ink);
     background: #c9cdd1;
   }
@@ -41,28 +41,28 @@
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { body { background: #fff; } .page { margin: 0; } }
 
-  aside { background: var(--side); padding: 14mm 7mm 12mm 9mm; border-right: 1px solid var(--line); }
-  main { padding: 14mm 11mm 12mm 9mm; }
+  aside { background: var(--side); padding: 12mm 7mm 10mm 9mm; border-right: 1px solid var(--line); }
+  main { padding: 12mm 11mm 10mm 9mm; }
 
   .mono { font-family: "JetBrains Mono", Consolas, monospace; }
   h1 { font-size: 23pt; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
   .role { margin-top: 2.5mm; color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; }
-  .summary { margin-top: 5mm; font-size: 9.6pt; color: #2b3138; }
+  .summary { margin-top: 3mm; font-size: 9.4pt; color: #2b3138; }
 
   h2 {
     font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent); margin: 7mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--accent);
+    color: var(--accent); margin: 5mm 0 2.4mm; padding-bottom: 1.2mm; border-bottom: 1.5px solid var(--accent);
   }
-  aside h2 { margin-top: 6.5mm; }
+  aside h2 { margin-top: 5mm; }
   aside h2:first-child { margin-top: 0; }
 
-  .contact li { list-style: none; display: grid; gap: 0.2mm; margin-bottom: 2.4mm; }
+  .contact li { list-style: none; display: grid; gap: 0.2mm; margin-bottom: 1.8mm; }
   .contact .k { font-size: 7pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
   .contact a, .contact span { color: var(--ink); text-decoration: none; font-size: 8.2pt; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 1.3mm; }
   .chip { font-size: 7.6pt; padding: 0.6mm 1.8mm; border: 1px solid #c8ced4; border-radius: 1mm; background: #fff; }
-  .sub { font-size: 7.4pt; font-weight: 600; color: var(--muted); margin: 3mm 0 1.4mm; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sub { font-size: 7.4pt; font-weight: 600; color: var(--muted); margin: 2.2mm 0 1.2mm; text-transform: uppercase; letter-spacing: 0.06em; }
   .sub:first-of-type { margin-top: 0; }
 
   .plain li { list-style: none; margin-bottom: 1.4mm; padding-left: 3mm; position: relative; }
@@ -79,14 +79,14 @@
   .job-head .when { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--muted); white-space: nowrap; }
   .company { color: var(--muted); margin-top: 0.5mm; }
 
-  .phase { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; margin-top: 3.6mm; }
+  .phase { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; margin-top: 2.6mm; }
   .phase .when { font-family: "JetBrains Mono", monospace; font-size: 7.8pt; color: var(--accent); padding-top: 0.4mm; }
   .phase h4 { font-size: 9.4pt; margin-bottom: 1mm; }
   .phase ul { padding-left: 3.6mm; }
   .phase li { margin-bottom: 0.9mm; }
   .phase li::marker { color: var(--copper); }
 
-  .project { padding: 3.2mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .project { padding: 1.9mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
   .project:last-child { border-bottom: 0; }
   .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
   .project h3 { font-size: 10pt; }
@@ -95,7 +95,7 @@
   .t-prod { background: var(--accent); color: #fff; }
   .t-proto { background: #f6ebe0; color: #8a5323; }
   .t-design { border: 1px dashed #9aa3ad; color: var(--muted); }
-  .project .stack { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--muted); margin: 0.8mm 0 1.2mm; }
+  .project .stack { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--muted); margin: 0.5mm 0 0.6mm; }
   .project ul { padding-left: 3.6mm; }
   .project li { margin-bottom: 0.6mm; }
   .project li::marker { color: var(--copper); }
@@ -106,7 +106,6 @@
 </head>
 <body>
 
-<!-- ===================== PAGE 1 ===================== -->
 <div class="page">
   <aside>
     <h2>Liên hệ</h2>
@@ -115,7 +114,6 @@
       <li><span class="k">Email</span><a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a></li>
       <li><span class="k">Portfolio</span><a href="https://homanhtinh9201.github.io/portfolio/">homanhtinh9201.github.io/portfolio</a></li>
       <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/tinh-manh-06877331a/">linkedin.com/in/tinh-manh-06877331a</a></li>
-      <li><span class="k">GitHub</span><a href="https://github.com/homanhtinh9201">github.com/homanhtinh9201</a></li>
       <li><span class="k">Khu vực</span><span>TP. Hồ Chí Minh</span></li>
     </ul>
 
@@ -123,199 +121,120 @@
     <p class="sub">High-speed</p>
     <div class="chips">
       <span class="chip">LPDDR4 / DDR3</span><span class="chip">PCIe</span><span class="chip">USB 3.0</span>
-      <span class="chip">MIPI CSI / DSI</span><span class="chip">LVDS / HDMI</span><span class="chip">GbE RGMII</span>
-      <span class="chip">Stack-up &amp; impedance</span><span class="chip">Length matching</span>
+      <span class="chip">MIPI CSI / DSI</span><span class="chip">GbE</span><span class="chip">Stack-up &amp; impedance</span>
     </div>
     <p class="sub">Power</p>
     <div class="chips">
-      <span class="chip">Buck / Boost / LDO</span><span class="chip">Flyback cách ly</span><span class="chip">PMIC sequencing</span>
-      <span class="chip">GaN half-bridge</span><span class="chip">Load switch</span>
+      <span class="chip">Buck / Boost / Flyback</span><span class="chip">PMIC sequencing</span><span class="chip">GaN half-bridge</span>
     </div>
     <p class="sub">Industrial / Automotive</p>
     <div class="chips">
-      <span class="chip">RS-485 / RS-422</span><span class="chip">CAN / CAN-FD / LIN</span><span class="chip">4–20 mA / 0–10 V</span>
-      <span class="chip">DI/DO cách ly</span><span class="chip">Relay matrix</span><span class="chip">Loadbox ECU</span>
+      <span class="chip">RS-485</span><span class="chip">CAN / CAN-FD / LIN</span><span class="chip">4–20 mA</span>
+      <span class="chip">DI/DO cách ly</span><span class="chip">Relay matrix</span>
     </div>
     <p class="sub">Wireless</p>
     <div class="chips">
-      <span class="chip">4G CAT1 / NB-IoT</span><span class="chip">Wi-Fi / BLE</span><span class="chip">LoRa / Zigbee</span><span class="chip">GPS</span>
+      <span class="chip">LTE Cat.1</span><span class="chip">Wi-Fi / BLE</span><span class="chip">LoRa / Zigbee</span>
     </div>
     <p class="sub">Nền tảng</p>
     <div class="chips">
-      <span class="chip">STM32 / STM32MP2</span><span class="chip">ESP32-S3 / C6 / P4</span><span class="chip">Artix-7</span><span class="chip">Cyclone III</span>
+      <span class="chip">STM32</span><span class="chip">ESP32</span><span class="chip">Artix-7</span><span class="chip">Cyclone IV</span>
     </div>
 
+    <h2>Công cụ</h2>
+    <ul class="plain">
+      <li>Altium Designer, KiCad</li>
+      <li>Oscilloscope, logic analyzer, e-load</li>
+      <li>Python test script</li>
+    </ul>
+
+    <h2>Học vấn</h2>
+    <p><b>Công nghệ kỹ thuật Điện tử — Truyền thông</b></p>
+    <p class="muted">Đại học Công nghiệp TP.HCM · 2015 – 2019</p>
+
+    <h2>Ngoại ngữ</h2>
+    <p>Tiếng Anh — đọc datasheet và tài liệu kỹ thuật</p>
   </aside>
 
   <main>
     <h1>Hồ Mạnh Tình</h1>
     <p class="role">Senior Hardware R&amp;D Engineer</p>
     <p class="summary">
-      Kỹ sư phần cứng 6+ năm, đi từ hàn và test lắp ráp đến thiết kế PCB và R&amp;D. Làm chủ một board từ kiến trúc,
-      schematic, layout 6 lớp có kiểm soát trở kháng đến bring-up. Mảng chính: SoM MPU/FPGA, IoT công nghiệp, loadbox test ECU ô tô.
+      6+ năm phần cứng nhúng: từ hàn và test lắp ráp đến thiết kế PCB và R&amp;D. Thiết kế board từ kiến trúc,
+      schematic, layout 6 lớp có impedance control đến bring-up và hồ sơ sản xuất. Lĩnh vực: SoM MPU / FPGA,
+      Industrial IoT, ECU hardware validation.
     </p>
-
-    <div class="metrics">
-      <div class="metric"><b>6+</b><span>năm phần cứng</span></div>
-      <div class="metric"><b>20+</b><span>board đã thiết kế</span></div>
-      <div class="metric"><b>6 lớp</b><span>stack-up 50/90/100 Ω</span></div>
-      <div class="metric"><b>1000+</b><span>Logger đã xuất xưởng</span></div>
-    </div>
 
     <h2>Kinh nghiệm</h2>
     <div class="job-head">
       <h3>HBQ Technology</h3>
       <span class="when">12/2019 – nay</span>
     </div>
-    <p class="company">IoT công nghiệp, hệ thống nhúng, thiết bị test ô tô · Team R&amp;D 3 người</p>
+    <p class="company">IoT công nghiệp, hệ thống nhúng, thiết bị test ECU ô tô · Team R&amp;D 3 người</p>
 
     <div class="phase">
       <span class="when">2023 – nay</span>
       <div>
         <h4>Senior Hardware R&amp;D Engineer</h4>
         <ul>
-          <li>Phụ trách kỹ thuật phần cứng team 3 người; hướng dẫn 1 kỹ thuật viên vẽ PCB và 1 kỹ thuật viên hàn / gia công.</li>
-          <li>Thiết kế SoM STM32MP257 và SoM FPGA Artix-7: PCB 6 lớp, 4 impedance profile, LPDDR4/DDR3, PCIe, MIPI, USB 3.0.</li>
-          <li>PCIe FPGA Base Card (PCIe ×4 + USB 3.0 FIFO + motion / ADC-DAC) — đã chạy PCIe và USB trên board thật.</li>
-          <li>HMI gateway ESP32-P4 7″ MIPI-DSI 9–36 V; driver BLDC GaN Ø50 30 A (thiết kế lại tầng công suất từ moteus-c1).</li>
-          <li>BCM Loadbox 2 thế hệ: rack card STM32H563, card relay 32 kênh 2 A và 18 kênh 20 A, hơn 400 relay, điều khiển từ PC qua Python API.</li>
-          <li>Viết spec, tài liệu bring-up và checklist test cho từng board trước khi đặt PCB.</li>
+          <li>Phụ trách phần cứng của nhóm: spec, tài liệu bring-up, checklist review trước khi đặt PCB; hướng dẫn 2 kỹ thuật viên.</li>
+          <li>SoM STM32MP257F, SoM Artix-7, card PCIe FPGA, gateway HMI ESP32-P4, driver BLDC GaN, BCM Loadbox thế hệ 2.</li>
         </ul>
       </div>
     </div>
-
     <div class="phase">
       <span class="when">2021 – 2023</span>
       <div>
         <h4>Hardware Design Engineer</h4>
         <ul>
-          <li>Schematic + layout dòng IoT node / gateway: 4G, LoRa, Zigbee, Wi-Fi/BLE, RS-485, 4–20 mA, nguồn pin công suất thấp.</li>
-          <li>Thiết kế loadbox và fixture test ECU cho khách hàng OEM ô tô: CCU, MHU, Gateway, breakout box, test bench.</li>
-          <li>Quản lý Gerber, BOM, làm việc với nhà máy PCB/PCBA; tối ưu thiết kế cho sản xuất và chi phí.</li>
+          <li>Schematic, layout node / gateway IoT: 4G, LoRa, Zigbee, Wi-Fi / BLE, RS-485, 4–20 mA, chạy pin.</li>
+          <li>3 revision nâng cấp logger 2G lên 4G (2021–2022); MHU Loadbox, breakout box, test bench cho test ECU của khách hàng OEM ô tô.</li>
         </ul>
       </div>
     </div>
-
     <div class="phase">
       <span class="when">2019 – 2021</span>
       <div>
         <h4>Kỹ thuật viên hàn &amp; test lắp ráp</h4>
         <ul>
-          <li>Hàn, lắp ráp và test chức năng Logger 4G IP67 — sản phẩm chủ lực của công ty (5 khách hàng, hơn 1000 bộ).</li>
-          <li>Soạn quy trình kiểm tra và hướng dẫn QC cho sản xuất.</li>
+          <li>Hàn, lắp ráp, test chức năng logger IP67; soạn quy trình test sản xuất và QC.</li>
         </ul>
       </div>
     </div>
 
-    <h2>Cách làm việc</h2>
-    <ul class="plain">
-      <li><b>Review trước khi đặt PCB:</b> pinout connector theo hướng cáp thật, cấp nguồn ngược qua ESD diode, trình tự nguồn và fault latch, footprint/BOM, return path.</li>
-      <li><b>Thiết kế cho test:</b> test point mọi rail, header debug, LED trạng thái, biến thể SKU chọn bằng BOM thay vì sửa PCB.</li>
-    </ul>
-  </main>
-</div>
-
-<!-- ===================== PAGE 2 ===================== -->
-<div class="page">
-  <aside>
-    <h2>Trạng thái</h2>
-    <p style="display:flex;flex-wrap:wrap;gap:1.3mm"><span class="tag t-prod">Production</span><span class="tag t-service">In service</span><span class="tag t-proto">Prototype</span><span class="tag t-design">Design</span></p>
-    <p class="muted" style="margin-top:1.5mm;font-size:7.6pt">Production: đã sản xuất số lượng · In service: đã giao, khách hàng đang dùng · Prototype: có board thật · Design: xong thiết kế, chưa đặt PCB</p>
-
-    <h2>Board khác</h2>
-    <ul class="plain">
-      <li>Gateway ESP32-S3 / ESP32-C5 Modbus</li>
-      <li>Sensor node LoRa, Zigbee, Ethernet, IMU</li>
-      <li>60 W flyback LED driver (InnoSwitch3)</li>
-      <li>FPGA display controller Cyclone III</li>
-      <li>Loadbox CCU / MHU / XGW, breakout box</li>
-      <li>Wheel speed → CAN box, MHU test bench</li>
-    </ul>
-
-    <h2>Công cụ</h2>
-    <ul class="plain">
-      <li>Altium Designer, KiCad</li>
-      <li>Oscilloscope, logic analyzer, e-load, camera nhiệt</li>
-      <li>STM32CubeMX + firmware test phần cứng</li>
-      <li>Python script test qua UART / API</li>
-    </ul>
-
-    <h2>Học vấn</h2>
-    <p><b>Công nghệ Kỹ thuật Điện tử — Truyền thông</b></p>
-    <p class="muted">Đại học Công nghiệp TP.HCM · 2015 – 2019</p>
-
-    <h2>Ngoại ngữ</h2>
-    <p>Tiếng Anh — đọc hiểu datasheet, reference manual, tài liệu kỹ thuật</p>
-    <h2>Portfolio</h2>
-    <p>Ảnh thật, stack-up, quyết định thiết kế và trạng thái từng board:</p>
-    <p style="margin-top:1.5mm"><a href="https://homanhtinh9201.github.io/portfolio/" style="color:var(--accent);font-weight:600;text-decoration:none">homanhtinh9201.github.io/portfolio</a></p>
-  </aside>
-
-  <main>
-    <h2 style="margin-top:0">Dự án tiêu biểu</h2>
-
+    <h2>Dự án tiêu biểu</h2>
     <div class="project">
-      <div class="project-head"><h3>BCM Loadbox — hệ thống test Body Control Module</h3><span class="tag t-service">In service</span></div>
-      <p class="stack">STM32H563 · relay matrix · UART 115200 + Ethernet · Python API · Altium</p>
+      <div class="project-head"><h3>BCM Loadbox</h3><span class="tag t-service">In service</span></div>
+      <p class="stack">STM32H563 · relay matrix · UART / Ethernet · Python API</p>
+      <ul><li>Rack card main + card relay LP32 (32 kênh, 2 A) / HP18 (18 kênh, 20 A), hơn 400 relay; 2 thế hệ, thế hệ 2 dùng chung cho 3 dòng xe.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>IP67 Cellular Logger 2G → 4G</h3><span class="tag t-prod">Production</span></div>
+      <p class="stack">STM32L476 · LTE Cat.1 (ELS61 / ELS62) · 4–20 mA · RS-485 · pin</p>
+      <ul><li>3 revision nâng cấp modem; test report 3 phần. Hơn 500 bộ cho 5 khách hàng ngành nước và gas.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>ECU validation khác</h3><span class="tag t-service">In service</span></div>
       <ul>
-        <li>Rack + card: card main và card relay LP32 (32 kênh, 2 A) / HP18 (18 kênh, 20 A); hơn 400 relay, 4 relay mỗi I/O.</li>
-        <li>Mỗi chân BCM nối được tải thật hoặc tải giả lập; đo áp/dòng chân-GND và chân-chân bằng một DMM.</li>
-        <li>2 thế hệ (1 → 3 dòng xe); card relay qua 8 revision. Đã giao khách hàng OEM ô tô.</li>
+        <li>CCU Loadbox (NTC simulation, servo có phản hồi vị trí, Ethernet); XGW Loadbox (6 CAN, 2 LIN, FlexRay; 9 bộ); MHU Loadbox (10 kênh loa 4 Ω có đo áp / dòng, VBAT 33 A); hộp tốc độ bánh xe → CAN (sai số &lt; 0.53 %); breakout box; test bench.</li>
       </ul>
     </div>
-
-    <div class="project">
-      <div class="project-head"><h3>IP67 Cellular Logger</h3><span class="tag t-prod">Production</span></div>
-      <p class="stack">4G CAT1 / NB-IoT · Cortex-M4 low-power · 4–20 mA · RS-485 / RS-232 · pin 2000 mAh</p>
-      <ul>
-        <li>Sản phẩm chủ lực các năm trước: 5 khách hàng, hơn 1000 bộ. Tham gia hàn, lắp ráp, test chức năng và QC.</li>
-      </ul>
-    </div>
-
     <div class="project">
       <div class="project-head"><h3>PCIe FPGA Base Card</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">PCIe Gen2 ×4 · USB 3.0 FIFO · motion I/O · precision ADC/DAC · Altium</p>
-      <ul>
-        <li>Card cắm PC mang module FPGA Artix-7 thương mại; PCIe và USB 3.0 đã chạy trên board thật.</li>
-        <li>Tách vùng analog chính xác khỏi digital chuyển mạch; điểm nối GND hình sao có chủ đích.</li>
-      </ul>
+      <ul><li>Artix-7, PCIe ×4, USB 3.0 (FT601Q), ADC AD7606C, DAC DAC81404; PCIe và USB 3.0 đã chạy trên board thật.</li></ul>
     </div>
-
     <div class="project">
       <div class="project-head"><h3>ESP32-P4 7″ MIPI HMI Gateway</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">ESP32-P4 + C6 · MIPI-DSI / CSI · RMII · MCP3564R 24-bit · RS-485 hoặc CAN · 9–36 V · KiCad</p>
-      <ul>
-        <li>Bias panel 4 rail có trình tự (TPS65150) + load switch để thoát fault latch; logic panel 1.8 V riêng.</li>
-        <li>Tải nguy hiểm đặt trên miền nguồn VO4 → mặc định an toàn khi chưa có firmware.</li>
-        <li>Biến thể RS-485 / CAN, AI 4–20 mA / 0–10 V chọn bằng BOM trên cùng PCB 2 lớp.</li>
-      </ul>
+      <ul><li>MIPI-DSI / CSI, Ethernet RMII, 6 AI 24-bit, RS-485 / CAN, 9–36 V; bias panel có sequencing, biến thể chọn bằng BOM.</li></ul>
     </div>
-
     <div class="project">
-      <div class="project-head"><h3>SoM MPU MP2 — STM32MP257F</h3><span class="tag t-design">Design</span></div>
-      <p class="stack">2× Cortex-A35 + M33 · LPDDR4 · eMMC · 2× GbE · MIPI · LVDS · USB 3.0 / PCIe · Altium</p>
-      <ul>
-        <li>PCB 6 lớp ~1.6 mm, impedance 50 / 55 Ω SE và 90 / 100 Ω diff; tham chiếu reference design ST (MB1605 / MB1936).</li>
-        <li>PMIC theo sequencing của ST, STLINK-V3 on-board, 2 connector board-to-board.</li>
-      </ul>
+      <div class="project-head"><h3>SoM MPU MP2 · SoM FPGA ATX7</h3><span class="tag t-design">Design</span></div>
+      <ul><li>PCB 6 lớp, LPDDR4 / DDR3, impedance 50 / 55 Ω SE và 90 / 100 Ω diff, connector board-to-board.</li></ul>
     </div>
-
-    <div class="project">
-      <div class="project-head"><h3>SoM FPGA ATX7 — Artix-7</h3><span class="tag t-design">Design</span></div>
-      <p class="stack">XC7A35T / 100T / 200T · DDR3 32-bit · QSPI · PCIe · Altium</p>
-      <ul>
-        <li>Thiết kế lại module FPGA thương mại đang dùng trên PCIe card; PCB 6 lớp, 50 Ω / 100 Ω, length-matching DDR3.</li>
-      </ul>
-    </div>
-
     <div class="project">
       <div class="project-head"><h3>GaN BLDC Servo Driver Ø50</h3><span class="tag t-design">Design</span></div>
-      <p class="stack">STM32G474 · 3× GaN half-bridge · INA241 · CAN-FD · 10–51 V / 30 A · KiCad</p>
-      <ul>
-        <li>Dựa trên moteus-c1 (Apache-2.0): thay DRV8323 + MOSFET Si bằng GaN, dead-time RC + Schmitt ngoài, đo dòng pha inline.</li>
-      </ul>
+      <ul><li>Dựa trên moteus-c1: 3 half-bridge GaN, dead-time RC ngoài, INA241 đo dòng pha inline, CAN-FD, 30 A peak.</li></ul>
     </div>
-
   </main>
 </div>
 

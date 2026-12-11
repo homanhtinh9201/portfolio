@@ -71,6 +71,12 @@ Web mới ở `v2/index.html`; web cũ `index.html` giữ nguyên. Đánh giá �
 - **Logger**: case mới — STM32L476, 2G → LTE Cat.1 (ELS61/ELS62), 3 revision nâng cấp, test report 3 phần, > 1000 bộ. Ảnh: render 4.2H (đã che chữ), PCBA, lô hàng, ảnh hiện trường.
 - **Danh sách dưới** thành lưới thẻ có thumbnail; mỗi dự án có overview + thông số + ảnh thật/layout từ V1. Ảnh chụp góc nghiêng giữ nguyên, chỉ che logo rõ trên 2D/3D.
 
+## A4. Đã làm ở vòng 5
+- Rà toàn bộ web + CV: bỏ giọng trò chuyện và ngôi "tôi", viết kỹ thuật ngắn gọn, giảm thuật ngữ tiếng Anh; nhãn trạng thái và tiêu đề mục chuyển sang tiếng Việt.
+- "Automotive Test" → "Kiểm thử phần cứng ECU". Logger: "hơn 500 bộ", bỏ ý ngừng sản xuất.
+- Bổ sung nội dung dự án trong lưới từ tài liệu gốc: PCIe (E:/22.PCIe), CCU (SOR + API), XGW (SOR, 9 bộ), hộp tốc độ bánh xe (manual, test report, release note), Modbus gateway (spec v3 + FMEA), node IoT (schematic), test bench (biên bản bàn giao), breakout box.
+- CV rút gọn còn 1 trang.
+
 ## B. Còn cần bạn xác nhận / cung cấp
 
 ### B1. CV

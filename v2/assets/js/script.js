@@ -19,8 +19,9 @@
     return ' is-lab';
   };
 
+  const STATUS_VI = {};
   const statusTag = (status) =>
-    status ? `<span class="tag tag-status${statusClass(status)}">${status}</span>` : '';
+    status ? `<span class="tag tag-status${statusClass(status)}">${STATUS_VI[status] || status}</span>` : '';
 
   const tagList = (tags) => (tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
 
@@ -104,7 +105,7 @@
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        if (status) status.textContent = 'Đã gửi. Mình sẽ phản hồi sớm.';
+        if (status) status.textContent = 'Đã gửi.';
       } catch (_) {
         if (status) status.textContent = `Gửi không thành công — vui lòng email trực tiếp ${CONTACT_EMAIL}.`;
       }
@@ -129,24 +130,24 @@
     const deltaTable = deltaRows
       ? `<table class="specs-table" style="margin-top:0.85rem"><thead><tr><th>Hạng mục</th><th>${
           project.deltaHead ? project.deltaHead[0] : 'Gốc'
-        }</th><th>${project.deltaHead ? project.deltaHead[1] : 'Thiết kế của tôi'}</th></tr></thead><tbody>${deltaRows}</tbody></table>`
+        }</th><th>${project.deltaHead ? project.deltaHead[1] : 'Thiết kế mới'}</th></tr></thead><tbody>${deltaRows}</tbody></table>`
       : '';
 
-    const credit = project.credit ? `<div class="credit-box"><strong>Nguồn &amp; phạm vi</strong>${project.credit}</div>` : '';
+    const credit = project.credit ? `<div class="credit-box"><strong>Phạm vi công việc</strong>${project.credit}</div>` : '';
 
     const section = (title, inner) => (inner ? `<div class="drawer-section"><h3>${title}</h3>${inner}</div>` : '');
 
     const isDeep = Boolean(project.overview || project.challenges);
     const parts = isDeep
       ? [
-          ['Overview &amp; Specs', `<p>${project.overview || ''}</p>${specsTable ? `<div style="margin-top:0.85rem">${specsTable}</div>` : ''}${credit}`],
-          ['Design delta', project.delta ? deltaTable : ''],
-          ['Engineering Challenges', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
-          ['Architecture &amp; Design Decisions', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
-          ['Lab Bring-up &amp; Validation', project.validation ? `<p>${project.validation}</p>` : ''],
-          ['Outcome', project.outcome ? `<p>${project.outcome}</p>` : '']
+          ['Tổng quan &amp; thông số', `<p>${project.overview || ''}</p>${specsTable ? `<div style="margin-top:0.85rem">${specsTable}</div>` : ''}${credit}`],
+          ['So sánh với thiết kế gốc', project.delta ? deltaTable : ''],
+          ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
+          ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
+          ['Bring-up &amp; kiểm thử', project.validation ? `<p>${project.validation}</p>` : ''],
+          ['Kết quả', project.outcome ? `<p>${project.outcome}</p>` : '']
         ].filter((p) => p[1])
-      : [['Overview', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
+      : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
     const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
 
     const gallery = (project.images || [])
@@ -159,11 +160,11 @@
       .join('');
 
     return `
-      <p class="case-meta">${categoryLabel(project.category)} · Case study</p>
+      <p class="case-meta">${categoryLabel(project.category)}</p>
       <h2 id="drawer-title">${project.title}</h2>
       <div class="case-tags">${statusTag(project.status)}${tagList(project.tags)}</div>
       ${body}
-      ${gallery ? section('Gallery', `<div class="drawer-gallery">${gallery}</div>`) : ''}
+      ${gallery ? section('Hình ảnh', `<div class="drawer-gallery">${gallery}</div>`) : ''}
     `;
   };
 
@@ -236,7 +237,7 @@
           <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
           <h3>${p.title}</h3>
           <p>${p.card || p.summary || ''}</p>
-          <span class="case-link">Xem case study →</span>
+          <span class="case-link">Xem chi tiết →</span>
         </div>
       </button>`
       )
@@ -268,7 +269,7 @@
         </li>`
           )
           .join('')
-      : `<li class="archive-empty">Không có board nào khác trong nhóm này — xem phần Case studies.</li>`;
+      : `<li class="archive-empty">Không có dự án nào khác trong nhóm này.</li>`;
   };
 
   if (filterBar) {
