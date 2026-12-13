@@ -1,218 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tinh Ho — Hardware Design Engineer. Multilayer PCB, high-speed, IoT, FPGA/SoM, motor drives, and automotive test systems.">
-  <title>Tinh Ho — Hardware Design Engineer</title>
-  <link rel="shortcut icon" href="./assets/images/LOGO.png" type="image/x-icon">
+  <meta name="description" content="Tinh Ho — Kỹ sư Hardware R&amp;D 7 năm kinh nghiệm: high-speed, high-density multi-layer PCB, Industrial IoT / Edge, SoM, Automotive ECU Validation.">
+  <title>Tinh Ho — Hardware R&D Engineer</title>
+  <link rel="canonical" href="https://homanhtinh9201.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tinh Ho — Hardware R&amp;D Engineer">
+  <meta property="og:description" content="End-to-end Hardware R&amp;D: SoM/FPGA, High-speed PCB, Power Electronics, Industrial IoT, ECU Hardware Validation.">
+  <meta property="og:url" content="https://homanhtinh9201.github.io/portfolio/">
+  <meta property="og:image" content="https://homanhtinh9201.github.io/portfolio/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css?v=4.8">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 
   <header class="site-header" data-header>
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Tinh Ho home">
-        <span class="brand-mark" aria-hidden="true"></span>
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="./assets/images/logo.jpg" alt="" width="40" height="40">
         <span class="brand-name">Tinh Ho</span>
       </a>
-
-      <nav class="nav-desktop" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-desktop" aria-label="Chính">
+        <a href="#featured">Dự án</a>
+        <a href="#capabilities">Năng lực</a>
+        <a href="#work">Dự án khác</a>
+        <a href="#contact">Liên hệ</a>
       </nav>
-
       <div class="header-actions">
         <a class="btn btn-ghost" href="mailto:homanhtinh9201@gmail.com">Email</a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <a class="btn btn-ghost" href="./TinhHoResume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
           <span></span><span></span>
         </button>
       </div>
     </div>
-
     <nav id="mobile-nav" class="nav-mobile" data-mobile-nav hidden>
-      <a href="#work">Work</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+      <a href="#featured">Dự án</a>
+      <a href="#capabilities">Năng lực</a>
+      <a href="#work">Dự án khác</a>
+      <a href="#contact">Liên hệ</a>
       <a href="mailto:homanhtinh9201@gmail.com">Email</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero: brand + one line + CTA + full-bleed board -->
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="hero-kicker">Hardware Design Engineer</p>
+        <p class="hero-kicker">HARDWARE R&amp;D ENGINEER</p>
         <h1 class="hero-brand">Tinh Ho</h1>
         <p class="hero-lead">
-          Multilayer PCB, high-speed interfaces, and production-ready boards for IoT, SoM/FPGA, motor drives, and automotive test.
+          Kỹ sư Hardware R&amp;D 7 năm kinh nghiệm trong phần cứng điện tử bao gồm: Gia công, lắp ráp, thiết kế PCB,
+          <em>high-speed, high-density multi-layer PCB</em>; trực tiếp triển khai và bring-up nhiều dự án thực tế từ
+          Industrial IoT / Edge, SoM đến các hệ thống giả lập và kiểm thử phần cứng Automotive ECU Validation.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#featured">View work</a>
-          <a class="btn btn-secondary" href="#contact">Contact</a>
+          <a class="btn btn-primary" href="#featured">Xem dự án</a>
+          <a class="btn btn-secondary" href="#contact">Liên hệ</a>
         </div>
+        <ul class="hero-metrics" aria-label="Số liệu">
+          <li><strong>7</strong><span>năm phần cứng (12/2019 – nay)</span></li>
+          <li><strong>20+</strong><span>board đã thiết kế</span></li>
+          <li><strong>6L</strong><span>stack-up impedance control</span></li>
+          <li><strong>341</strong><span>linh kiện trên SoM MP2 92 × 64 mm</span></li>
+        </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="./assets/images/MP0.png" alt="" class="hero-board" width="960" height="720" fetchpriority="high">
+      <div class="hero-visual">
+        <div class="hero-slides" data-hero-slides aria-roledescription="carousel" aria-label="Ảnh minh họa các dự án"></div>
         <div class="hero-grid"></div>
-        <div class="hero-glow"></div>
       </div>
     </section>
 
-    <!-- Capabilities as product domains -->
     <section class="section capabilities" id="capabilities">
       <div class="section-head">
-        <h2>What I build</h2>
-        <p>End-to-end hardware: schematic, layout, bring-up, and production docs.</p>
+        <h2>Năng lực</h2>
       </div>
       <ul class="capability-rail">
         <li>
           <span class="cap-index">01</span>
-          <h3>SoM &amp; FPGA</h3>
-          <p>MPU/FPGA modules, DDR, PCIe, MIPI, and carrier architectures.</p>
+          <h3>Kiến trúc hệ thống</h3>
+          <ul class="cap-list"><li>Phân tích yêu cầu, chọn linh kiện chủ chốt</li><li>Kiến trúc nguồn, bus giao tiếp, tài nguyên chân</li><li>Bài toán cơ khí, nhiệt, môi trường</li><li>Tối ưu cho sản xuất, kiểm thử và chuỗi cung ứng</li></ul>
         </li>
         <li>
           <span class="cap-index">02</span>
-          <h3>Industrial IoT</h3>
-          <p>Cellular, LoRa, Zigbee, BLE/Wi-Fi gateways and rugged sensor nodes.</p>
+          <h3>Schematic</h3>
+          <ul class="cap-list"><li>Thiết kế mạch chức năng và nguồn chuẩn xác</li><li>Tư duy bảo vệ và chống nhiễu ngay từ nguyên lý</li><li>Tổ chức bản vẽ chuyên nghiệp, kiểm soát lỗi</li></ul>
         </li>
         <li>
           <span class="cap-index">03</span>
-          <h3>Automotive test</h3>
-          <p>Loadboxes, breakout fixtures, and lab benches for ECU validation.</p>
+          <h3>Layout PCB</h3>
+          <ul class="cap-list"><li>Thiết kế stack-up, kiểm soát trở kháng</li><li>Toàn vẹn tín hiệu (SI) và toàn vẹn nguồn (PI)</li><li>Quy hoạch bố trí linh kiện, phân vùng nhiễu</li><li>Tương thích điện từ (EMC), quản lý nhiệt</li><li>Tối ưu sản xuất (DFM), kiểm tra lỗi</li></ul>
         </li>
         <li>
           <span class="cap-index">04</span>
-          <h3>Power electronics</h3>
-          <p>Multi-rail power, flyback LED drivers, and GaN motor stages when the product needs them.</p>
+          <h3>Bring-Up</h3>
+          <ul class="cap-list"><li>Quy trình cấp nguồn an toàn, kiểm tra tĩnh</li><li>Nạp firmware khởi tạo, kiểm tra giao tiếp cơ bản bằng tool test tự động</li><li>Sử dụng thành thạo thiết bị đo lường phòng lab</li><li>Gỡ lỗi phần cứng, xử lý tình huống thực tế</li><li>Kiểm thử độ tin cậy và tài liệu hóa</li></ul>
+        </li>
+        <li>
+          <span class="cap-index">05</span>
+          <h3>Quản lý sản xuất</h3>
+          <ul class="cap-list"><li>Chuyển giao hồ sơ sản xuất chuẩn xác</li><li>Làm việc với nhà cung cấp và gia công PCBA (chủ yếu JLC)</li><li>Kiểm soát phiên bản</li><li>Triển khai quy trình kiểm thử sản xuất</li><li>Đóng gói hoàn thiện, bàn giao thương mại</li></ul>
+        </li>
+        <li>
+          <span class="cap-index">06</span>
+          <h3>Quản lý đội nhóm</h3>
+          <ul class="cap-list"><li>Phân công công việc, quản lý tiến độ dự án</li><li>Thiết lập tiêu chuẩn, kiểm soát chất lượng</li><li>Đào tạo và hướng dẫn kỹ thuật</li></ul>
         </li>
       </ul>
     </section>
 
-    <!-- Featured case studies -->
     <section class="section featured" id="featured">
       <div class="section-head">
-        <h2>Selected case studies</h2>
-        <p>Six boards that show the range — from compute modules and HMI gateways to GaN motor drives and ECU fixtures.</p>
+        <h2>Dự án tiêu biểu</h2>
       </div>
       <div class="featured-list" data-featured-list></div>
     </section>
 
-    <!-- Full gallery -->
     <section class="section work" id="work">
       <div class="section-head section-head-row">
         <div>
-          <h2>All boards</h2>
-          <p>Filter by domain. Open any project for specs, decisions, and photos.</p>
+          <h2>Dự án khác</h2>
+          <p>Ảnh thật, layout và thông số của từng board.</p>
         </div>
-        <div class="filter-bar" data-filter-bar role="tablist" aria-label="Project categories"></div>
+        <div class="filter-bar" data-filter-bar role="group" aria-label="Lọc theo nhóm"></div>
       </div>
-      <ul class="project-grid" data-project-grid></ul>
+      <ul class="archive-list" data-project-grid></ul>
     </section>
 
-    <!-- Experience -->
-    <section class="section experience" id="experience">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <p>Six years shipping hardware for industrial IoT and embedded systems.</p>
-      </div>
-
-      <div class="exp-layout">
-        <article class="exp-block">
-          <header>
-            <h3>Hardware Design</h3>
-            <p class="exp-meta">HBQ Technology · 2019 — Present</p>
-          </header>
-          <ul class="exp-bullets">
-            <li>Own schematic-to-production flow: requirements, DFM/DFT, Gerber/BOM, and test procedures.</li>
-            <li>Layout multilayer HDI boards for MPU/FPGA carriers — DDR, PCIe, USB 3.0, CSI/DSI, HDMI, GbE.</li>
-            <li>Design multi-rail power (LDO, buck, boost, flyback) with sequencing, efficiency, and stability in mind.</li>
-            <li>Ship IoT products with BLE, 4G, GPS, Wi-Fi, LoRa, Zigbee and industrial buses (SPI, I²C, UART, CAN, RS-485, 4–20 mA).</li>
-            <li>Bring-up, debug, and validate boards with software teams before mass production.</li>
-          </ul>
-        </article>
-
-        <aside class="exp-aside">
-          <div class="aside-block">
-            <h3>Education</h3>
-            <p class="aside-title">Industrial University of Ho Chi Minh City</p>
-            <p class="aside-meta">Electronic &amp; Communication Engineering · 2015 — 2019</p>
-          </div>
-          <div class="aside-block">
-            <h3>Location</h3>
-            <p class="aside-title">Ho Chi Minh City</p>
-            <p class="aside-meta">Open to remote collaboration</p>
-          </div>
-          <div class="aside-block skills">
-            <h3>Skills</h3>
-            <div class="skill-groups">
-              <div>
-                <h4>Design</h4>
-                <ul>
-                  <li>Schematic</li>
-                  <li>PCB layout</li>
-                  <li>HDI / high-density</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Signal &amp; power</h4>
-                <ul>
-                  <li>High-speed design</li>
-                  <li>Signal integrity</li>
-                  <li>Power integrity</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Domains</h4>
-                <ul>
-                  <li>SoM / FPGA / MPU</li>
-                  <li>Industrial IoT</li>
-                  <li>Motor / power / automotive</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Stack logos (vendors worked with) -->
-    <section class="section stack" aria-label="Silicon and platforms">
-      <div class="stack-track">
-        <img src="./assets/images/st.svg" alt="STMicroelectronics">
-        <img src="./assets/images/ti.svg" alt="Texas Instruments">
-        <img src="./assets/images/analog.svg" alt="Analog Devices">
-        <img src="./assets/images/telit.svg" alt="Telit">
-        <img src="./assets/images/quectel.svg" alt="Quectel">
-        <img src="./assets/images/silab.svg" alt="Silicon Labs">
-        <img src="./assets/images/rasp.svg" alt="Raspberry Pi">
-        <img src="./assets/images/TE.svg" alt="TE Connectivity">
-        <img src="./assets/images/xilinx.svg" alt="AMD Xilinx">
-        <img src="./assets/images/Altera.svg" alt="Altera">
-      </div>
-    </section>
-
-    <!-- Contact -->
     <section class="section contact" id="contact">
       <div class="contact-panel">
         <div class="contact-copy">
-          <h2>Let’s talk hardware</h2>
-          <p>Schematic reviews, new board designs, or production bring-up — send a short note.</p>
+          <h2>Liên hệ</h2>
+          <p>Board mới, schematic / layout review, bring-up, DFM.</p>
           <ul class="contact-list">
             <li>
               <span>Email</span>
-              <a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a>
+              <span class="contact-inline">
+                <a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a>
+                <button type="button" class="btn-copy" data-copy="homanhtinh9201@gmail.com">Copy</button>
+              </span>
             </li>
             <li>
               <span>Phone / Zalo</span>
-              <a href="https://zalo.me/84353123920" target="_blank" rel="noopener">0353123920</a>
+              <button type="button" class="btn-reveal" data-reveal-phone>Hiện số liên hệ</button>
+              <a class="phone-link" href="https://zalo.me/84353123920" target="_blank" rel="noopener" hidden data-phone-link>035&thinsp;312&thinsp;3920</a>
             </li>
             <li>
               <span>LinkedIn</span>
@@ -222,47 +161,47 @@
               <span>GitHub</span>
               <a href="https://github.com/homanhtinh9201" target="_blank" rel="noopener">homanhtinh9201</a>
             </li>
+            <li>
+              <span>CV</span>
+              <a href="./TinhHoResume.pdf" target="_blank" rel="noopener">Tải PDF</a>
+            </li>
           </ul>
         </div>
-
-        <form
-          class="contact-form"
-          action="https://submit.jotform.com/submit/253633814999069/"
-          method="POST"
-          data-form>
+        <!-- data-endpoint: điền URL Formspree/Web3Forms thật (vd. https://formspree.io/f/XXXX). Để trống → mở ứng dụng email. -->
+        <form class="contact-form" method="POST" data-form data-endpoint="">
           <label>
-            <span>Full name</span>
-            <input type="text" name="q3_fullName" required autocomplete="name">
+            <span class="field-label">Họ tên</span>
+            <input type="text" name="name" required autocomplete="name">
           </label>
           <label>
-            <span>Email</span>
-            <input type="email" name="q4_email" required autocomplete="email">
+            <span class="field-label">Email</span>
+            <input type="email" name="email" required autocomplete="email">
           </label>
           <label>
-            <span>Message</span>
-            <textarea name="q5_message" rows="5" required></textarea>
+            <span class="field-label">Nội dung</span>
+            <textarea name="message" rows="5" required placeholder="Mô tả yêu cầu, phạm vi, thời hạn…"></textarea>
           </label>
-          <button class="btn btn-primary" type="submit">Send message</button>
+          <button class="btn btn-primary" type="submit">Gửi tin nhắn</button>
+          <p class="form-hint" data-form-status role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© <span data-year></span> Tinh Ho · Hardware Design Engineer · <a href="./v2/">Portfolio v2 (R&amp;D)</a></p>
-    <a href="#top">Back to top</a>
+    <p>© <span data-year></span> Tinh Ho · Hardware R&amp;D Engineer</p>
+    <a href="#top">Lên đầu trang</a>
   </footer>
 
-  <!-- Project detail drawer -->
   <div class="drawer" data-drawer hidden>
     <div class="drawer-backdrop" data-drawer-close></div>
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <button class="drawer-close" type="button" data-drawer-close aria-label="Close">×</button>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="Đóng">×</button>
       <div class="drawer-body" data-drawer-body></div>
     </aside>
   </div>
 
-  <script src="./assets/js/projects.js"></script>
-  <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/projects.js?v=4.8"></script>
+  <script src="./assets/js/script.js?v=4.8"></script>
 </body>
 </html>

@@ -3,10 +3,36 @@
 (function () {
   const projects = window.PORTFOLIO_PROJECTS || [];
   const categories = window.PORTFOLIO_CATEGORIES || [];
+  const CONTACT_EMAIL = 'homanhtinh9201@gmail.com';
 
   const categoryLabel = (id) => {
     const found = categories.find((c) => c.id === id);
     return found ? found.label : id;
+  };
+
+  const statusClass = (status) => {
+    const s = (status || '').toLowerCase();
+    if (s.includes('mass') || s.includes('production')) return '';
+    if (s.includes('design')) return ' is-design';
+    if (s.includes('dvt') || s.includes('evt') || s.includes('pilot')) return ' is-dvt';
+    if (s.includes('proto') || s.includes('poc')) return ' is-proto';
+    return ' is-lab';
+  };
+
+  const STATUS_VI = {};
+  const statusTag = (status) =>
+    status ? `<span class="tag tag-status${statusClass(status)}">${STATUS_VI[status] || status}</span>` : '';
+
+  const tagList = (tags) => (tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+
+  const listHtml = (items) => (items || []).map((s) => `<li>${s}</li>`).join('');
+
+  const imgSrc = (img) => (typeof img === 'string' ? img : img.src);
+
+  const thumbHtml = (p) => {
+    const src = p.thumb || (p.images && p.images[0] ? imgSrc(p.images[0]) : '');
+    if (!src) return '';
+    return `<img src="${src}" alt="${p.title}" loading="lazy">`;
   };
 
   /* Header + mobile nav */
@@ -15,190 +41,315 @@
   const mobileNav = document.querySelector('[data-mobile-nav]');
 
   const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const setNav = (open) => {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute('aria-expanded', String(open));
+    mobileNav.hidden = !open;
+  };
   if (navToggle && mobileNav) {
     navToggle.addEventListener('click', () => {
-      const open = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!open));
-      mobileNav.hidden = open;
+      setNav(navToggle.getAttribute('aria-expanded') !== 'true');
     });
-
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
-    });
+    mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNav(false)));
   }
 
-  /* Year */
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* Drawer */
-  const drawer = document.querySelector('[data-drawer]');
-  const drawerBody = document.querySelector('[data-drawer-body]');
-  const drawerClosers = document.querySelectorAll('[data-drawer-close]');
-
-  const closeDrawer = () => {
-    if (!drawer) return;
-    drawer.hidden = true;
-    document.body.classList.remove('drawer-open');
-  };
-
-  const openProject = (id) => {
-    const project = projects.find((p) => p.id === id);
-    if (!project || !drawer || !drawerBody) return;
-
-    const specs = (project.specs || [])
-      .map((s) => `<li>${s}</li>`)
-      .join('');
-    const images = (project.images || [])
-      .map((src) => `<img src="${src}" alt="${project.title}" loading="lazy">`)
-      .join('');
-
-    drawerBody.innerHTML = `
-      <p class="case-meta">${categoryLabel(project.category)}</p>
-      <h2 id="drawer-title">${project.title}</h2>
-      <p>${project.summary}</p>
-      <div class="drawer-section">
-        <h3>Problem</h3>
-        <p>${project.problem}</p>
-      </div>
-      <div class="drawer-section">
-        <h3>Approach</h3>
-        <p>${project.approach}</p>
-      </div>
-      <div class="drawer-section">
-        <h3>Outcome</h3>
-        <p>${project.outcome}</p>
-      </div>
-      <div class="drawer-section">
-        <h3>Specs</h3>
-        <ul>${specs}</ul>
-      </div>
-      <div class="drawer-gallery">${images}</div>
-    `;
-
-    drawer.hidden = false;
-    document.body.classList.add('drawer-open');
-  };
-
-  drawerClosers.forEach((el) => el.addEventListener('click', closeDrawer));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const prev = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+        btn.textContent = 'Đã copy';
+      } catch (_) {
+        btn.textContent = 'Không copy được';
+      }
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1400);
+    });
   });
 
-  /* Featured */
-  const featuredList = document.querySelector('[data-featured-list]');
-  if (featuredList) {
-    const featured = projects.filter((p) => p.featured);
-    featuredList.innerHTML = featured
-      .map(
-        (p, i) => `
-      <article class="case reveal" style="transition-delay:${i * 60}ms">
-        <button class="case-media" type="button" data-open-project="${p.id}" aria-label="Open ${p.title}">
-          <img src="${p.thumb}" alt="${p.title}" loading="${i < 2 ? 'eager' : 'lazy'}">
-        </button>
-        <div class="case-body">
-          <p class="case-meta">${categoryLabel(p.category)}</p>
-          <h3>${p.title}</h3>
-          <p>${p.summary}</p>
-          <button class="case-link" type="button" data-open-project="${p.id}">View case study</button>
-        </div>
-      </article>`
-      )
-      .join('');
+  const revealPhone = document.querySelector('[data-reveal-phone]');
+  const phoneLink = document.querySelector('[data-phone-link]');
+  if (revealPhone && phoneLink) {
+    revealPhone.addEventListener('click', () => {
+      phoneLink.hidden = false;
+      revealPhone.hidden = true;
+      phoneLink.focus();
+    });
   }
 
-  /* Filters + grid */
-  const filterBar = document.querySelector('[data-filter-bar]');
-  const projectGrid = document.querySelector('[data-project-grid]');
-  let activeFilter = 'all';
+  /* Contact form: POST to endpoint if configured, otherwise open the mail client */
+  const form = document.querySelector('[data-form]');
+  if (form) {
+    const endpoint = (form.getAttribute('data-endpoint') || '').trim();
+    const status = form.querySelector('[data-form-status]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (!endpoint) {
+        const subject = encodeURIComponent(`[Portfolio] ${data.get('name') || ''}`);
+        const body = encodeURIComponent(`${data.get('message') || ''}\n\n— ${data.get('name') || ''} <${data.get('email') || ''}>`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        return;
+      }
+      if (status) status.textContent = 'Đang gửi…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        if (status) status.textContent = 'Đã gửi.';
+      } catch (_) {
+        if (status) status.textContent = `Gửi không thành công — vui lòng email trực tiếp ${CONTACT_EMAIL}.`;
+      }
+    });
+  }
 
-  const renderFilters = () => {
-    if (!filterBar) return;
-    filterBar.innerHTML = categories
+  /* Case study drawer */
+  const drawer = document.querySelector('[data-drawer]');
+  const drawerPanel = drawer ? drawer.querySelector('.drawer-panel') : null;
+  const drawerBody = document.querySelector('[data-drawer-body]');
+  let lastFocus = null;
+
+  const renderCase = (project) => {
+    const specsRows = (project.specs || [])
+      .map((row) => `<tr><th>${row[0]}</th><td>${row[1]}</td></tr>`)
+      .join('');
+    const specsTable = specsRows ? `<table class="specs-table"><tbody>${specsRows}</tbody></table>` : '';
+
+    const deltaRows = (project.delta || [])
+      .map((row) => `<tr><th>${row[0]}</th><td>${row[1]}</td><td>${row[2]}</td></tr>`)
+      .join('');
+    const deltaTable = deltaRows
+      ? `<table class="specs-table" style="margin-top:0.85rem"><thead><tr><th>Hạng mục</th><th>${
+          project.deltaHead ? project.deltaHead[0] : 'Gốc'
+        }</th><th>${project.deltaHead ? project.deltaHead[1] : 'Thiết kế mới'}</th></tr></thead><tbody>${deltaRows}</tbody></table>`
+      : '';
+
+    const credit = project.credit ? `<div class="credit-box"><strong>Phạm vi công việc</strong>${project.credit}</div>` : '';
+
+    const section = (title, inner) => (inner ? `<div class="drawer-section"><h3>${title}</h3>${inner}</div>` : '');
+
+    const isDeep = Boolean(project.overview || project.challenges);
+    const parts = isDeep
+      ? [
+          ['Tổng quan &amp; thông số', `<p>${project.overview || ''}</p>${specsTable ? `<div style="margin-top:0.85rem">${specsTable}</div>` : ''}${credit}`],
+          ['So sánh với thiết kế gốc', project.delta ? deltaTable : ''],
+          ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
+          ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
+          ['Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
+          ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) : '']
+        ].filter((p) => p[1])
+      : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
+    const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
+
+    const gallery = (project.images || [])
+      .map((img) => {
+        const cap = typeof img === 'string' ? '' : img.cap || '';
+        return `<figure><img src="${imgSrc(img)}" alt="${project.title}${cap ? ' — ' + cap : ''}" loading="lazy">${
+          cap ? `<figcaption>${cap}</figcaption>` : ''
+        }</figure>`;
+      })
+      .join('');
+
+    return `
+      <p class="case-meta">${categoryLabel(project.category)}</p>
+      <h2 id="drawer-title">${project.title}</h2>
+      <div class="case-tags">${statusTag(project.status)}${tagList(project.tags)}</div>
+      ${body}
+      ${gallery ? section('Hình ảnh', `<div class="drawer-gallery">${gallery}</div>`) : ''}
+    `;
+  };
+
+  const focusables = () =>
+    drawerPanel
+      ? [...drawerPanel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((el) => !el.hidden)
+      : [];
+
+  const openProject = (id, { push = true } = {}) => {
+    const project = projects.find((p) => p.id === id);
+    if (!project || !drawer || !drawerBody) return;
+    if (drawer.hidden) lastFocus = document.activeElement;
+    drawerBody.innerHTML = renderCase(project);
+    drawer.hidden = false;
+    document.body.classList.add('drawer-open');
+    if (drawerPanel) drawerPanel.scrollTop = 0;
+    const closeBtn = drawer.querySelector('.drawer-close');
+    if (closeBtn) closeBtn.focus();
+    if (push && location.hash !== `#case-${id}`) history.pushState(null, '', `#case-${id}`);
+  };
+
+  const closeDrawer = ({ push = true } = {}) => {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    document.body.classList.remove('drawer-open');
+    if (push && location.hash.startsWith('#case-')) history.pushState(null, '', location.pathname + location.search);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => closeDrawer()));
+
+  window.addEventListener('keydown', (e) => {
+    if (!drawer || drawer.hidden) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  const syncFromHash = () => {
+    const m = location.hash.match(/^#case-([\w-]+)$/);
+    if (m) openProject(m[1], { push: false });
+    else closeDrawer({ push: false });
+  };
+  window.addEventListener('popstate', syncFromHash);
+
+  /* Featured */
+  const featuredRoot = document.querySelector('[data-featured-list]');
+  if (featuredRoot) {
+    featuredRoot.innerHTML = projects
+      .filter((p) => p.featured)
       .map(
-        (c) => `
-      <button
-        class="filter-btn${c.id === activeFilter ? ' is-active' : ''}"
-        type="button"
-        data-filter="${c.id}"
-        role="tab"
-        aria-selected="${c.id === activeFilter}">
-        ${c.label}
+        (p) => `
+      <button type="button" class="case-card" data-open="${p.id}">
+        <div class="case-card-media">${thumbHtml(p)}</div>
+        <div class="case-card-body">
+          <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+          <h3>${p.title}</h3>
+          <p>${p.card || p.summary || ''}</p>
+          <span class="case-link">Xem chi tiết →</span>
+        </div>
       </button>`
       )
       .join('');
+  }
+
+  /* Hero slideshow — AI thumbnails */
+  const heroRoot = document.querySelector('[data-hero-slides]');
+  if (heroRoot) {
+    const slides = projects.filter((p) => p.thumb && p.thumbAI);
+    heroRoot.innerHTML =
+      slides
+        .map(
+          (p, i) => `<button type="button" class="hero-slide${i === 0 ? ' is-active' : ''}" data-open="${p.id}" aria-label="${p.title}" tabindex="${i === 0 ? 0 : -1}">
+            <img src="${p.thumb}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+            <span class="hero-slide-cap">${p.title}</span></button>`
+        )
+        .join('') +
+      `<div class="hero-dots">${slides.map((_, i) => `<button type="button" aria-label="Ảnh ${i + 1}" data-dot="${i}"${i === 0 ? ' class="is-active"' : ''}></button>`).join('')}</div>`;
+    const els = [...heroRoot.querySelectorAll('.hero-slide')];
+    const dots = [...heroRoot.querySelectorAll('[data-dot]')];
+    let cur = 0;
+    let timer = null;
+    const show = (n) => {
+      els[cur].classList.remove('is-active');
+      els[cur].tabIndex = -1;
+      dots[cur].classList.remove('is-active');
+      cur = (n + els.length) % els.length;
+      els[cur].classList.add('is-active');
+      els[cur].tabIndex = 0;
+      dots[cur].classList.add('is-active');
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => {
+      if (!reduce && !timer) timer = setInterval(() => show(cur + 1), 3500);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+    heroRoot.addEventListener('mouseenter', stop);
+    heroRoot.addEventListener('mouseleave', start);
+    heroRoot.addEventListener('focusin', stop);
+    heroRoot.addEventListener('focusout', start);
+    heroRoot.addEventListener('click', (e) => {
+      const d = e.target.closest('[data-dot]');
+      if (d) {
+        e.stopPropagation();
+        show(Number(d.dataset.dot));
+      }
+    });
+    start();
+  }
+
+  /* Archive list + filters */
+  const filterBar = document.querySelector('[data-filter-bar]');
+  const list = document.querySelector('[data-project-grid]');
+  let activeFilter = 'all';
+  const archive = projects.filter((p) => !p.featured);
+
+  const renderArchive = () => {
+    if (!list) return;
+    const items = archive.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+    list.innerHTML = items.length
+      ? items
+          .map(
+            (p) => `
+        <li>
+          <button type="button" class="archive-card" data-open="${p.id}">
+            <div class="archive-media">${thumbHtml(p)}</div>
+            <div class="archive-body">
+              <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+              <span class="archive-title">${p.title}</span>
+              <span class="archive-desc">${p.card || p.summary || ''}</span>
+            </div>
+          </button>
+        </li>`
+          )
+          .join('')
+      : `<li class="archive-empty">Không có dự án nào khác trong nhóm này.</li>`;
   };
 
-  const renderGrid = () => {
-    if (!projectGrid) return;
-    projectGrid.innerHTML = projects
+  if (filterBar) {
+    const used = new Set(archive.map((p) => p.category));
+    filterBar.innerHTML = categories
+      .filter((c) => c.id === 'all' || used.has(c.id))
       .map(
-        (p) => `
-      <li class="project-card" data-category="${p.category}">
-        <button type="button" data-open-project="${p.id}" aria-label="Open ${p.title}">
-          <div class="project-card-media">
-            <img src="${p.thumb}" alt="${p.title}" loading="lazy">
-          </div>
-          <h3>${p.title}</h3>
-          <span>${categoryLabel(p.category)}</span>
-        </button>
-      </li>`
+        (c) =>
+          `<button type="button" data-filter="${c.id}" aria-pressed="${c.id === 'all'}" class="${
+            c.id === 'all' ? 'is-active' : ''
+          }">${c.label}</button>`
       )
       .join('');
-    applyFilter(activeFilter);
-  };
-
-  const applyFilter = (id) => {
-    activeFilter = id;
-    if (!projectGrid) return;
-    projectGrid.querySelectorAll('.project-card').forEach((card) => {
-      const match = id === 'all' || card.getAttribute('data-category') === id;
-      card.classList.toggle('is-hidden', !match);
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeFilter = btn.getAttribute('data-filter');
+      filterBar.querySelectorAll('button').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      renderArchive();
     });
-    renderFilters();
-  };
+  }
 
-  renderFilters();
-  renderGrid();
+  renderArchive();
 
   document.addEventListener('click', (e) => {
-    const filterBtn = e.target.closest('[data-filter]');
-    if (filterBtn) {
-      applyFilter(filterBtn.getAttribute('data-filter'));
-      return;
-    }
-
-    const openBtn = e.target.closest('[data-open-project]');
-    if (openBtn) {
-      openProject(openBtn.getAttribute('data-open-project'));
-    }
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) openProject(openBtn.getAttribute('data-open'));
   });
 
-  /* Reveal on scroll */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  }
+  syncFromHash();
 })();
