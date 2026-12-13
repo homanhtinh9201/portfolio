@@ -144,7 +144,7 @@
           ['So sánh với thiết kế gốc', project.delta ? deltaTable : ''],
           ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
           ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
-          ['Bring-up &amp; kiểm thử', project.validation ? `<p>${project.validation}</p>` : ''],
+          ['Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
           ['Kết quả', project.outcome ? `<p>${project.outcome}</p>` : '']
         ].filter((p) => p[1])
       : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];

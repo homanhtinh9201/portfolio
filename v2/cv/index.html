@@ -178,7 +178,7 @@
         <h4>Senior Hardware R&amp;D Engineer</h4>
         <ul>
           <li>Phụ trách phần cứng của nhóm: spec, tài liệu bring-up, checklist review trước khi đặt PCB; hướng dẫn 2 kỹ thuật viên.</li>
-          <li>SoM STM32MP257F, SoM Artix-7, card PCIe FPGA, gateway HMI ESP32-P4, driver BLDC GaN, BCM Loadbox thế hệ 2.</li>
+          <li>SoM STM32MP257F, SoM Artix-7, card PCIe FPGA, gateway HMI ESP32-P4, driver BLDC GaN, BCM Loadbox có Fault Insertion.</li>
         </ul>
       </div>
     </div>
@@ -205,8 +205,8 @@
     <h2>Dự án tiêu biểu</h2>
     <div class="project">
       <div class="project-head"><h3>BCM Loadbox</h3><span class="tag t-service">In service</span></div>
-      <p class="stack">STM32H563 · relay matrix · UART / Ethernet · Python API</p>
-      <ul><li>Rack card main + card relay LP32 (32 kênh, 2 A) / HP18 (18 kênh, 20 A), hơn 400 relay; 2 thế hệ, thế hệ 2 dùng chung cho 3 dòng xe.</li></ul>
+      <p class="stack">relay matrix · DIG POT · PWM · Fault Insertion · Ethernet · Python API</p>
+      <ul><li>Card main + card relay 32 kênh 2 A / 18 kênh 20 A, hơn 400 relay; 2 dòng: giả lập tải và giả lập + Fault Insertion, nhiều dòng xe qua bộ cáp riêng.</li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>IP67 Cellular Logger 2G → 4G</h3><span class="tag t-prod">Production</span></div>
