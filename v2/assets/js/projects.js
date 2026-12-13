@@ -17,27 +17,28 @@ window.PORTFOLIO_PROJECTS = [
     thumb: IMG + 'th-bcm.webp',
     thumbAI: true,
     card:
-      'Hệ thống rack giả lập tải và Fault Insertion để test phần cứng Body Control Module: card main giao tiếp PC, card relay 32 kênh / 18 kênh công suất cao, hơn 400 relay. 2 dòng sản phẩm, hỗ trợ nhiều dòng xe qua bộ cáp riêng.',
+      'Hệ thống rack giả lập tải và Fault Insertion kiểm thử phần cứng BCM: card main giao tiếp PC, card relay 32 kênh 2 A / 18 kênh 20 A, hơn 600 relay. 2 phiên bản, tùy biến cho nhiều dòng xe bằng bộ cáp và pin map.',
     overview:
-      'Test BCM ngoài xe: mỗi chân I/O của BCM nối được tới tải thật, tải giả lập hoặc kênh lỗi, đo áp và dòng bằng DMM ngoài. Hai dòng sản phẩm: dòng chỉ giả lập tải, và dòng giả lập kết hợp Fault Insertion. Cùng phần cứng dùng cho nhiều dòng xe; mỗi dòng xe chỉ cần bộ cáp và bảng pin map riêng.',
+      'Hệ thống rack giả lập tải và Fault Insertion kiểm thử phần cứng BCM (Body Control Module). Kiến trúc module gồm card main giao tiếp PC và các card relay công suất (32 kênh 2 A và 18 kênh 20 A), quy mô hơn 600 relay. Cung cấp 2 phiên bản: giả lập tải tiêu chuẩn và tích hợp Fault Insertion; tùy biến cho nhiều dòng xe chỉ bằng việc thay bộ cáp và pin map.',
     credit:
       'Kiến trúc hệ thống; schematic và layout card main cùng các card relay; bring-up; tài liệu API giao tiếp PC – loadbox.',
     challenges: [
-      'Chuyển mạch an toàn hơn 400 relay: mỗi I/O nối được tới tải thật, tải giả lập, kênh lỗi hoặc bus đo DMM. Kiến trúc rack + card, mỗi card có MCU và địa chỉ riêng trên bus backplane vi sai; chuyển mạch theo trình tự, có cầu chì và giám sát dòng để không ngắn mạch DUT.',
-      'Giả lập tải đa dạng và Fault Insertion: đèn 4 Ω / 50 W đến LED 1 kΩ, motor gạt mưa có tín hiệu park, motor gương chạy / kẹt, khóa cửa có phản hồi. Dùng trở giả tải công suất, driver low-side / high-side, cầu H, DIG POT và bộ phát PWM; kênh lỗi ngắt tải (open load) hoặc ép feedback lên GND / VBAT.',
-      'Một phần cứng cho nhiều dòng xe: pin map quản lý bằng bảng mapping và bộ cáp riêng, không làm lại PCB; card công suất cao tới 20 A, nguồn loadbox 220 VAC tách khỏi nguồn DUT 12 V.'
+      'Layout mật độ relay cao: tích hợp hơn 600 relay trên cấu trúc rack dạng module (3 card 32 kênh 2 A và 2 card 18 kênh 20 A).',
+      'Dòng tải công suất lớn (tới 20 A): tính tiết diện đồng, tối ưu mặt phẳng nguồn / mass và tản nhiệt cho các kênh công suất cao.',
+      'Điều phối số lượng I/O lớn và chuyển mạch an toàn: hàng trăm kênh I/O định tuyến linh hoạt giữa tải thật, tải giả lập, kênh tạo lỗi (Fault Insertion) và bus đo DMM. Mỗi card có MCU riêng, giao tiếp qua bus backplane vi sai chống nhiễu; chuyển mạch tuần tự (break-before-make) kết hợp cầu chì và giám sát dòng để không ngắn mạch làm hỏng DUT.',
+      'Giả lập tải đa dạng: kết hợp trở giả tải công suất, driver low-side / high-side, DIG POT và PWM để mô phỏng sát đặc tính tải thực tế trên xe.'
     ],
     validation: [
-      'Card relay công suất thấp qua 8 revision, card main 5 revision.',
-      'Mỗi card test bằng script Python theo tài liệu API (33 trang) trước khi lắp rack.',
-      'Toàn hệ thống chạy thử với harness và BCM thật trên bench trước khi bàn giao.'
+      'Kiểm tra tĩnh và cấp nguồn phân tầng: đo cách ly giữa miền nguồn công suất và miền logic 3.3 V / 5 V; cấp nguồn, kiểm tra dòng không tải từng rail trước khi đóng các relay công suất lớn.',
+      'Xác minh truyền thông backplane và định địa chỉ card: kiểm tra tín hiệu trên bus vi sai backplane khi cắm đầy các slot; cơ chế nhận địa chỉ phần cứng từng card hoạt động ổn định, không xung đột gói tin.',
+      'Kiểm tra ma trận chuyển mạch và bảo vệ quá dòng: script Python điều khiển tự động từng kênh, kiểm tra độ trễ đóng / ngắt để tránh xung đột trạng thái; thử tác động ngắt mạch khi ép lỗi (chạm nguồn / mass, quá tải 20 A).'
     ],
     outcome:
       'Đã bàn giao, khách hàng OEM đang dùng để test BCM. Phần cứng dùng chung cho nhiều dòng xe qua bộ cáp riêng.',
     specs: [
       ['Kiến trúc', 'Rack + card main + card relay 32 kênh (2 A) / 18 kênh (20 A)'],
-      ['Quy mô', '> 400 relay, mỗi card một địa chỉ bus'],
-      ['Giả lập', 'Trở giả tải, DIG POT, PWM, driver low-side / high-side, cầu H'],
+      ['Quy mô', '> 600 relay, mỗi card một địa chỉ bus'],
+      ['Giả lập', 'Trở giả tải, DIG POT, driver low-side / high-side, PWM mức VBAT'],
       ['Fault Insertion', 'Open load, ép feedback GND / VBAT, trạng thái lỗi tải'],
       ['Đo lường', 'Bus DMM áp / dòng từng chân; giám sát áp, dòng, nhiệt trên card'],
       ['Điều khiển', 'USB-COM, Ethernet TCP / UDP, Python API + phần mềm PC'],
@@ -59,7 +60,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'lte-node',
-    title: 'IP67 Cellular Logger 2G → 4G',
+    title: 'Data Logger 4G',
     category: 'iot',
     featured: true,
     status: 'Production',
@@ -112,34 +113,39 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['IOT', 'Edge HMI'],
     thumb: IMG + 'th-egw32-p4.webp',
     thumbAI: true,
-    card: 'Gateway HMI công nghiệp màn 7″ cảm ứng: ESP32-P4, camera, Ethernet, Wi-Fi 6 / BLE / Zigbee, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN. PCB 2 lớp 156 × 78 mm.',
-    overview: 'Board điều khiển cho gateway có màn hình cảm ứng đặt tại tủ điện và nhà máy: hiển thị, thu thập I/O công nghiệp và kết nối có dây / không dây trên cùng một PCB 2 lớp. Một board cho nhiều cấu hình, chọn bằng BOM.',
-    credit: 'Kiến trúc, schematic, layout, tài liệu bring-up.',
+    card: 'Gateway HMI công nghiệp / SmartHome màn 7″ cảm ứng: ESP32-P4, camera, Ethernet, Wi-Fi 6 / BLE / Zigbee, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN.',
+    overview: 'Board điều khiển trung tâm cho gateway HMI công nghiệp, SmartHome, tích hợp hiển thị, điều khiển, thu thập tín hiệu I/O công nghiệp và kết nối có dây / không dây.',
+    credit: 'Kiến trúc, schematic, layout, bring-up.',
     challenges: [
-      'Nguồn và trình tự cho panel MIPI: panel cần 4 rail bias bật đúng thứ tự và logic 1.8 V, trong khi MCU chạy 3.3 V. Dùng IC bias có trình tự với load switch phía trước để thoát trạng thái lỗi, reset panel qua mạch chuyển mức hở máng.',
-      'Tín hiệu tốc độ cao trên PCB 2 lớp: MIPI-DSI / CSI 2 lane và Ethernet RMII 50 MHz đi ngắn, liền mặt GND bên dưới. Các tải lớn (relay, LCD, camera) đặt trên miền nguồn do firmware bật, mặc định an toàn khi khởi động.'
+      'Quản lý rail nguồn và trình tự bật / tắt panel MIPI: panel cần 4 rail bias bật đúng thứ tự với logic giao tiếp 1.8 V, trong khi MCU chạy logic 3.3 V. Dùng IC bias có sequencer tích hợp kết hợp load switch phía đầu vào để cô lập và reset khi fault latch; reset panel đi qua mạch dịch mức open-drain.',
+      'Toàn vẹn tín hiệu tốc độ cao: MIPI-DSI / MIPI-CSI 2 lane và Ethernet RMII 50 MHz đi dây ngắn, giữ return path chặt trên mặt phẳng GND liên tục bên dưới.',
+      'Phân vùng nguồn và an toàn khi khởi động: tải dòng lớn hoặc đóng cắt (relay, LCD, camera) đặt trên các miền nguồn do firmware điều khiển, mặc định an toàn trong quá trình cấp nguồn và khởi động.'
     ],
     validation: [
-      'Tài liệu bring-up 18 hạng mục: nguồn, console, I2C, Ethernet, LCD + bias, backlight, touch, camera, DI, relay, AI, RS-485 / CAN, USB; mỗi khối có tiêu chí đạt.',
-      'Trình tự bật / tắt panel viết sẵn cho firmware. Kết quả đo đang cập nhật.'
+      'Kiểm tra nguồn và logic: đo trở kháng các rail trước khi cấp nguồn, cấp nguồn qua bench supply giới hạn dòng; kiểm tra sụt áp và gợn sóng các rail buck / LDO nuôi ESP32-P4 / C6 trước khi bật panel và tải.',
+      'Trình tự điều khiển panel: chuẩn bị sẵn sequence bật / tắt nguồn và tín hiệu điều khiển panel cho lớp firmware. Số liệu đo thực tế đang cập nhật trên board mẫu.',
+      'Kiểm tra chức năng bằng IoT HW Verifier (phần mềm PC tự viết, PyQt): firmware verify trên board giao tiếp JSONL qua USB, chạy đủ các test kết nối: Wi-Fi scan / connect, BLE và Zigbee trên ESP32-C6, Ethernet link + DHCP.'
     ],
-    outcome: 'Prototype Rev1.0. Khối I/O công nghiệp dùng chung với gateway ESP32-S3.',
+    outcome: [
+      'Hoàn thiện prototype Rev1.0, đạt mục tiêu gom gọn HMI + kết nối + I/O công nghiệp trên một board.',
+      'Đang chạy thực tế làm gateway SmartHome: firmware ESPHome + LVGL trên màn 7″; C6 cấp Wi-Fi + BLE qua ESP-Hosted SDIO, điều khiển 3 node BLE (đèn tường, đèn bể cá, ổ cắm đo điện), nhận sự kiện từ camera qua HTTP, điều khiển điều hòa và đèn ngủ qua IR.',
+      'Kết nối Home Assistant qua ESPHome API (128 entity). Lịch và logic tự động chạy ngay trên gateway, vẫn hoạt động khi mất Home Assistant hoặc Wi-Fi.'
+    ],
     specs: [
       ['Platform', 'ESP32-P4 + ESP32-C6, RISC-V 2× 360 MHz, PSRAM 32 MB'],
-      ['HMI', '7″ 1024 × 600 MIPI-DSI, cảm ứng điện dung'],
+      ['HMI', '7″ 1024 × 600 MIPI-DSI (JD9165), cảm ứng điện dung GT911'],
       ['Camera', 'MIPI-CSI 2 lane'],
       ['Wired', 'Ethernet 10/100, RS-485 hoặc CAN'],
       ['Wireless', 'Wi-Fi 6, BLE 5, Zigbee / Thread'],
       ['I/O', '6 AI 24-bit (4–20 mA / 0–10 V), 4 DI cách ly, 2 relay, nguồn cảm biến 12 V'],
       ['Power', '9–36 VDC'],
-      ['PCB', '2 lớp, 156 × 78 mm, KiCad']
+      ['Phần mềm', 'KiCad']
     ],
     images: [
       { src: IMG + 'p4-iso.webp', cap: '3D render' },
-      { src: IMG + 'p4-top.webp', cap: '3D render — top' },
+      { src: IMG + 'p4-top.webp', cap: '3D render — top: module ESP32-P4' },
       { src: IMG + 'p4-bot.webp', cap: '3D render — bottom: connector MIPI-DSI' },
-      { src: IMG + 'p4-layout.webp', cap: 'Layout 2 lớp — F.Cu + B.Cu' },
-      { src: IMG + 'p4-enclosure.webp', cap: 'Concept render — enclosure + UI mockup' }
+      { src: IMG + 'p4-enclosure.webp', cap: '3D render — hộp treo tường tách chi tiết: đế, nắp lưng, PCB, nắp màn hình' }
     ]
   },
   {
@@ -151,17 +157,27 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['SOM', 'High-Speed Design'],
     thumb: IMG + 'th-mp2.webp',
     thumbAI: true,
-    card: 'SoM Linux STM32MP257F: LPDDR4, eMMC, 2× GbE, MIPI CSI / DSI, LVDS, USB 3.0 / PCIe. 341 linh kiện trên 92 × 64 mm, PCB 6 lớp, 4 impedance profile.',
-    overview: 'Module Linux dùng lại cho nhiều carrier board, rút ngắn thời gian làm sản phẩm Edge / HMI mà vẫn đủ I/O tốc độ cao. Rev1.0 hoàn tất thiết kế, chưa đặt PCB.',
-    credit: 'Tham chiếu reference design của ST (STM32MP257F-DK, STM32MP257F-EV1). Chọn và rút gọn khối chức năng cho kích thước SoM, power tree, pinout board-to-board, stack-up, layout.',
+    card:
+      'SoM Embedded Linux STM32MP257F tích hợp NPU / GPU: LPDDR4, eMMC, 2× GbE, MIPI CSI / DSI, LVDS, USB 3.0 / PCIe. 341 linh kiện trên 92 × 64 mm, PCB 6 lớp, 4 impedance profile.',
+    overview:
+      'System-on-Module (SoM) chạy Embedded Linux hiệu năng cao tích hợp NPU / GPU, đóng gói toàn bộ khối xử lý cốt lõi và ngoại vi tốc độ cao trên PCB 92 × 64 mm, tương thích CM5. Kiến trúc modular với 2 connector board-to-board mật độ cao ở mặt đáy, tái sử dụng trên nhiều carrier board (Edge AI, HMI công nghiệp, Gateway), rút ngắn thời gian phát triển sản phẩm mới.',
+    credit:
+      'Đánh giá khả thi và tinh gọn kiến trúc từ kit tham chiếu của ST (STM32MP257F-DK, STM32MP257F-EV1) để tối ưu diện tích; thiết kế power tree với PMIC chuyên dụng; quy hoạch pinout 2 connector board-to-board; stack-up 6 lớp kiểm soát trở kháng; schematic (20 sheet) và layout mật độ cao.',
     challenges: [
-      'Mật độ cao trên PCB 6 lớp không HDI: MPU BGA 14 × 14 mm và LPDDR4 trong 92 × 64 mm. Fan-out BGA và length-matching bus DDR trên lớp trong, kẹp giữa hai mặt GND.',
-      'Nhiều chuẩn trở kháng cùng lúc: 50 / 55 Ω single-ended, 90 Ω (USB) và 100 Ω (Ethernet, MIPI, LVDS, PCIe) vi sai. Khai báo 4 impedance profile theo stack-up nhà gia công trước khi route.'
+      'Fan-out mật độ cao trên PCB 6 lớp tiêu chuẩn: 341 linh kiện gồm MPU BGA 14 × 14 mm pitch nhỏ, LPDDR4, eMMC 5.1 và PMIC trong 92 × 64 mm, không dùng micro-via / blind-buried via để tối ưu chi phí gia công. Thoát chân BGA và đi bus DDR trên các lớp trong (stripline), kẹp giữa hai mặt GND liên tục.',
+      'Toàn vẹn tín hiệu đa chuẩn trở kháng: 50 / 55 Ω single-ended (LPDDR4, QSPI, clock) và 90 / 100 Ω vi sai (USB 3.0, PCIe, 2× GbE, MIPI CSI-2 / DSI, LVDS, HDMI). Thiết lập 4 impedance profile theo stack-up nhà máy trước khi đi dây; length-matching từng nhóm byte LPDDR4 và các cặp vi sai tốc độ cao.',
+      'Toàn vẹn nguồn và trình tự cấp nguồn: mạng phân phối nguồn cho nhân Cortex-A35, khối GPU / NPU và LPDDR4 với dòng tức thời lớn, độ gợn thấp; trình tự bật / tắt nguồn qua PMIC chuyên dụng để tránh latch-up hoặc lỗi khởi động.'
     ],
     validation: [
-      'Chưa có board. Kế hoạch: đo rail theo trình tự PMIC, DDR training, boot từ eMMC, sau đó kiểm tra GbE / USB / MIPI trên carrier.'
+      'Trạng thái: hoàn tất thiết kế Rev1.0, chưa đặt gia công PCB. Kế hoạch bring-up theo quy trình chuẩn cho hệ MPU Linux:',
+      'Kiểm tra tĩnh và trình tự nguồn PMIC: đo trở kháng các rail trước khi cấp điện; đo dạng sóng khởi động bằng oscilloscope, xác nhận thứ tự lên nguồn và tín hiệu Power Good cấp cho MPU và LPDDR4.',
+      'DDR training và nạp bootloader: dùng debugger tích hợp trên board, chạy DDR Test Suite (STM32CubeMX) hiệu chỉnh timing LPDDR4, sau đó nạp TF-A, U-Boot và OpenSTLinux vào eMMC.',
+      'Ngoại vi tốc độ cao trên carrier board: đo thông lượng và độ ổn định 2× GbE, USB 3.0 / PCIe; xuất hình MIPI-DSI / LVDS / HDMI và thu ảnh MIPI CSI-2.'
     ],
-    outcome: 'Rev1.0 hoàn tất: schematic 20 sheet, layout, Gerber, BOM. Sẵn sàng đặt PCB / PCBA.',
+    outcome: [
+      'Hồ sơ thiết kế Rev1.0 hoàn chỉnh: schematic 20 sheet phân cấp, layout 6 lớp đã qua DRC, kiểm soát trở kháng và length-matching.',
+      'Sẵn sàng sản xuất (DFM): Gerber, file khoan, BOM tối ưu nguồn cung, Pick & Place — đưa vào gia công PCB / PCBA ngay khi khởi động dự án thương mại.'
+    ],
     specs: [
       ['MPU', 'STM32MP257F — 2× Cortex-A35 + Cortex-M33'],
       ['Memory', 'LPDDR4, eMMC 5.1'],
@@ -188,7 +204,7 @@ window.PORTFOLIO_PROJECTS = [
     thumb: IMG + 'th-bldc-gan.webp',
     card: 'Driver BLDC / PMSM Ø50 mm, 10–51 V, 30 A peak: tầng công suất 3 half-bridge GaN, đo dòng pha inline, dead-time bằng mạch RC ngoài. Phát triển từ moteus-c1.',
     overview:
-      'Driver gắn trực tiếp sau stator (khớp robot, bánh xe). Phần điều khiển (MCU, CAN-FD, encoder, AUX) kế thừa moteus-c1; tầng công suất, đo dòng, nguồn gate driver và cơ khí thiết kế lại cho GaN và dạng board tròn.',
+      'Driver gắn trực tiếp sau stator (khớp robot, bánh xe). Phần điều khiển (MCU, CAN-FD, encoder, AUX) kế thừa moteus-c1; tầng công suất, đo dòng, nguồn gate driver và cơ khí thiết kế lại cho GaN và dạng board tròn. Chọn GaN thay MOSFET Si vì gần như không có Qrr và tổn hao chuyển mạch thấp: chạy được PWM tần số cao cho động cơ có điện cảm nhỏ, ít phát nhiệt trong không gian Ø50 mm không có tản nhiệt rời.',
     credit:
       'Dựa trên thiết kế mã nguồn mở <a href="https://github.com/mjbots/moteus" target="_blank" rel="noopener">moteus-c1 r1.2</a> của mjbots Robotic Systems (Apache-2.0), không phải sản phẩm chính thức của mjbots. Phần thiết kế mới liệt kê trong bảng so sánh.',
     deltaHead: ['moteus-c1 r1.x', 'G50 Rev1.0'],
@@ -202,11 +218,17 @@ window.PORTFOLIO_PROJECTS = [
       ['Uplink', 'JST-ZH / GH, pad hàn', 'XT30, JST-GH 6P + 7P, pad pha M2.5']
     ],
     challenges: [
-      'An toàn shoot-through: half-bridge GaN không có interlock. Mỗi pha dùng một PWM, tín hiệu high / low tạo bằng mạch RC + Schmitt lệch cạnh (~17–25 ns) để hai khóa không cùng dẫn; footprint dùng chung bản GaN có interlock.',
-      'Nhiễu chuyển mạch và đo dòng: GaN chuyển mạch rất nhanh trong khi encoder từ đặt ngay tâm board. Đo dòng inline từng pha qua shunt 2 mΩ (±82 A), tách vùng công suất khỏi encoder, nguồn gate driver cắt theo MOTOR_ENABLE.'
+      'Tầng công suất GaN và tối ưu power loop: half-bridge GaN giảm tổn hao chuyển mạch (Qrr ≈ 0), hỗ trợ PWM tần số cao cho động cơ điện cảm thấp; tụ bypass đặt sát chân nguồn để triệt vọt áp và nhiễu dv/dt.',
+      'Chống trùng dẫn bằng phần cứng: mạch logic tạo dead-time mức nanosecond độc lập với STM32, bảo vệ cầu 3 pha khỏi ngắn mạch nhánh khi MCU khởi động hoặc lỗi phần mềm.',
+      'Đo dòng shunt và tách nhiễu analog / power: đi dây Kelvin cho shunt 3 pha, phân vùng AGND / PGND nghiêm ngặt để tín hiệu hồi tiếp dòng chính xác cho vòng điều khiển FOC.',
+      'Đóng gói Ø50 mm và tản nhiệt trực tiếp: khối công suất, nguồn buck và cảm biến vị trí đồng trục trên board tròn 50 mm gắn sau động cơ; tản nhiệt qua thermal via và lớp đồng dày, không cần heatsink rời.'
     ],
     validation: [
-      'Chưa có board. Kế hoạch: đo dead-time thực tế, switching node và ringing, nhiệt tầng GaN khi tải, nhiễu encoder khi quay; port firmware moteus-c1.'
+      'Chưa có board. Kế hoạch bring-up:',
+      'Kiểm tra nguồn phụ và logic độc lập: cấp nguồn qua bench supply giới hạn dòng, kiểm tra sụt áp và gợn sóng các rail buck / LDO nuôi STM32 và gate driver trước khi cấp áp cao cho cầu 3 pha.',
+      'Xác minh dead-time phần cứng và dạng sóng gate: nạp firmware phát PWM thử (chưa cấp VBUS công suất), đo dead-time do mạch logic tạo trên oscilloscope, loại bỏ nguy cơ shoot-through; kiểm tra vọt áp / ringing trên chân gate GaN.',
+      'Hiệu chỉnh đo dòng và encoder: cấp dòng DC tĩnh qua shunt từng pha để hiệu chỉnh gain và offset bộ khuếch đại dòng; xác minh tín hiệu vị trí từ cảm biến góc đồng trục.',
+      'Chạy vòng hở và tinh chỉnh FOC với động cơ MN5008: gắn driver lên mặt sau động cơ, chạy V/f vòng hở kiểm tra cân bằng 3 pha và phát nhiệt; sau đó đóng vòng dòng – vận tốc – vị trí, đo step response và độ ổn định khi hãm tái sinh.'
     ],
     outcome: 'Rev1.0 hoàn tất thiết kế: schematic, layout 4 lớp, Gerber, spec và hướng dẫn bring-up — chưa đặt PCB.',
     specs: [
@@ -219,10 +241,15 @@ window.PORTFOLIO_PROJECTS = [
       ['PCB', 'Ø50 mm, 4 lớp, 1.6 mm, KiCad']
     ],
     images: [
-      { src: IMG + 'bldc-top.webp', cap: '3D render — top: GaN U13–U15, shunt, mạch dead-time' },
-      { src: IMG + 'bldc-bot.webp', cap: '3D render — bottom: MCU, encoder tâm board, INA241' },
-      { src: IMG + 'bldc-housing.webp', cap: 'CAD — board trong vỏ motor' },
-      { src: IMG + 'bldc-wheel.webp', cap: 'CAD — cụm motor + bánh xe' }
+      { src: IMG + 'bldc-top.webp', cap: '3D render — top: tầng GaN, shunt, mạch dead-time' },
+      { src: IMG + 'bldc-bot.webp', cap: '3D render — bottom: MCU, encoder tâm board, khuếch đại dòng' },
+      { src: IMG + 'bldc-motor-back.webp', cap: '3D render — driver trong vỏ sau động cơ MN5008' },
+      { src: IMG + 'bldc-motor-side.webp', cap: '3D render — cụm driver + động cơ MN5008' },
+      { src: IMG + 'bldc-cover.webp', cap: '3D render — có nắp sau, lộ XT30 và 2 cổng AUX' },
+      { src: IMG + 'bldc-l1.webp', cap: 'Layout — L1 F.Cu: tầng công suất GaN, đường pha' },
+      { src: IMG + 'bldc-l2.webp', cap: 'Layout — L2 In1.Cu: mặt phẳng GND / GNDPWR tách vùng' },
+      { src: IMG + 'bldc-l3.webp', cap: 'Layout — L3 In2.Cu: chia vùng nguồn V+, 5 V, 3.3 V' },
+      { src: IMG + 'bldc-l4.webp', cap: 'Layout — L4 B.Cu: MCU, encoder, đo dòng' }
     ]
   },
 

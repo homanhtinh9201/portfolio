@@ -145,7 +145,7 @@
           ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
           ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
           ['Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
-          ['Kết quả', project.outcome ? `<p>${project.outcome}</p>` : '']
+          ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) : '']
         ].filter((p) => p[1])
       : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
     const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
