@@ -133,6 +133,19 @@
         }</th><th>${project.deltaHead ? project.deltaHead[1] : 'Thiết kế mới'}</th></tr></thead><tbody>${deltaRows}</tbody></table>`
       : '';
 
+    const dataTables = (list) => (list || [])
+      .map(
+        (tb) =>
+          `${tb.title ? `<p style="margin-top:0.85rem"><strong>${tb.title}</strong></p>` : ''}<div style="overflow-x:auto"><table class="specs-table"><thead><tr>${tb.head
+            .map((h) => `<th>${h}</th>`)
+            .join('')}</tr></thead><tbody>${tb.rows
+            .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${c}</th>` : i >= 2 ? `<td style="white-space:nowrap">${c}</td>` : `<td>${c}</td>`)).join('')}</tr>`)
+            .join('')}</tbody></table></div>`
+      )
+      .join('');
+    const siTables = dataTables(project.si && project.si.tables);
+    const siBlock = project.si ? `${project.si.intro ? `<p>${project.si.intro}</p>` : ''}${siTables}${project.si.note ? `<p style="margin-top:0.6rem;opacity:0.8">${project.si.note}</p>` : ''}` : '';
+
     const credit = project.credit ? `<div class="credit-box"><strong>Phạm vi công việc</strong>${project.credit}</div>` : '';
 
     const section = (title, inner) => (inner ? `<div class="drawer-section"><h3>${title}</h3>${inner}</div>` : '');
@@ -143,9 +156,11 @@
           ['Tổng quan &amp; thông số', `<p>${project.overview || ''}</p>${specsTable ? `<div style="margin-top:0.85rem">${specsTable}</div>` : ''}${credit}`],
           ['So sánh với thiết kế gốc', project.delta ? deltaTable : ''],
           ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
+          ['Matching length &amp; trở kháng', siBlock],
           ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
-          ['Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
-          ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) : '']
+          [project.firmwareTitle || 'Firmware', project.firmware ? `<ul>${listHtml(project.firmware)}</ul>` : ''],
+          [project.validationTitle || 'Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
+          ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) + dataTables(project.outcomeTables) : '']
         ].filter((p) => p[1])
       : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
     const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
