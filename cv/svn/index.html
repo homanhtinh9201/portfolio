@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hồ Mạnh Tình — CV Kỹ sư Điện tử R&amp;D</title>
+<!-- Nguồn CV. Xuất PDF: mở bằng Chrome/Edge → In → Lưu PDF (A4, lề: không), hoặc chạy cv/build.ps1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #161a20;
+    --muted: #59626d;
+    --line: #dde1e5;
+    --accent: #0f6e6e;
+    --accent-soft: #e6f1f1;
+    --copper: #a8652b;
+    --side: #f3f5f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: var(--ink);
+    background: #c9cdd1;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 8mm;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 64mm 1fr;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+
+  aside { background: var(--side); padding: 12mm 7mm 10mm 9mm; border-right: 1px solid var(--line); }
+  main { padding: 12mm 11mm 10mm 9mm; }
+
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+  h1 { font-size: 23pt; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+  .role { margin-top: 2.5mm; color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; }
+  .summary { margin-top: 3mm; font-size: 9.4pt; color: #2b3138; }
+
+  h2 {
+    font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 5mm 0 2.4mm; padding-bottom: 1.2mm; border-bottom: 1.5px solid var(--accent);
+  }
+  aside h2 { margin-top: 5mm; }
+  aside h2:first-child { margin-top: 0; }
+
+  .contact li { list-style: none; display: grid; gap: 0.2mm; margin-bottom: 1.8mm; }
+  .contact .k { font-size: 7pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact a, .contact span { color: var(--ink); text-decoration: none; font-size: 8.2pt; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .chip { font-size: 7.6pt; padding: 0.6mm 1.8mm; border: 1px solid #c8ced4; border-radius: 1mm; background: #fff; }
+  .sub { font-size: 7.4pt; font-weight: 600; color: var(--muted); margin: 2.2mm 0 1.2mm; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sub:first-of-type { margin-top: 0; }
+
+  .plain li { list-style: none; margin-bottom: 1.4mm; padding-left: 3mm; position: relative; }
+  .plain li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.2mm; height: 1.2mm; background: var(--copper); }
+  .muted { color: var(--muted); }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-top: 5mm; }
+  .metric { border-left: 2px solid var(--accent); padding-left: 2.5mm; }
+  .metric b { display: block; font-size: 14pt; line-height: 1.1; }
+  .metric span { font-size: 7.4pt; color: var(--muted); }
+
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-head h3 { font-size: 11pt; }
+  .job-head .when { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--muted); white-space: nowrap; }
+  .company { color: var(--muted); margin-top: 0.5mm; }
+
+  .phase { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; margin-top: 2.6mm; }
+  .phase .when { font-family: "JetBrains Mono", monospace; font-size: 7.8pt; color: var(--accent); padding-top: 0.4mm; }
+  .phase h4 { font-size: 9.4pt; margin-bottom: 1mm; }
+  .phase ul { padding-left: 3.6mm; }
+  .phase li { margin-bottom: 0.9mm; }
+  .phase li::marker { color: var(--copper); }
+
+  .project { padding: 1.9mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .project:last-child { border-bottom: 0; }
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .project h3 { font-size: 10pt; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 6.9pt; padding: 0.4mm 1.6mm; border-radius: 1mm; white-space: nowrap; }
+  .t-service { background: var(--accent-soft); color: var(--accent); }
+  .t-prod { background: var(--accent); color: #fff; }
+  .t-proto { background: #f6ebe0; color: #8a5323; }
+  .t-design { border: 1px dashed #9aa3ad; color: var(--muted); }
+  .project .stack { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--muted); margin: 0.5mm 0 0.6mm; }
+  .project ul { padding-left: 3.6mm; }
+  .project li { margin-bottom: 0.6mm; }
+  .project li::marker { color: var(--copper); }
+
+  .note { margin-top: 4mm; font-size: 7.6pt; color: var(--muted); }
+  .foot { margin-top: 5mm; font-size: 7.4pt; color: var(--muted); }
+  .summary{margin-top:2.5mm}
+  main h2{margin-top:4.2mm}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <aside>
+    <h2>Liên hệ</h2>
+    <ul class="contact">
+      <li><span class="k">Điện thoại / Zalo</span><span>035 312 3920</span></li>
+      <li><span class="k">Email</span><a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a></li>
+      <li><span class="k">Portfolio</span><a href="https://homanhtinh9201.github.io/portfolio/">homanhtinh9201.github.io/portfolio</a></li>
+      <li><span class="k">Khu vực</span><span>TP. Hồ Chí Minh</span></li>
+    </ul>
+
+    <h2>Kỹ thuật</h2>
+    <p class="sub">Vi điều khiển</p>
+    <div class="chips">
+      <span class="chip">STM32 L4 / G4 / H5 / H7</span><span class="chip">ESP32 S3 / C6 / C5 / P4</span>
+    </div>
+    <p class="sub">Giao tiếp</p>
+    <div class="chips">
+      <span class="chip">UART / SPI / I²C</span><span class="chip">USB</span><span class="chip">Ethernet</span>
+      <span class="chip">RS-485 / Modbus RTU</span><span class="chip">CAN / CAN-FD / LIN</span>
+      <span class="chip">Wi-Fi / BLE</span><span class="chip">LoRa / Zigbee</span><span class="chip">4G LTE</span>
+    </div>
+    <p class="sub">Cảm biến &amp; I/O công nghiệp</p>
+    <div class="chips">
+      <span class="chip">4–20 mA</span><span class="chip">PT100 / NTC</span><span class="chip">DI opto cách ly</span>
+      <span class="chip">Relay</span><span class="chip">Encoder</span><span class="chip">IMU / cảm biến rung</span>
+    </div>
+    <p class="sub">Nguồn</p>
+    <div class="chips">
+      <span class="chip">Buck / Boost</span><span class="chip">Nguồn 9–36 V</span><span class="chip">Flyback AC/DC</span>
+    </div>
+
+    <h2>Công cụ</h2>
+    <ul class="plain">
+      <li>Altium Designer, KiCad</li>
+      <li>Oscilloscope, logic analyzer, e-load</li>
+      <li>Script Python cho test</li>
+      <li>Hàn SMD, lắp ráp, test chức năng</li>
+    </ul>
+
+    <h2>Học vấn</h2>
+    <p><b>Công nghệ kỹ thuật Điện tử — Truyền thông</b></p>
+    <p class="muted">Đại học Công nghiệp TP.HCM · 2015 – 2019</p>
+
+    <h2>Ngoại ngữ</h2>
+    <p>Tiếng Anh — đọc datasheet, reference manual và tài liệu kỹ thuật</p>
+  </aside>
+
+  <main>
+    <h1>Hồ Mạnh Tình</h1>
+    <p class="role">Kỹ sư Điện tử R&amp;D</p>
+    <p class="summary">
+      Kỹ sư điện tử R&amp;D 7 năm kinh nghiệm thiết kế mạch và PCB cho thiết bị IoT công nghiệp, bộ điều khiển
+      dùng STM32 / ESP32 và hệ thống kiểm thử tự động điều khiển từ PC. Làm trọn vòng từ spec, schematic, layout,
+      bring-up đến quản lý sản xuất và bàn giao khách hàng.
+    </p>
+
+    <h2>Kinh nghiệm</h2>
+    <div class="job-head">
+      <h3>HBQ Technology</h3>
+      <span class="when">12/2019 – nay</span>
+    </div>
+    <p class="company">IoT công nghiệp, hệ thống nhúng, thiết bị test ECU ô tô · Team R&amp;D 3 người</p>
+
+    <div class="phase">
+      <span class="when">2023 – nay</span>
+      <div>
+        <h4>Senior Hardware R&amp;D Engineer</h4>
+        <ul>
+          <li>Viết spec, tài liệu bring-up, checklist review trước khi đặt PCB; phân công và hướng dẫn 2 kỹ thuật viên.</li>
+          <li>Quản lý BOM, gia công PCBA (chủ yếu JLC), theo dõi tiến độ đến bàn giao; test bench gần 30 bộ cho 5 dòng xe.</li>
+                  </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">2021 – 2023</span>
+      <div>
+        <h4>Hardware Design Engineer</h4>
+        <ul>
+          <li>Node / gateway IoT: 4G, LoRa, Wi-Fi / BLE, RS-485, 4–20 mA, chạy pin; 3 revision nâng cấp logger 2G lên 4G.</li>
+          <li>Loadbox, breakout box cho test ECU của khách hàng OEM ô tô.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">2019 – 2021</span>
+      <div>
+        <h4>Kỹ thuật viên hàn &amp; test lắp ráp</h4>
+        <ul>
+          <li>Hàn, lắp ráp, test chức năng logger IP67; soạn quy trình test sản xuất và QC.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Dự án tiêu biểu</h2>
+    <div class="project">
+      <div class="project-head"><h3>BCM Loadbox — hệ thống test tự động</h3><span class="tag t-service">In service</span></div>
+      <p class="stack">STM32H563 · relay matrix · UART / Ethernet · Python API</p>
+      <ul><li>Rack card main + card relay 32 kênh 2 A / 18 kênh 20 A, hơn 600 relay; PC điều khiển qua giao thức nhị phân, khách hàng viết test script bằng Python.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>MHU Loadbox</h3><span class="tag t-service">In service</span></div>
+      <p class="stack">STM32G484 · USB · digipot · relay · INA226 / INA186</p>
+      <ul><li>Giả lập cảm biến và tín hiệu (IGN / ACC, núm xoay, nhiên liệu, nhiệt độ) bằng digipot; 10 kênh tải loa có đo áp / dòng. Quản lý sản xuất và BOM.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>Data Logger 4G</h3><span class="tag t-prod">Production</span></div>
+      <p class="stack">STM32L476 · LTE Cat.1 · 4–20 mA · RS-485 · đếm xung · pin</p>
+      <ul><li>3 revision nâng cấp modem; test sản xuất 3 phần (sau hàn, sau nạp firmware, trước giao). Hơn 500 bộ cho 5 khách hàng ngành nước và gas.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>Modbus IoT Gateway</h3><span class="tag t-proto">Prototype</span></div>
+      <p class="stack">ESP32-C5 · Ethernet W5500 · RS-485 cách ly · DI opto · 4–20 mA</p>
+      <ul><li>Gateway gắn tủ điện, đưa thiết bị Modbus RTU lên MQTT / HTTP; viết spec và phân tích FMEA.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>Node cảm biến IoT &amp; cảm biến rung giám sát máy</h3><span class="tag t-proto">Prototype</span></div>
+      <p class="stack">ESP32-S3 / C6 · LoRa / Zigbee / Wi-Fi · PT100 · IIS3DWB · BMI088</p>
+      <ul><li>Chung khối I/O (4 AI, 2 PT100, DI / DO, relay, RS-485) cho nhiều loại radio; cảm biến rung băng rộng đến 6 kHz cho giám sát máy.</li></ul>
+    </div>
+    <div class="project">
+      <div class="project-head"><h3>GaN BLDC Servo Driver Ø50 — khớp robot</h3><span class="tag t-design">Design</span></div>
+      <p class="stack">STM32G474 · CAN-FD · encoder AS5047P · 10–51 V, 30 A peak</p>
+      <ul><li>Driver gắn sau stator cho khớp robot; dựa trên moteus-c1 mã nguồn mở, thiết kế lại tầng công suất GaN và đo dòng pha.</li></ul>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
