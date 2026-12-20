@@ -3,7 +3,7 @@
 (function () {
   const projects = window.PORTFOLIO_PROJECTS || [];
   const categories = window.PORTFOLIO_CATEGORIES || [];
-  const CONTACT_EMAIL = 'homanhtinh9201@gmail.com';
+  const CONTACT_EMAIL = 'homanhtinhcto@gmail.com';
 
   const categoryLabel = (id) => {
     const found = categories.find((c) => c.id === id);
@@ -16,6 +16,7 @@
     if (s.includes('design')) return ' is-design';
     if (s.includes('dvt') || s.includes('evt') || s.includes('pilot')) return ' is-dvt';
     if (s.includes('proto') || s.includes('poc')) return ' is-proto';
+    if (s.includes('cá nhân')) return ' is-personal';
     return ' is-lab';
   };
 
@@ -158,10 +159,15 @@
           ['Bài toán kỹ thuật', project.challenges ? `<ul>${listHtml(project.challenges)}</ul>` : ''],
           ['Matching length &amp; trở kháng', siBlock],
           ['Kiến trúc &amp; quyết định thiết kế', project.decisions ? `<ul>${listHtml(project.decisions)}</ul>` : ''],
+          [project.firmwareTitle || 'Firmware', project.firmware ? `<ul>${listHtml(project.firmware)}</ul>` : ''],
           [project.validationTitle || 'Bring-up &amp; kiểm thử', project.validation ? (Array.isArray(project.validation) ? `<ul>${listHtml(project.validation)}</ul>` : `<p>${project.validation}</p>`) : ''],
           ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) + dataTables(project.outcomeTables) : '']
         ].filter((p) => p[1])
       : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
+    if (project.category === 'software') {
+      const fi = parts.findIndex((x) => x[0] === (project.firmwareTitle || 'Firmware'));
+      if (fi > 1) parts.splice(1, 0, parts.splice(fi, 1)[0]);
+    }
     const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
 
     const gallery = (project.images || [])
@@ -211,7 +217,7 @@
   document.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => closeDrawer()));
 
   window.addEventListener('keydown', (e) => {
-    if (!drawer || drawer.hidden) return;
+    if (!drawer || drawer.hidden || document.querySelector('.lightbox:not([hidden])')) return;
     if (e.key === 'Escape') {
       closeDrawer();
       return;
@@ -242,7 +248,7 @@
   const featuredRoot = document.querySelector('[data-featured-list]');
   if (featuredRoot) {
     featuredRoot.innerHTML = projects
-      .filter((p) => p.featured)
+      .filter((p) => p.featured && p.category !== 'software')
       .map(
         (p) => `
       <button type="button" class="case-card" data-open="${p.id}">
@@ -251,6 +257,28 @@
           <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
           <h3>${p.title}</h3>
           <p>${p.card || p.summary || ''}</p>
+          <span class="case-link">Xem chi tiết →</span>
+        </div>
+      </button>`
+      )
+      .join('');
+  }
+
+  /* Software, Tool */
+  const softRoot = document.querySelector('[data-software-list]');
+  if (softRoot) {
+    softRoot.innerHTML = projects
+      .filter((p) => p.category === 'software')
+      .map(
+        (p) => `
+      <button type="button" class="soft-card" data-open="${p.id}">
+        <div class="soft-media">${thumbHtml(p)}</div>
+        <div class="soft-body">
+          <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+          <h3>${p.title}</h3>
+          <p>${p.card || ''}</p>
+          ${p.points ? `<ul class="soft-points">${listHtml(p.points)}</ul>` : ''}
+          ${p.stack ? `<p class="soft-stack">${p.stack.join(' · ')}</p>` : ''}
           <span class="case-link">Xem chi tiết →</span>
         </div>
       </button>`
@@ -310,7 +338,7 @@
   const filterBar = document.querySelector('[data-filter-bar]');
   const list = document.querySelector('[data-project-grid]');
   let activeFilter = 'all';
-  const archive = projects.filter((p) => !p.featured);
+  const archive = projects.filter((p) => !p.featured && p.category !== 'software');
 
   const renderArchive = () => {
     if (!list) return;
@@ -364,6 +392,71 @@
     const openBtn = e.target.closest('[data-open]');
     if (openBtn) openProject(openBtn.getAttribute('data-open'));
   });
+
+  /* Lightbox — click a drawer image to view it full screen */
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = `<button type="button" class="lightbox-close" aria-label="Đóng">×</button>
+    <button type="button" class="lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <img alt="">
+    <p class="lightbox-cap"></p>
+    <button type="button" class="lightbox-next" aria-label="Ảnh sau">›</button>`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('.lightbox-cap');
+  let lbItems = [];
+  let lbIdx = 0;
+  const lbShow = (i) => {
+    lbIdx = (i + lbItems.length) % lbItems.length;
+    const fig = lbItems[lbIdx];
+    const im = fig.querySelector('img');
+    const cap = fig.querySelector('figcaption');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.innerHTML = `${cap ? cap.textContent : ''}<span class="lightbox-count">${lbIdx + 1} / ${lbItems.length}</span>`;
+    const multi = lbItems.length > 1;
+    lb.querySelector('.lightbox-prev').hidden = !multi;
+    lb.querySelector('.lightbox-next').hidden = !multi;
+  };
+  const lbClose = () => {
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+  };
+  if (drawerBody) {
+    drawerBody.addEventListener('click', (e) => {
+      const im = e.target.closest('.drawer-gallery img');
+      if (!im) return;
+      lbItems = [...drawerBody.querySelectorAll('.drawer-gallery figure')];
+      lb.hidden = false;
+      lbShow(lbItems.indexOf(im.closest('figure')));
+      lb.querySelector('.lightbox-close').focus();
+    });
+  }
+  lb.addEventListener('click', (e) => {
+    if (e.target.closest('.lightbox-prev')) lbShow(lbIdx - 1);
+    else if (e.target.closest('.lightbox-next')) lbShow(lbIdx + 1);
+    else if (e.target.closest('.lightbox-close') || e.target === lb) lbClose();
+  });
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+      else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+      else if (e.key !== 'Tab') return;
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true
+  );
 
   syncFromHash();
 })();

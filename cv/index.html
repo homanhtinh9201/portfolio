@@ -115,6 +115,7 @@
   .project ul { padding-left: 3.6mm; }
   .project li { margin-bottom: 0.6mm; }
   .project li::marker { color: var(--copper); }
+  .project .more { color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
 
   .note { margin-top: 4mm; font-size: 7.6pt; color: var(--muted); }
   .foot { margin-top: 5mm; font-size: 7.4pt; color: var(--muted); }
@@ -128,7 +129,7 @@
     <h2>Liên hệ</h2>
     <ul class="contact">
       <li><span class="k">Điện thoại / Zalo</span><span>035 312 3920</span></li>
-      <li><span class="k">Email</span><a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a></li>
+      <li><span class="k">Email</span><a href="mailto:homanhtinhcto@gmail.com">homanhtinhcto@gmail.com</a></li>
       <li><span class="k">Portfolio</span><a href="https://homanhtinh9201.github.io/portfolio/">homanhtinh9201.github.io/portfolio</a></li>
       <li><span class="k">Khu vực</span><span>TP. Hồ Chí Minh</span></li>
     </ul>
@@ -211,28 +212,28 @@
     <h2>Dự án tiêu biểu</h2>
     <div class="project">
       <div class="project-head"><h3>ESP32-P4 7″ MIPI HMI Gateway</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">ESP32-P4/C6 · MIPI-DSI/CSI · Ethernet · Wi-Fi 6/BLE/Zigbee · RS-485/CAN</p>
-      <ul><li>Gateway HMI màn hình 7″ cảm ứng tích hợp DI cách ly, relay và 6 AI 24-bit; thiết kế sequencing nguồn panel MIPI, nguồn 9–36 VDC, kiểm thử bằng tool tự động và đang chạy thực tế với ESPHome + LVGL + Home Assistant.</li></ul>
+      <p class="stack">Kiến trúc · Schematic · Layout PCB · Bring-up</p>
+      <ul><li>Gateway HMI màn hình 7″ cảm ứng tích hợp DI cách ly, relay và 6 AI 24-bit; thiết kế sequencing nguồn panel MIPI, nguồn 9–36 VDC, kiểm thử bằng tool tự động và đang chạy thực tế với ESPHome + LVGL + Home Assistant. <a class="more" href="https://homanhtinh9201.github.io/portfolio/#case-egw32-p4">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>Data Logger 4G</h3><span class="tag t-prod">Production</span></div>
-      <p class="stack">STM32L476 · LTE Cat.1/NB-IoT · 4–20 mA · RS-485 · pin/solar · IP67</p>
-      <ul><li>Data logger tiêu thụ thấp cho trạm đo nước / khí; 3 revision nâng cấp modem 2G lên 4G LTE Cat.1, tối ưu dòng chờ và chống nhiễu hiện trường; hơn 500 bộ đã sản xuất cho 5 khách hàng.</li></ul>
+      <p class="stack">Nâng cấp 2G → 4G · Schematic · Layout PCB · Bring-up · Tài liệu · Quản lý sản xuất</p>
+      <ul><li>Data logger tiêu thụ thấp cho trạm đo nước / khí; 3 revision nâng cấp modem 2G lên 4G LTE Cat.1, tối ưu dòng chờ và chống nhiễu hiện trường; hơn 500 bộ đã sản xuất cho 5 khách hàng. <a class="more" href="https://homanhtinh9201.github.io/portfolio/#case-lte-node">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>BCM Loadbox</h3><span class="tag t-service">In service</span></div>
-      <p class="stack">STM32 · &gt;600 relay · DIG POT · PWM · Fault Insertion · Ethernet · Python API</p>
-      <ul><li>Hệ thống rack giả lập tải và Fault Insertion kiểm thử phần cứng BCM cho OEM ô tô; card main + card relay (32 kênh 2 A / 18 kênh 20 A) giao tiếp bus backplane vi sai, bàn giao 2 phiên bản dùng chung nhiều dòng xe qua bộ cáp riêng.</li></ul>
+      <p class="stack">Kiến trúc hệ thống · Schematic · Layout PCB · Bring-up · Tài liệu API</p>
+      <ul><li>Hệ thống rack giả lập tải và Fault Insertion kiểm thử phần cứng BCM cho OEM ô tô; card main + card relay (32 kênh 2 A / 18 kênh 20 A) giao tiếp bus backplane vi sai, bàn giao 2 phiên bản dùng chung nhiều dòng xe qua bộ cáp riêng. <a class="more" href="https://homanhtinh9201.github.io/portfolio/#case-bcm">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>SoM MPU MP2</h3><span class="tag t-design">Design</span></div>
-      <p class="stack">STM32MP257F · LPDDR4 · eMMC · 2× GbE · MIPI CSI/DSI · USB 3.0/PCIe</p>
-      <ul><li>SoM Embedded Linux 341 linh kiện trên 55 × 40 mm, pinout theo Raspberry Pi CM5; thiết kế power tree PMIC, stack-up 6 lớp với 4 impedance profile, length-matching LPDDR4, RGMII và MIPI, hoàn tất hồ sơ sản xuất Rev1.0.</li></ul>
+      <p class="stack">Kiến trúc · Schematic · Layout PCB 6 lớp</p>
+      <ul><li>SoM Embedded Linux 341 linh kiện trên 55 × 40 mm, pinout theo Raspberry Pi CM5; thiết kế power tree PMIC, stack-up 6 lớp với 4 impedance profile, length-matching LPDDR4, RGMII và MIPI, hoàn tất hồ sơ sản xuất Rev1.0. <a class="more" href="https://homanhtinh9201.github.io/portfolio/#case-mp2">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>GaN BLDC Servo Driver Ø50</h3><span class="tag t-design">Design</span></div>
-      <p class="stack">STM32G474 · 3 half-bridge GaN · 10–51 VDC · 30 A · INA241A1 · CAN-FD 5 Mbps</p>
-      <ul><li>Driver BLDC / PMSM tròn Ø50 mm gắn sau stator (phát triển từ moteus-c1); thiết kế lại tầng công suất GaN, mạch dead-time RC ngoài, đo dòng pha inline Kelvin shunt và PCB 4 lớp tản nhiệt trực tiếp.</li></ul>
+      <p class="stack">Thiết kế lại tầng công suất · Schematic · Layout PCB 4 lớp</p>
+      <ul><li>Driver BLDC / PMSM tròn Ø50 mm gắn sau stator (phát triển từ moteus-c1); thiết kế lại tầng công suất GaN, mạch dead-time RC ngoài, đo dòng pha inline Kelvin shunt và PCB 4 lớp tản nhiệt trực tiếp. <a class="more" href="https://homanhtinh9201.github.io/portfolio/#case-bldc-gan">Xem chi tiết →</a></li></ul>
     </div>
   </main>
 </div>

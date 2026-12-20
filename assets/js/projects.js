@@ -45,10 +45,162 @@ window.PORTFOLIO_PROJECTS = [
       ['Phần mềm', 'KiCad']
     ],
     images: [
+      { src: IMG + 'p4-run.webp', cap: 'Gateway chạy giao diện SmartHome "MT Home" (LVGL 1024 × 600), kết nối Home Assistant' },
       { src: IMG + 'p4-iso.webp', cap: '3D render' },
       { src: IMG + 'p4-top.webp', cap: '3D render — top: module ESP32-P4' },
       { src: IMG + 'p4-bot.webp', cap: '3D render — bottom: connector MIPI-DSI' },
       { src: IMG + 'p4-enclosure.webp', cap: '3D render — hộp treo tường tách chi tiết: đế, nắp lưng, PCB, nắp màn hình' }
+    ]
+  },
+  {
+    id: 'hw-verifier',
+    title: 'IoT HW Verifier',
+    category: 'software',
+    status: 'Dùng nội bộ',
+    tags: ['PC App', 'Firmware', 'Test Tool'],
+    thumb: IMG + 'th-verifier.webp',
+    stack: ['Python', 'PyQt6', 'C', 'ESP-IDF', 'STM32 HAL'],
+    points: [
+      'Một phần mềm cho nhiều board, khai báo bằng YAML',
+      'Test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, 4G',
+      'Firmware verify trên ESP32-S3, C5, C6, P4 và STM32U575'
+    ],
+    card: 'Bộ công cụ kiểm tra phần cứng IoT: phần mềm PC viết bằng Python / PyQt6 và firmware verify viết bằng C trên board, test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, LoRa, 4G.',
+    overview: 'Công cụ kiểm tra phần cứng ngay trên board sản phẩm, không cần jig chuyên dụng: PC gửi lệnh qua cổng COM, firmware verify trên board thực hiện và trả kết quả. RS-485 được kiểm tra chéo bằng module USB-RS485 phổ thông. Dùng khi bring-up board mới và kiểm tra board sau lắp ráp, cho các gateway ESP32-P4, ESP32-S3, gateway Modbus ESP32-C5, gateway STM32U575 và các node cảm biến ESP32-C6.',
+    credit: 'Phần mềm PC, giao thức, firmware verify trên từng board.',
+    challenges: [
+      '<strong>Một phần mềm cho nhiều board:</strong> mỗi board khai báo bằng một file YAML gồm danh sách chân, số kênh, kết nối và bài test. Giao diện tự tạo theo file này, board mới dùng các chức năng sẵn có thì chỉ cần thêm file cấu hình.',
+      '<strong>Test RS-485 hai chiều:</strong> PC làm Modbus master qua USB-RS485, đồng thời đọc trạng thái slave qua cổng COM của board để đối chiếu dữ liệu hai đầu.'
+    ],
+    firmware: [
+      '<strong>ESP32:</strong> C trên ESP-IDF và FreeRTOS cho ESP32-S3, C5, C6 và P4.',
+      '<strong>STM32:</strong> C trên STM32 HAL cho STM32U575, chạy vòng lặp hợp tác không chặn, gồm GPIO, UART, USB CDC, modem 4G và module LoRa qua lệnh AT.',
+      '<strong>Giao thức:</strong> mỗi bản tin là một dòng JSON. Board báo tên và phiên bản firmware khi kết nối, trả trạng thái và kết quả của từng lệnh.',
+      '<strong>Xử lý lệnh (ESP32):</strong> task nhận và task thực thi tách riêng qua queue, lệnh dài như quét Wi-Fi không chặn đường truyền.'
+    ],
+    validationTitle: 'Bài test',
+    validation: [
+      'GPIO: đọc DI, điều khiển DO và relay, đọc lại trạng thái, PWM, đếm xung.',
+      'ADC: đọc từng kênh, vẽ đồ thị theo thời gian, hiệu chuẩn; uGW và eNode32 lưu hệ số vào board.',
+      'RS-485: ghi FC06 và FC16 rồi đọc lại bằng FC03, đọc FC04.',
+      'Kết nối: Ethernet link và DHCP, Wi-Fi scan và kết nối, MQTT, 4G, LoRa (STM32U575), Zigbee, BLE và Thread (ESP32-C6).'
+    ],
+    outcome: [
+      'Dùng để bring-up và kiểm tra các board ESP32-P4, ESP32-S3, ESP32-C5, ESP32-C6 và STM32U575.',
+      'Cấu hình Wi-Fi, MQTT và hiệu chuẩn analog trên cùng một giao diện.'
+    ],
+    specs: [
+      ['PC', 'Python, PyQt6, pyserial'],
+      ['Firmware', 'C, ESP-IDF, FreeRTOS, STM32 HAL'],
+      ['MCU', 'ESP32-S3, C5, C6, P4, STM32U575'],
+      ['Giao tiếp', 'COM 115200, JSON Lines'],
+      ['Cấu hình board', 'YAML, có kế thừa'],
+      ['Modbus', 'RTU; PC làm master, board làm slave']
+    ],
+    images: [
+      { src: IMG + 'verifier-connect.webp', cap: 'Ethernet, Wi-Fi, 4G và MQTT (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-dio.webp', cap: 'Digital Input và Output / Relay (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-ai.webp', cap: 'Analog Input 4–20 mA, đồ thị theo thời gian (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-rs485.webp', cap: 'RS-485 Modbus, test hai chiều (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-zigbee.webp', cap: 'Zigbee coordinator trên ESP32-C6 (dữ liệu mô phỏng)' }
+    ]
+  },
+  {
+    id: 'cable-test',
+    title: 'Cable Harness Tester',
+    category: 'software',
+    status: 'Dùng nội bộ',
+    tags: ['PC App', 'Test Tool'],
+    thumb: IMG + 'ct-map-fail.webp',
+    stack: ['Python', 'PyQt6', 'FT232H', 'MCP23017', 'CAN-FD', 'LIN'],
+    points: [
+      'Quét thông mạch tối đa 128 chân qua FT232H + 8× MCP23017',
+      'Chỉ ra sai vị trí, chập net, kết nối thừa trên sơ đồ harness',
+      'Test CAN, CAN-FD, LIN hai chiều với board DUT'
+    ],
+    card: 'Phần mềm PC kiểm tra bộ dây: quét thông mạch, so với netlist và chỉ ra chân lỗi trên sơ đồ; kiểm tra CAN, CAN-FD, LIN tới board DUT.',
+    overview: 'Bench kiểm tra bộ dây trước khi lắp: PC điều khiển ma trận tối đa 128 chân qua một cổng USB, kéo LOW lần lượt từng chân có trong file mapping để tìm kết nối, so với netlist của harness và báo PASS / FAIL theo từng net. Cùng giao diện kiểm tra đường CAN, CAN-FD và LIN tới board DUT gắn ở đầu dây.',
+    credit: 'Phần mềm PC, firmware DUT ESP32 / Nano, quy trình test.',
+    challenges: [
+      '<strong>An toàn cho fixture:</strong> chân quét chỉ kéo LOW, mức HIGH là thả về input có pull-up. Khi chập GND, dòng mỗi chân khoảng 33 µA thay vì tới 25 mA nếu drive HIGH.',
+      '<strong>Chặn kết quả sai:</strong> trước khi quét đọc trạng thái nghỉ, quá 75% chân ở mức LOW thì dừng vì bench đang chập hoặc cáp sai. Run Auto chỉ chạy với phần cứng thật, không chạy ở chế độ mô phỏng.',
+      '<strong>Self Test khi tháo cáp:</strong> 4 bước gồm dò I2C, kiểm tra pull-up lúc nghỉ, ghi LOW rồi đọc lại, quét cách ly phải ra 0 kết nối.'
+    ],
+    firmwareTitle: 'Tính năng',
+    firmware: [
+      '<strong>Quét thông mạch:</strong> lần lượt kéo LOW từng chân, các chân còn lại là input pull-up; các cặp nối được gom thành net bằng Union-Find. Generate Auto sinh file mapping từ một bộ dây mẫu, Run Auto quét đúng các chân trong file và so với netlist.',
+      '<strong>Dữ liệu harness:</strong> thư viện chân ECU (connector, chân, màu dây, tên net) → IO mapping với fixture → file CSV harness; có DRC cho mapping và hoàn tác.',
+      '<strong>Harness Map:</strong> sơ đồ connector và dây, net lỗi tô đỏ, danh sách lỗi và log theo thời gian thực.',
+      '<strong>CAN / CAN-FD:</strong> MCP2518FD qua SPI của FT232H hoặc CANable. Run Auto gửi và nhận hai chiều với DUT, chỉ PASS khi đủ 100% frame đúng.',
+      '<strong>LIN:</strong> bench làm slave tự trả lời, DUT ESP32 làm master qua TLE7259, 19200 baud, kiểm tra cả hai chiều.'
+    ],
+    validationTitle: 'Kiểm thử phần mềm',
+    validation: [
+      'Unittest cho logic quét, mapping, CAN, LIN và giao diện Qt chạy headless.',
+      'Script audit logic phần cứng chạy lại sau mỗi thay đổi về quét hoặc self-test; git hook chạy test trước khi commit.'
+    ],
+    specs: [
+      ['PC', 'Python, PyQt6, PyQt6-WebEngine'],
+      ['Phần cứng', 'FT232H USB → I2C / SPI / UART, 8× MCP23017'],
+      ['Số chân', 'Tối đa 128'],
+      ['Bus', 'CAN, CAN-FD (MCP2518FD, CANable), LIN (TLE7259)'],
+      ['DUT', 'ESP32 (ESP-IDF) hoặc Arduino Nano + MCP2515'],
+      ['Dữ liệu', 'CSV harness, thư viện chân ECU, project JSON']
+    ],
+    images: [
+      { src: IMG + 'ct-map-fail.webp', cap: 'Harness Map, net lỗi' },
+      { src: IMG + 'ct-map-pass.webp', cap: 'Harness Map, PASS' },
+      { src: IMG + 'ct-map-log.webp', cap: 'Log và danh sách lỗi' },
+      { src: IMG + 'ct-csv.webp', cap: 'File mapping harness' },
+      { src: IMG + 'ct-io-mapping.webp', cap: 'IO mapping với fixture' },
+      { src: IMG + 'ct-pin-lib.webp', cap: 'Thư viện chân ECU' },
+      { src: IMG + 'ct-manual.webp', cap: 'Test thủ công MCP23017' },
+      { src: IMG + 'ct-canfd.webp', cap: 'CAN-FD' },
+      { src: IMG + 'ct-lin.webp', cap: 'LIN' }
+    ]
+  },
+  {
+    id: 'work-manager',
+    title: 'Work Manager',
+    category: 'software',
+    status: 'Dùng nội bộ',
+    tags: ['Web App', 'Internal Tool'],
+    thumb: IMG + 'wm-bom.webp',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'SQLite', 'Tailwind'],
+    points: [
+      'Import BOM từ KiCad, gắn BOM vào dự án',
+      'Cần mua = cần SX − tồn − hàng đang về',
+      'Đơn mua: tạo từ kho, chốt, nhận hàng, xuất PDF'
+    ],
+    card: 'Web nội bộ quản lý BOM, tồn kho, đơn mua và thiết kế harness cho các dự án phần cứng; tính linh kiện cần mua theo số bộ sản xuất.',
+    overview: 'Công cụ chạy local cho nhóm phần cứng: gom BOM của các board, theo dõi tồn kho, tính số linh kiện cần mua theo số bộ dự kiến sản xuất và quản lý đơn mua đến khi nhận hàng. Phần harness quản lý thư viện connector, mapping dây, cut list và sinh BOM cho bộ dây.',
+    credit: 'Thiết kế dữ liệu, giao diện, API, công cụ import và đồng bộ.',
+    challenges: [
+      '<strong>Dùng trên nhiều máy, không cần server:</strong> SQLite làm dữ liệu local, xuất ra JSON và ảnh dạng file để đồng bộ qua Git; máy mới pull rồi import là đủ dữ liệu. SQLite chạy WAL nên export được khi app đang mở.',
+      '<strong>Không đặt trùng:</strong> tạo đơn xong thì xóa số lượng đặt trên kho; hàng của đơn đã chốt và đang về được trừ khỏi số cần mua.',
+      '<strong>Số lượng harness:</strong> BOM harness tính theo một bộ dây, không nhân thêm số bộ của dự án để tránh đếm hai lần.'
+    ],
+    firmwareTitle: 'Tính năng',
+    firmware: [
+      '<strong>BOM:</strong> import CSV xuất từ KiCad, chuẩn hóa giá trị, bộ lọc ẩn dòng không lắp; một BOM gắn được cho nhiều dự án. Ba loại BOM: trên board, đóng hộp, harness.',
+      '<strong>Dự án và nhu cầu:</strong> mỗi dự án có số bộ sản xuất và trạng thái, chỉ dự án đang làm hoặc đang sản xuất được cộng vào nhu cầu. Xác nhận sản xuất xong thì trừ kho theo BOM.',
+      '<strong>Kho và mua hàng:</strong> đơn mua tạo từ kho theo dự án, chốt rồi nhận hàng từng phần, tồn kho cộng tự động; xuất PDF có ảnh linh kiện.',
+      '<strong>Harness:</strong> thư viện connector với alias, P/N, số chân, ảnh; mapping dây, sơ đồ, cut list, sinh BOM bộ dây và xuất CSV.'
+    ],
+    specs: [
+      ['Frontend', 'Next.js 15 App Router, React 19, Tailwind CSS 4'],
+      ['Backend', 'API route Next.js, TypeScript'],
+      ['Dữ liệu', 'SQLite (node:sqlite, Node 22), WAL'],
+      ['Đồng bộ', 'Export JSON + ảnh, Git'],
+      ['Nhập', 'KiCad BOM CSV, sheet harness'],
+      ['Xuất', 'PDF đơn mua, CSV harness']
+    ],
+    images: [
+      { src: IMG + 'wm-dashboard.webp', cap: 'Tổng quan' },
+      { src: IMG + 'wm-bom.webp', cap: 'BOM' },
+      { src: IMG + 'wm-kho.webp', cap: 'Kho và nhu cầu theo dự án' },
+      { src: IMG + 'wm-purchase.webp', cap: 'Đơn mua' },
+      { src: IMG + 'wm-cnt.webp', cap: 'Thư viện connector' }
     ]
   },
   {
@@ -91,10 +243,10 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'logger-3d.webp', cap: '3D render — mặt linh kiện: MCU, modem, khối nguồn' },
       { src: IMG + 'logger-3d-bot.webp', cap: '3D render — mặt connector: terminal, SIM, thẻ SD, BLE, anten' },
       { src: IMG + 'logger-layout.webp', cap: 'Layout — modem LTE, MCU và khối nguồn' },
-      { src: IMG + 'logger-pcba.webp', cap: 'Ảnh thật — PCBA trong vỏ IP67' },
-      { src: IMG + 'logger-batch.webp', cap: 'Ảnh thật — một lô logger trước khi giao' },
-      { src: IMG + 'logger-field1.webp', cap: 'Ảnh thật — lắp đặt và cấu hình ngoài hiện trường' },
-      { src: IMG + 'logger-field2.webp', cap: 'Ảnh thật — lắp tại điểm đo trên tuyến ống' }
+      { src: IMG + 'logger-pcba.webp', cap: 'PCBA trong vỏ IP67' },
+      { src: IMG + 'logger-batch.webp', cap: 'Một lô logger trước khi giao' },
+      { src: IMG + 'logger-field1.webp', cap: 'Lắp đặt và cấu hình ngoài hiện trường' },
+      { src: IMG + 'logger-field2.webp', cap: 'Lắp tại điểm đo trên tuyến ống' }
     ]
   },
   {
@@ -136,16 +288,16 @@ window.PORTFOLIO_PROJECTS = [
       ['Tool', 'Altium Designer']
     ],
     images: [
-      { src: IMG + 'bcm-rack.webp', cap: 'Ảnh thật — rack card, mỗi card một địa chỉ bus' },
-      { src: IMG + 'bcm-engineer.webp', cap: 'Ảnh thật — đo kiểm hệ thống trên bench trước khi bàn giao' },
+      { src: IMG + 'bcm-rack.webp', cap: 'Rack card, mỗi card một địa chỉ bus' },
+      { src: IMG + 'bcm-engineer.webp', cap: 'Đo kiểm hệ thống trên bench trước khi bàn giao' },
       { src: IMG + 'bcm-lp32.webp', cap: '3D render — card relay 32 kênh, 2 A' },
       { src: IMG + 'bcm-hp18.webp', cap: '3D render — card relay công suất cao 18 kênh, 20 A' },
       { src: IMG + 'bcm-main.webp', cap: '3D render — card main tích hợp giả lập tải, relay và Ethernet' },
       { src: IMG + 'bcm-gen1.webp', cap: '3D render — card main + khối giả lập tải' },
       { src: IMG + 'bcm-layout.webp', cap: 'Layout — card relay ma trận' },
-      { src: IMG + 'bcm-card-wired.webp', cap: 'Ảnh thật — card đi dây chạy thử' },
-      { src: IMG + 'bcm-scope.webp', cap: 'Ảnh thật — rack và oscilloscope khi debug' },
-      { src: IMG + 'bcm-bench-ai.webp', cap: 'Ảnh minh họa — loadbox nối BCM thật trên bench test' }
+      { src: IMG + 'bcm-card-wired.webp', cap: 'Card main chạy thử với phần mềm điều khiển trên PC' },
+      { src: IMG + 'bcm-scope.webp', cap: 'Rack và oscilloscope khi debug' },
+      { src: IMG + 'bcm-bench-ai.webp', cap: 'Loadbox nối BCM trên bench test' }
     ]
   },
   {
@@ -686,13 +838,16 @@ window.PORTFOLIO_PROJECTS = [
       ['Phần mềm', 'KiCad']
     ],
     images: [
-      { src: IMG + 'eth-product.webp', cap: 'Node có màn hình và cảm biến đất' },
-      { src: IMG + 'arc-eth-node.webp', cap: 'PCBA Rev1.1' },
+      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm, module LED 7 đoạn' },
+      { src: IMG + 'enode3-pcba.webp', cap: 'PCBA Rev3.0' },
       { src: IMG + 'enode3-iso.webp', cap: '3D render Rev3.0' },
       { src: IMG + 'enode3-top.webp', cap: '3D top' },
       { src: IMG + 'enode3-bot.webp', cap: '3D bottom' },
       { src: IMG + 'enode3-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' }
+      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' },
+      { src: IMG + 'seg7-iso.webp', cap: '3D render module LED 7 đoạn' },
+      { src: IMG + 'seg7-top.webp', cap: 'Module LED 7 đoạn top' },
+      { src: IMG + 'seg7-bot.webp', cap: 'Module LED 7 đoạn bottom' }
     ]
   },
   {
@@ -717,9 +872,16 @@ window.PORTFOLIO_PROJECTS = [
       ['Variants', '4–20 mA, 4–20 mA cách ly, PT100, RS-485, I2C, nhiệt ẩm, siêu âm']
     ],
     images: [
-      { src: IMG + 'ble-product.webp', cap: 'Ảnh thật — cảm biến nhiệt ẩm trong vỏ' },
-      { src: IMG + 'ble-install.webp', cap: 'Ảnh thật — các node lắp thử trên bảng' },
-      { src: IMG + 'ble-layout.webp', cap: 'Layout' }
+      { src: IMG + 'bsen-devices.webp', cap: 'Các biến thể: nhiệt ẩm, Zigbee, CO2' },
+      { src: IMG + 'ble-install.webp', cap: 'Các node lắp thử trên bảng' },
+      { src: IMG + 'bsen-case.webp', cap: '3D render hộp' },
+      { src: IMG + 'bsen-enclosure.webp', cap: '3D render hộp tách chi tiết' },
+      { src: IMG + 'bsen-pcba.webp', cap: 'PCBA Rev2.0' },
+      { src: IMG + 'bsen-iso.webp', cap: '3D render Rev2.0' },
+      { src: IMG + 'bsen-top.webp', cap: '3D top' },
+      { src: IMG + 'bsen-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'bsen-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'bsen-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -960,8 +1122,8 @@ window.PORTFOLIO_PROJECTS = [
       ['Form', 'Rack 19″']
     ],
     images: [
-      { src: IMG + 'arc-ccu.webp', cap: 'Ảnh thật — loadbox rack 19″' },
-      { src: IMG + 'ccu-card.webp', cap: 'Ảnh thật — card trong rack' },
+      { src: IMG + 'arc-ccu.webp', cap: 'Loadbox rack 19″' },
+      { src: IMG + 'ccu-card.webp', cap: 'Card trong rack' },
       { src: IMG + 'ccu-layout.webp', cap: 'Layout' }
     ]
   },
@@ -973,7 +1135,7 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['ECU VALIDATION', 'Test System'],
     thumb: IMG + 'th-xgw.webp',
     thumbAI: true,
-    card: 'Loadbox test Gateway ECU: 6 kênh CAN / CAN-FD, 2 LIN, FlexRay, giả lập cảm biến chiều cao; mọi tín hiệu ra jack 4 mm, BNC, DB9 để đo và bơm tín hiệu. 9 bộ.',
+    card: 'Loadbox test Gateway ECU: 6 kênh CAN / CAN-FD, 2 LIN, FlexRay, giả lập cảm biến chiều cao; mọi tín hiệu ra jack 4 mm, BNC, DB9 để đo và cấp tín hiệu. 9 bộ.',
     overview: 'Gateway ECU nối nhiều mạng trên xe; test cần truy cập từng bus và từng chân nguồn / cảm biến. Loadbox đưa toàn bộ ra mặt panel, chia vùng theo chức năng, jack màu theo loại tín hiệu.',
     credit: 'Schematic, layout, harness, theo yêu cầu kỹ thuật của khách hàng.',
     challenges: [
@@ -989,8 +1151,9 @@ window.PORTFOLIO_PROJECTS = [
       ['Power', '12 V, tối đa 2 A, chống ngược cực / ngắn mạch']
     ],
     images: [
-      { src: IMG + 'arc-xgw.webp', cap: 'Ảnh thật — mặt panel' },
-      { src: IMG + 'xgw-open.webp', cap: 'Ảnh thật — đi dây phía sau panel' }
+      { src: IMG + 'arc-xgw.webp', cap: 'Mặt panel' },
+      { src: IMG + 'xgw-open.webp', cap: 'Đi dây phía sau panel' },
+      { src: IMG + 'xgw-setup.webp', cap: 'Loadbox đang đấu dây test' }
     ]
   },
   {
@@ -1021,9 +1184,11 @@ window.PORTFOLIO_PROJECTS = [
       ['ODO error', '0.01 – 0.52 % (6 trường hợp đo)']
     ],
     images: [
-      { src: IMG + 'arc-wheel.webp', cap: 'Ảnh thật — PCBA cạnh layout Altium' },
-      { src: IMG + 'wheel-test.webp', cap: 'Ảnh thật — test với máy phát xung' },
-      { src: IMG + 'wheel-box.webp', cap: 'Ảnh thật — hộp hoàn thiện' },
+      { src: IMG + 'arc-wheel.webp', cap: 'PCBA cạnh layout Altium' },
+      { src: IMG + 'wheel-test.webp', cap: 'Test với máy phát xung' },
+      { src: IMG + 'wheel-box.webp', cap: 'Hộp hoàn thiện' },
+      { src: IMG + 'wheel-batch.webp', cap: 'Lô hộp hoàn thiện' },
+      { src: IMG + 'wheel-boards.webp', cap: 'Lô PCBA' },
       { src: IMG + 'wheel-layout.webp', cap: 'Layout' }
     ]
   },
@@ -1058,9 +1223,9 @@ window.PORTFOLIO_PROJECTS = [
       ['Tool', 'Altium Designer']
     ],
     images: [
-      { src: IMG + 'arc-mhu.webp', cap: 'Ảnh thật — PCBA với tải loa và tản nhiệt' },
-      { src: IMG + 'mhu-enclosure.webp', cap: 'Ảnh thật — board lắp trong hộp' },
-      { src: IMG + 'mhu-units.webp', cap: 'Ảnh thật — lô hộp trước khi bàn giao' },
+      { src: IMG + 'arc-mhu.webp', cap: 'PCBA với tải loa và tản nhiệt' },
+      { src: IMG + 'mhu-enclosure.webp', cap: 'Board lắp trong hộp' },
+      { src: IMG + 'mhu-units.webp', cap: 'Lô hộp trước khi bàn giao' },
       { src: IMG + 'mhu-layout.webp', cap: 'Layout' }
     ]
   },
@@ -1082,9 +1247,10 @@ window.PORTFOLIO_PROJECTS = [
       ['Quantity', 'Gần 30 bộ bench, 5 dòng xe, kèm cáp bổ sung']
     ],
     images: [
-      { src: IMG + 'tb-cockpit.webp', cap: 'Ảnh thật — mặt bench với các module' },
-      { src: IMG + 'tb-box.webp', cap: 'Ảnh thật — khung bench' },
-      { src: IMG + 'tb-wiring.webp', cap: 'Ảnh thật — đi dây bên trong' }
+      { src: IMG + 'tb-cockpit.webp', cap: 'Mặt bench với các module' },
+      { src: IMG + 'tb-box.webp', cap: 'Khung bench' },
+      { src: IMG + 'tb-wiring.webp', cap: 'Đi dây bên trong' },
+      { src: IMG + 'tb-mhu-board.webp', cap: 'Board MHU lắp trong bench, đấu harness và loa' }
     ]
   },
   {
@@ -1095,25 +1261,38 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['ECU VALIDATION', 'Test System'],
     thumb: IMG + 'th-bob.webp',
     thumbAI: true,
-    card: 'Chèn giữa harness và ECU: mỗi dây ra cặp jack vào / ra có jumper để đo, bơm tín hiệu hoặc gắn tải mà không cắt dây xe. Bản 91 / 105 chân và cáp riêng cho nhiều loại ECU.',
+    card: 'Breakout box mắc nối tiếp giữa wiring harness và ECU, đưa từng pin ra cặp jack 4 mm có jumper để đo, cấp tín hiệu, gắn tải và tạo lỗi hở mạch. Bản 91 / 105 pin, cáp adapter cho hơn 30 loại ECU.',
     overview:
-      'Công cụ test ECU trong lab: đo không phá hủy, tạo lỗi hở mạch có kiểm soát bằng cách tháo jumper, gắn tải tại từng dây. Hộp dùng chung 91 / 105 chân; cáp chuyển đổi làm riêng cho từng ECU (BCM, ADAS, VCU, radar, cảm biến ghế…).',
+      'Dùng khi validation và debug ECU: đo áp, dòng và quan sát tín hiệu trên từng pin mà không phải cắt harness; tháo jumper để ngắt đường tín hiệu, cấp tín hiệu hoặc mắc tải thay thế. Box dùng chung cho nhiều ECU, mỗi ECU một bộ cáp adapter nối qua inline connector 39 / 48 / 62 pin. Áp dụng cho VCU, BCM, Gateway, BMS, MHU, EPS, ESC, ACM, radar, camera, USS…',
     credit: 'Thiết kế, quản lý sản xuất và BOM; phần cơ khí hộp nhôm do bộ phận khác thực hiện.',
+    challenges: [
+      'Connector và pinout khác nhau giữa các ECU: tách thành box dùng chung và cáp adapter riêng, thống nhất inline connector nên đổi ECU chỉ cần đổi cáp.',
+      'Chọn tiết diện dây 0.5 – 2.5 mm² theo dòng từng pin (nguồn, ngõ ra công suất, tín hiệu); đường CAN đi twisted pair.',
+      'Một số connector đối ứng không có sẵn trên thị trường: tra part number housing / terminal, chế theo mẫu ECU và in 3D backshell.'
+    ],
+    outcome: 'Mỗi ECU có bộ hồ sơ gồm pinout (màu dây, tiết diện, loại I/O, nguồn cấp, dòng max), sơ đồ đấu nối box – cáp, nhãn dây và BOM connector / terminal, đủ để đặt hàng và lắp lại.',
     specs: [
-      ['Function', 'Đo, bơm tín hiệu, gắn tải, hở mạch có kiểm soát từng dây'],
-      ['Form', 'Hộp nhôm, jack 4 mm + jumper, 91 / 105 chân'],
-      ['Cable', 'Cáp chuyển đổi riêng cho từng ECU, dây xoắn đôi cho bus']
+      ['Chức năng', 'Đo tín hiệu, cấp tín hiệu, gắn tải, open circuit từng pin'],
+      ['Kết cấu', 'Hộp nhôm, banana jack 4 mm + jumper, 91 / 105 pin'],
+      ['Cáp', 'Adapter theo ECU, inline connector 39 / 48 / 62 pin'],
+      ['Dây', '0.5 – 2.5 mm², twisted pair cho CAN'],
+      ['Phạm vi', 'Hơn 30 loại ECU, nhiều dòng xe (2022 – 2024)']
     ],
     images: [
-      { src: IMG + 'arc-bob.webp', cap: 'Ảnh thật' },
-      { src: IMG + 'bob-box.webp', cap: 'Ảnh thật — mặt jack' },
-      { src: IMG + 'bob-harness.webp', cap: 'Ảnh thật — harness đi kèm' }
+      { src: IMG + 'arc-bob.webp', cap: '' },
+      { src: IMG + 'bob-box.webp', cap: 'Mặt jack' },
+      { src: IMG + 'bob-harness.webp', cap: 'Harness đi kèm' },
+      { src: IMG + 'bob-rig-cabin.webp', cap: 'Breakout box trên bàn test, đấu nối với dây xe' },
+      { src: IMG + 'bob-rig-harness.webp', cap: 'Toàn cảnh bàn test với breakout box' },
+      { src: IMG + 'bob-cable-set.webp', cap: 'Bộ cáp chuyển đổi đấu nối ECU' },
+      { src: IMG + 'bob-cable-bundle.webp', cap: 'Bộ cáp đấu nối, đánh nhãn từng nhánh' }
     ]
   }
 ];
 
 window.PORTFOLIO_CATEGORIES = [
   { id: 'all', label: 'Tất cả' },
+  { id: 'software', label: 'Software' },
   { id: 'som', label: 'SoM' },
   { id: 'fpga', label: 'FPGA' },
   { id: 'iot', label: 'IoT' },
